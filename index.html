@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIO 2301 Unit 3 Hub</title>
+<title>BIO 2301 Lab Exam 2 Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -301,957 +301,721 @@ function wave(freq, amp, w, y0, seedX){
 
 </script>
 <script>
-/* ================= TAB 1 · BLOOD & HEMOSTASIS (Obj 52–58) ================= */
+const MKQ = groups => { const q = groups.flat(); let o = 0; const r = groups.map(g => { const a = Array.from({length: g.length}, (_, i) => o + i); o += g.length; return a; }); return { q, r }; };
+</script>
+
+<script>
+/* ================= LAB 8 · CARDIAC CYCLE ================= */
 (function(){
 const C = {};
 
-C.b_comp = {"name":"Blood Basics & Hemoglobin","primer":`
-<section class="pr"><h3>Spin a tube of blood</h3>
-${TBL(["Layer", "Share", "What it is"], [
-  ["Plasma (top)", "55%", "The liquid. Non-living"],
-  ["Buffy coat (middle)", "Under 1%", "Leukocytes (WBCs) + platelets"],
-  ["Erythrocytes (bottom)", "45%", "RBCs, the heaviest, so they sink"]
-])}
-${MN("Formed elements = the living parts", "RBCs (erythrocytes), WBCs (leukocytes), platelets (thrombocytes). Plasma is the only non-living part.")}
-${MN("Blood's 6 jobs", "Deliver O₂ · carry away wastes · carry hormones · keep body temperature and pH · keep fluid volume · prevent blood loss and infection.")}
-</section>
-<section class="pr"><h3>RBCs: bags of hemoglobin</h3>
-${TBL(["Fact", "Answer"], [
-  ["Nucleus or organelles?", "None"],
-  ["Shape", "Biconcave disc: more surface area, shorter travel distance for gases"],
-  ["Made of", "~97% hemoglobin"],
-  ["Only job", "Gas exchange (carries O₂ AND CO₂)"]
-])}
-${TBL(["Hemoglobin part", "What it is"], [
-  ["Globin", "The protein chains (alpha and beta)"],
-  ["Heme", "The central disc holding an IRON atom"],
-  ["Capacity", "Each hemoglobin carries 4 O₂. Each RBC carries ~1 billion O₂"],
-  ["Why red", "O₂ oxidizes the iron. Like rust"]
-])}
-</section>`,
-"chunks":[
- {"t":"The tube","h":`${MN("Plasma on top, RBCs on the bottom", "Plasma 55%. RBCs 45%. Buffy coat (WBCs + platelets) is the thin band in between, under 1%.")}${MN("Formed elements are alive", "RBCs, WBCs, platelets. Plasma is the non-living liquid.")}`,"q":[0,1,2,3,4,5]},
- {"t":"The RBC","h":`${MN("A bag of hemoglobin", "No nucleus, no organelles. Biconcave disc for more surface area. ~97% hemoglobin. Only job: gas exchange.")}`,"q":[6,7,8,9]},
- {"t":"Hemoglobin","h":`${MN("Globin = protein. Heme = iron.", "Each hemoglobin carries 4 O₂, one per iron. Red because O₂ oxidizes the iron, like rust.")}`,"q":[10,11,12,13,14]}
+const E = MKQ([
+[ /* the waves */
+["Which ECG wave represents atrial depolarization?","P wave",["QRS complex","T wave","ST segment"],"Atrial depolarization triggers atrial contraction."],
+["The QRS complex represents:","Ventricular depolarization",["Atrial depolarization","Ventricular repolarization","AV node delay"],"The signal spreads through the ventricles and they contract."],
+["The T wave represents:","Ventricular repolarization",["Atrial repolarization","Ventricular depolarization","SA node firing"],"The ventricles relax."],
+["Atrial repolarization has no wave of its own because it:","Is hidden inside the larger QRS complex",["Never happens","Happens before the P wave","Happens during the T wave"],"Ventricular depolarization is a much bigger signal and happens at the same time."],
+["Electrically, depolarization leads to ___ and repolarization leads to ___.","Contraction; relaxation",["Relaxation; contraction","Contraction; contraction","Relaxation; relaxation"],"Electrical event first, mechanical event right after."],
+["The ST segment normally represents:","The plateau while the ventricles are fully depolarized",["Atrial depolarization","The AV node delay","Ventricular relaxation"],"Flat, because all the ventricular cells are 'on' at once."],
+["The QT interval covers:","All ventricular electrical activity, depolarization through repolarization",["Only atrial activity","Only the AV node delay","Only ventricular repolarization"],"QRS + ST + T."],
+["Across the QT interval, ventricular depolarization (QRS) causes ___, and the T wave alone means ___.","Contraction; relaxation (repolarization)",["Relaxation; contraction","Contraction; the AV delay","Atrial filling; atrial emptying"],"Same as your post-lab answer."]
 ],
-"q":[
-["Plasma makes up about what share of whole blood?","55%",["45%","Under 1%","90%"],"Plasma is the top layer in a spun tube."],
-["Erythrocytes make up about what share of whole blood?","45%",["55%","Under 1%","10%"],"RBCs sink to the bottom."],
-["The buffy coat contains:","Leukocytes and platelets",["Erythrocytes","Plasma proteins only","Hemoglobin"],"The thin middle band, under 1%."],
-["Which is NOT a formed element?","Plasma",["Erythrocytes","Leukocytes","Platelets"],"Plasma is the non-living liquid."],
-["Thrombocytes is another name for:","Platelets",["Red blood cells","White blood cells","Plasma proteins"],"Thrombo = clot."],
-["Which is a function of blood listed in lecture?","Maintaining body temperature and pH",["Producing hormones","Digesting proteins","Contracting vessels"],"Plus O₂ delivery, wastes, hormones, fluid volume, preventing blood loss/infection."],
-["Mature erythrocytes contain:","No nucleus or organelles",["One large nucleus","Many mitochondria","A nucleus and ribosomes"],"Bags of hemoglobin."],
-["The biconcave shape of an RBC:","Increases surface area for gas exchange",["Stores extra iron","Lets it divide faster","Holds the nucleus in place"],"Also shortens the diffusion distance."],
-["An RBC is about what percent hemoglobin?","97%",["45%","55%","20%"],"Essentially a bag of hemoglobin."],
-["The only function of an RBC is:","Gas exchange",["Fighting infection","Clotting","Making antibodies"],"Hemoglobin carries both O₂ and CO₂."],
-["Hemoglobin is made of:","Globin protein bound to heme groups",["Two fatty acids","Iron and calcium only","Plasma and fibrin"],"Globin = alpha and beta chains."],
-["The heme group contains an atom of:","Iron",["Calcium","Sodium","Iodine"],"O₂ binds to the iron."],
-["Each hemoglobin molecule can carry how many O₂?","4",["1","2","1 billion"],"One per iron."],
-["Each RBC carries about how many O₂ molecules?","1 billion",["4","100","1 million"],"Lots of hemoglobin per cell."],
-["Blood is red because:","Oxygen oxidizes the iron in heme",["Plasma is red","Platelets are red","Globin chains are red"],"Like rust."]
-]};
+[ /* PR and blocks */
+["The PR interval measures the time from:","Start of atrial depolarization to start of ventricular depolarization",["Start of ventricular depolarization to the end of repolarization","The T wave to the next P wave","Start of the P wave to the end of the T wave"],"Mostly the pause at the AV node."],
+["What causes most of the PR interval?","The delay as the signal crosses the AV node",["Atrial repolarization","The ventricular plateau","Ventricular contraction"],"The pause gives the ventricles time to fill."],
+["A normal PR interval is about:","0.12 to 0.20 seconds",["0.01 to 0.05 seconds","0.30 to 0.40 seconds","0.50 to 0.60 seconds"],"Over 0.20 s is prolonged."],
+["You measure a PR interval of 0.30 seconds. What does this say about the heart nodes?","The signal is delayed at the AV node",["The SA node isn't firing","The ventricles can't depolarize","The atria are repolarizing early"],"Prolonged PR = longer than normal AV delay."],
+["A PR interval of 0.30 seconds is called:","First-degree AV node block",["Second-degree AV block","Third-degree (complete) block","Infarction"],"Delayed, but every P wave still gets a QRS."],
+["The key feature of a first-degree AV block is:","Every P wave is followed by a QRS, but the PR is long",["Some P waves have no QRS","Atria and ventricles beat independently","The ST segment is elevated"],"Slow, not dropped."],
+["In a second-degree AV block:","Some P waves are not followed by a QRS",["Every beat is conducted with a long delay","P waves and QRS complexes are totally unrelated","The Q wave is deep"],"Dropped beats."],
+["In a third-degree (complete) block, the atria and ventricles:","Beat independently of each other",["Beat together with a long delay","Skip every other beat","Both stop"],"No signal gets through the AV node."]
+],
+[ /* trouble signs and pathway */
+["An elevated ST segment indicates:","Ongoing damage from lack of oxygen that can still be reversed",["Old, permanent damage","A slow AV node","A normal ventricular plateau"],"The cells are injured but alive."],
+["A deep Q wave indicates:","Old, irreversible damage (infarction)",["Early, reversible oxygen lack","First-degree block","Atrial repolarization"],"Dead cardiac muscle."],
+["Why does an elevated ST suggest risk while a deep Q means permanent damage?","ST: muscle is starving but alive. Deep Q: muscle has died",["ST: muscle has died. Deep Q: muscle is starving","They mean the same thing at different speeds","ST is the atria and Q is the ventricles"],"Starving = reversible. Dead = permanent."],
+["The normal pacemaker of the heart is the:","SA node",["AV node","Purkinje fibers","Bundle of His"],"It fires first and fastest."],
+["The normal conduction pathway is:","SA node → atria → AV node → AV bundle → Purkinje fibers",["AV node → SA node → atria → Purkinje fibers","SA node → Purkinje fibers → AV node → atria","Atria → Purkinje fibers → AV node → SA node"],"Atria first, the delay, then the ventricles."],
+["As heart rate rises during exercise, the SA node:","Reaches threshold and depolarizes faster",["Stops firing","Fires slower","Is bypassed by the AV node"],"The time between beats shrinks."]
+]
+]);
 
-C.b_prod = {"name":"RBC Production & Destruction","primer":`
-<section class="pr"><h3>Where blood is made</h3>
-${MN("Hematopoiesis = making blood cells", "All formed elements come from the same type of stem cell. Making RBCs specifically = erythropoiesis.")}
-${TBL(["When", "Where RBCs are made"], [
-  ["3rd week of embryo", "Yolk sac"],
-  ["Early fetus", "Liver and spleen"],
-  ["By 7 months fetal → adulthood", "RED BONE MARROW (axial skeleton, girdles, proximal ends of humerus/femur)"],
-  ["Child or adult liver/spleen making RBCs", "Abnormal"]
+C.l8_ecg = {"name":"ECG Waves, Intervals & Blocks","primer":`
+<section class="pr"><h3>Reading the ECG</h3>
+${TBL(["Piece", "What's happening", "Hook"], [
+  ["P wave", "Atrial depolarization, then the atria contract", "P = Pump up the atria"],
+  ["PR interval", "Start of P to start of QRS. The signal pauses in the AV node. Normal 0.12–0.20 s", "PR = Pause at the Relay"],
+  ["QRS complex", "Ventricular depolarization, then the ventricles contract. Atrial repolarization hides in here", "QRS = Quick Ventricle Squeeze"],
+  ["ST segment", "Plateau: the ventricles are fully depolarized and contracting", "Flat = everyone is 'on'"],
+  ["T wave", "Ventricular repolarization, then the ventricles relax", "T = Time to relax"],
+  ["QT interval", "Start of QRS to end of T: ALL ventricular electrical activity", "QT = the whole ventricular show"]
 ])}
+${MN("Depolarization = squeeze, repolarization = relax", "The electrical event always comes first, the mechanical event right after.")}
 </section>
-<section class="pr"><h3>EPO runs the factory</h3>
-${MN("Erythropoietin (EPO) comes from the KIDNEY", "Liver makes a little. The kidney monitors blood O₂. Low O₂ → more EPO → more RBCs → O₂ back to normal. Negative feedback.")}
-${MN("What drops O₂ (and triggers EPO)", "Hemorrhage, excess RBC destruction, high altitude, pneumonia, aerobic exercise.")}
-${MN("Why not just make tons?", "Too few RBCs → tissue hypoxia. Too many → blood too viscous (thick).")}
-${FLOW([["Stem cell", ""], ["Hemocytoblast", ""], ["Erythroblast", "Ribosome factory"], ["Normoblast", "Fills with hemoglobin. At ~34%, nucleus is ejected"], ["Reticulocyte", "Collapses into biconcave shape, enters the blood, still has ribosomes"], ["Erythrocyte", "Loses RER and ribosomes. Can't make Hb, grow or divide"]])}
-${MN("Reticulocyte count = how fast you're making RBCs", "Clinical index of RBC production. Whole process ~3–5 days. 1–2 million new RBCs per second.")}
-</section>
-<section class="pr"><h3>Anemias and destruction</h3>
-${TBL(["Shortage", "Result"], [
-  ["Folic acid or B12 (needed for DNA)", "Fewer divisions, fewer RBCs: PERNICIOUS ANEMIA (often missing intrinsic factor from the stomach)"],
-  ["Iron (65% of body iron is in Hb)", "Less hemoglobin per RBC: IRON DEFICIENCY ANEMIA, the most common"]
+<section class="pr"><h3>The path and the trouble signs</h3>
+${FLOW([["SA node", "Pacemaker, fires first"], ["Atria", "P wave"], ["AV node", "Delays the signal (PR)"], ["AV bundle → branches", "Down the septum"], ["Purkinje fibers", "Ventricles squeeze (QRS)"]])}
+${TBL(["Sign", "Meaning", "Hook"], [
+  ["PR over 0.20 s (yours: 0.30)", "First-degree AV node block. Delayed, but every P gets a QRS", "Slow, not dropped"],
+  ["Some P waves, no QRS", "Second-degree block: dropped beats", "Dropped"],
+  ["P and QRS unrelated", "Third-degree (complete) block", "Divorced"],
+  ["Elevated ST", "Ongoing injury from lack of oxygen. REVERSIBLE", "ST up = Still Treatable"],
+  ["Deep Q wave", "Old infarction. Dead muscle. PERMANENT", "Deep Q = Quit, the muscle's gone"]
 ])}
-${MN("RBCs live ~120 days", "Worn out by squeezing through capillaries. Macrophages destroy them in the SPLEEN, the RBC graveyard.")}
-${FLOW([["Hemoglobin", "Split into heme + globin"], ["Iron", "Salvaged, stored in the liver"], ["Rest of heme", "Bilirubin (yellow)"], ["Liver", "Secretes bilirubin into the intestines in bile"]])}
-${MN("Jaundice = yellow skin and eyes", "Too much RBC destruction or a blocked liver duct. Newborn jaundice 3–4 days after birth: fetal RBCs are short-lived and break down fast.")}
 </section>`,
 "chunks":[
- {"t":"Where","h":`${MN("Yolk sac → liver/spleen → red bone marrow", "Red marrow takes over by 7 fetal months and stays the site for life. Adult liver or spleen making RBCs = abnormal.")}`,"q":[0,1,2,3,4]},
- {"t":"EPO","h":`${MN("Kidney senses low O₂ → EPO → marrow makes RBCs", "Negative feedback. Triggers: bleeding, altitude, pneumonia, aerobic exercise.")}`,"q":[5,6,7,8,9]},
- {"t":"The assembly line","h":`${FLOW([["Hemocytoblast", ""], ["Erythroblast", "ribosomes"], ["Normoblast", "fills with Hb, ejects nucleus"], ["Reticulocyte", "enters blood"], ["Erythrocyte", "done"]])}`,"q":[10,11,12,13,14]},
- {"t":"Anemia and the graveyard","h":`${MN("B12/folic acid → pernicious. Iron → iron deficiency.", "")}${MN("Spleen = graveyard, 120 days", "Iron saved in liver. Rest of heme → bilirubin → bile. Too much = jaundice.")}`,"q":[15,16,17,18,19,20,21,22]}
+ {"t":"The waves","h":`${MN("P pumps atria. QRS squeezes ventricles. T relaxes them.", "QT = QRS + ST + T. Atrial repolarization is buried in the QRS.")}`,"q":E.r[0]},
+ {"t":"PR interval and AV blocks","h":`${MN("PR = Pause at the Relay. Normal 0.12–0.20 s.", "0.30 s = first-degree AV node block: slow, not dropped. Second = dropped. Third = divorced.")}`,"q":E.r[1]},
+ {"t":"Trouble signs and the pathway","h":`${MN("ST up = Still Treatable. Deep Q = Quit.", "SA → atria → AV node (delay) → AV bundle → Purkinje.")}`,"q":E.r[2]}
 ],
-"q":[
-["Making blood cells in general is called:","Hematopoiesis",["Erythropoiesis","Hemostasis","Hemolysis"],"Hemato = blood, poiesis = making."],
-["Making red blood cells specifically is called:","Erythropoiesis",["Hematopoiesis","Thrombopoiesis","Fibrinolysis"],"Erythro = red."],
-["RBC formation first begins in the:","Yolk sac",["Red bone marrow","Spleen","Kidney"],"Third week of embryonic development."],
-["In adults, the primary site of RBC production is the:","Red bone marrow",["Liver","Spleen","Kidney"],"From 7 fetal months onward."],
-["An adult whose spleen is making RBCs:","Could have an abnormality",["Is completely normal","Is an athlete","Has more EPO"],"Liver and spleen only make RBCs early in the fetus."],
-["Erythropoiesis is controlled mainly by:","Erythropoietin (EPO)",["Insulin","Thyroxine","Heparin"],"A hormone/growth factor."],
-["EPO is released mainly by the:","Kidney",["Spleen","Red bone marrow","Pancreas"],"The liver releases a small amount."],
-["What stimulates EPO release?","A drop in blood oxygen",["A rise in blood oxygen","High blood calcium","Low blood glucose"],"Kidney monitors O₂."],
-["Which would increase EPO release?","Living at high altitude",["Breathing pure oxygen","Too many RBCs","Sleeping"],"Also bleeding, pneumonia, aerobic exercise."],
-["Too many RBCs in circulation makes the blood:","Too viscous (thick)",["Too acidic","Unable to clot","Hypoxic"],"Too few causes hypoxia."],
-["Which cell is the 'ribosome-producing factory' in RBC development?","Erythroblast",["Reticulocyte","Normoblast","Erythrocyte"],"It builds the machinery to make hemoglobin."],
-["The nucleus is ejected when the cell reaches about what hemoglobin concentration?","34%",["97%","10%","55%"],"The normoblast spits out its nucleus."],
-["The cell that enters the blood still containing ribosomes is the:","Reticulocyte",["Normoblast","Erythroblast","Hemocytoblast"],"Last stage before a mature RBC."],
-["Reticulocyte counts are used clinically to estimate:","The rate of RBC formation",["Platelet count","Blood type","Clotting time"],"More reticulocytes = faster production."],
-["The process from stem cell to reticulocyte takes about:","3–5 days",["120 days","24 hours","3 weeks"],"Then the reticulocyte matures."],
-["Lack of B12 or folic acid causes:","Pernicious anemia",["Iron deficiency anemia","Jaundice","Polycythemia"],"Both needed for DNA synthesis."],
-["Pernicious anemia is often due to a lack of:","Intrinsic factor from the stomach",["EPO from the kidney","Iron from the liver","Heparin"],"Intrinsic factor helps absorb B12."],
-["The most common form of anemia is:","Iron deficiency anemia",["Pernicious anemia","Sickle cell anemia","Hemolytic anemia"],"Less hemoglobin per RBC."],
-["About what percent of the body's iron is in hemoglobin?","65%",["97%","10%","45%"],"Her slide: 65%."],
-["RBCs typically live about:","120 days",["5 days","1 year","30 days"],"Worn out squeezing through capillaries."],
-["Old RBCs are broken down mainly in the:","Spleen",["Kidney","Bone marrow","Lungs"],"The RBC graveyard."],
-["When heme is broken down, the iron is:","Salvaged and stored in the liver",["Excreted in urine","Turned into bilirubin","Breathed out"],"The rest becomes bilirubin."],
-["Bilirubin buildup turning the skin and sclera yellow is:","Jaundice",["Anemia","Petechiae","Cyanosis"],"Too much RBC destruction or a blocked liver duct."]
-]};
+"q":E.q};
 
-C.b_wbc = {"name":"Formed Elements Lineup","primer":`
-<section class="pr"><h3>The table she showed</h3>
-${TBL(["Cell", "Count per µl", "Looks like", "Job"], [
-  ["RBC", "4–6 million", "Biconcave, no nucleus", "Carry O₂ and CO₂. Lives 100–120 days"],
-  ["WBCs total", "4,800–10,800", "Nucleated", "Defense"],
-  ["Neutrophil", "3,000–7,000 (most common WBC)", "Multilobed nucleus", "Phagocytize BACTERIA"],
-  ["Eosinophil", "100–400", "Bilobed, red granules", "Parasitic WORMS, allergy"],
-  ["Basophil", "20–50 (rarest)", "Large blue-purple granules", "Release HISTAMINE and HEPARIN"],
-  ["Lymphocyte", "1,500–3,000", "Big round nucleus", "Immune response, antibodies"],
-  ["Monocyte", "100–700", "U or kidney-shaped nucleus", "Become MACROPHAGES"],
-  ["Platelets", "150,000–400,000", "Cell fragments", "Seal small tears, clotting"]
-])}
-${MN("Never Let Monkeys Eat Bananas", "WBCs most → least common: Neutrophil, Lymphocyte, Monocyte, Eosinophil, Basophil.")}
-${MN("One job each", "Neutrophil = bacteria. Eosinophil = worms + allergy. Basophil = histamine + heparin. Lymphocyte = antibodies. Monocyte = macrophage.")}
-</section>`,
-"chunks":[
- {"t":"The ranking","h":`${MN("Never Let Monkeys Eat Bananas", "Neutrophil > Lymphocyte > Monocyte > Eosinophil > Basophil.")}`,"q":[0,1,2,3]},
- {"t":"One job each","h":`${MN("N bacteria, E worms, B histamine, L antibodies, M macrophage", "")}`,"q":[4,5,6,7,8,9,10]},
- {"t":"The numbers","h":`${MN("RBC 4–6 million. WBC ~5,000–10,000. Platelets 150,000–400,000.", "Platelets are fragments, not whole cells.")}`,"q":[11,12,13,14]}
+const K = MKQ([
+[ /* phases and valve timing */
+["Which phase has all four valves closed while the ventricles are contracting?","Isovolumetric contraction",["Ventricular filling","Ejection","Isovolumetric relaxation"],"Pressure builds with no change in volume."],
+["The AV valves open at the end of which event?","Isovolumetric relaxation",["Isovolumetric contraction","Ejection","Ventricular filling"],"Ventricular pressure drops below atrial pressure."],
+["The semilunar valves open at the end of which event?","Isovolumetric contraction",["Isovolumetric relaxation","Ventricular filling","Ejection"],"Ventricular pressure rises above the artery's."],
+["The semilunar valves close at the end of which event?","Ejection",["Isovolumetric contraction","Ventricular filling","Isovolumetric relaxation"],"The ventricles relax and pressure falls below the artery's."],
+["The AV valves close at the end of which event?","Ventricular filling",["Ejection","Isovolumetric relaxation","Isovolumetric contraction"],"The ventricle starts to contract and its pressure beats the atrium's.",true],
+["Which two names describe the moment the AV valves close?","End of ventricular filling and start of isovolumetric contraction",["Isovolumetric contraction and isovolumetric relaxation","Ejection and isovolumetric relaxation","Start of filling and end of ejection"],"Same instant, named from the phase before and the phase after. Your post-lab listed three; it should be these two.",true],
+["Which phase comes right after ejection?","Isovolumetric relaxation",["Isovolumetric contraction","Ventricular filling","Atrial systole"],"The semilunar valves have just closed."],
+["'Isovolumetric' means that during that phase:","Ventricular volume stays constant",["Pressure stays constant","All valves are open","Blood flow is fastest"],"All valves are closed, so blood can't enter or leave."],
+["During ventricular filling, the AV valves are ___ and the semilunar valves are ___.","Open; closed",["Closed; open","Both open","Both closed"],"Blood flows from the atria into the ventricles."]
 ],
-"q":[
-["The most common white blood cell is the:","Neutrophil",["Lymphocyte","Monocyte","Basophil"],"Never Let Monkeys Eat Bananas."],
-["The rarest white blood cell is the:","Basophil",["Eosinophil","Neutrophil","Monocyte"],"20–50 per µl."],
-["Which has a multilobed nucleus?","Neutrophil",["Monocyte","Lymphocyte","RBC"],"Multilobed, pale granules."],
-["Which has a U- or kidney-shaped nucleus?","Monocyte",["Neutrophil","Eosinophil","Platelet"],"The biggest WBC."],
-["Neutrophils mainly:","Phagocytize bacteria",["Kill parasitic worms","Release histamine","Make antibodies"],"First responders to bacteria."],
-["Eosinophils mainly fight:","Parasitic worms (and allergy)",["Bacteria","Viruses only","Clots"],"Also inactivate inflammatory chemicals."],
-["Basophils release:","Histamine and heparin",["Antibodies","Hemoglobin","EPO"],"Inflammation and an anticoagulant."],
-["Lymphocytes mount the immune response by:","Direct cell attack or antibodies",["Phagocytizing bacteria only","Releasing heparin","Carrying oxygen"],"B and T cells."],
-["Monocytes develop into:","Macrophages",["Platelets","Erythrocytes","Basophils"],"Big eaters in the tissues."],
-["Which cell would rise during a parasitic worm infection?","Eosinophils",["Basophils","Neutrophils","Platelets"],"Worms = eosinophils."],
-["Which WBC contains heparin, an anticoagulant?","Basophil",["Neutrophil","Monocyte","Lymphocyte"],"Also histamine."],
-["Normal RBC count is about:","4–6 million per µl",["4,800–10,800 per µl","150,000–400,000 per µl","100–700 per µl"],"Millions."],
-["Normal total WBC count is about:","4,800–10,800 per µl",["4–6 million per µl","150,000–400,000 per µl","20–50 per µl"],"Thousands."],
-["Normal platelet count is about:","150,000–400,000 per µl",["4–6 million per µl","4,800–10,800 per µl","3,000–7,000 per µl"],"Hundreds of thousands."],
-["Platelets are:","Cell fragments",["Complete cells with nuclei","A type of WBC","Plasma proteins"],"Seal small tears, help clotting."]
-]};
+[ /* blood flow and sounds */
+["During ejection, the right ventricle sends blood through which valve and into which vessel?","Pulmonary valve, to the pulmonary trunk",["Aortic valve, to the aorta","Tricuspid valve, to the pulmonary veins","Pulmonary valve, to the aorta"],"Then on to the lungs."],
+["During ejection, the left ventricle sends blood through which valve and into which artery?","Aortic valve, to the aorta",["Mitral valve, to the aorta","Pulmonary valve, to the aorta","Aortic valve, to the pulmonary trunk"],"Your post-lab stopped at the aortic valve. Name the aorta too.",true],
+["The right AV valve is the:","Tricuspid valve",["Bicuspid (mitral) valve","Pulmonary valve","Aortic valve"],"Tri = three, and it's on the right."],
+["The left AV valve is the:","Bicuspid (mitral) valve",["Tricuspid valve","Pulmonary valve","Aortic valve"],"Two cusps, left side."],
+["The 'lub' (first heart sound) is caused by:","The AV valves closing",["The semilunar valves closing","The atria contracting","The AV valves opening"],"Start of ventricular systole."],
+["The 'dub' (second heart sound) is caused by:","The semilunar valves closing",["The AV valves closing","Blood entering the ventricles","Atrial contraction"],"Start of ventricular diastole."],
+["Which valves are open during ejection?","Pulmonary and aortic (semilunar)",["Tricuspid and mitral (AV)","All four","None"],"The AV valves stay shut."],
+["A heart valve opens when:","Pressure behind it exceeds pressure in front of it",["Its own muscle contracts","The papillary muscles relax","Pressure is equal on both sides"],"Valves are passive. Pressure picks the winner."]
+],
+[ /* ECG tie-in and numbers */
+["The P wave comes just before:","Atrial contraction",["Ventricular contraction","Ventricular relaxation","Ejection"],"The atria top off the ventricles."],
+["The QRS complex comes just before:","Isovolumetric contraction (the ventricular squeeze begins)",["Ventricular filling","Atrial contraction","Isovolumetric relaxation"],"Electrical first, then mechanical."],
+["The T wave comes just before:","Ventricular relaxation",["Ventricular contraction","Atrial contraction","The P wave"],"Repolarization, then relaxation."],
+["As heart rate increases, which part of the cycle shortens the most?","Diastole (filling time)",["Systole","Ejection","Isovolumetric contraction"],"Systole stays fairly constant."],
+["Stroke volume equals:","End-diastolic volume − end-systolic volume",["EDV + ESV","EDV × heart rate","ESV − EDV"],"What leaves the ventricle per beat."],
+["Cardiac output equals:","Heart rate × stroke volume",["Stroke volume ÷ heart rate","Heart rate + stroke volume","Blood pressure × resistance"],"Beats per minute times mL per beat."]
+]
+]);
 
-C.b_type = {"name":"Blood Typing & Rh","primer":`
-<section class="pr"><h3>Antigens on the cell, antibodies in the plasma</h3>
-${MN("Antigens = agglutinogens = proteins ON the RBC", "Type A has A. Type B has B. AB has both. O has neither.")}
-${MN("Antibodies = agglutinins = in the PLASMA", "You're born with antibodies against whatever you DON'T have.")}
-${TBL(["Type", "Antigens on RBC", "Antibodies in plasma", "Can receive"], [
-  ["A", "A", "Anti-B", "A, O"],
-  ["B", "B", "Anti-A", "B, O"],
-  ["AB", "A and B", "None", "Everyone: UNIVERSAL RECIPIENT"],
-  ["O", "None", "Anti-A and anti-B", "Only O: but is the UNIVERSAL DONOR"]
+C.l8_cycle = {"name":"Cardiac Cycle, Valves & Blood Flow","primer":`
+<section class="pr"><h3>Four phases, four valve events</h3>
+${FLOW([["Ventricular filling", "AV valves OPEN, semilunar closed. Atria top off at the end (P wave)"], ["Isovolumetric contraction", "AV valves CLOSE (lub). All four valves shut. Pressure builds"], ["Ejection", "Semilunar valves OPEN. Blood leaves"], ["Isovolumetric relaxation", "Semilunar valves CLOSE (dub). All four shut again"]])}
+${TBL(["Valve event", "When", "Two names for the same moment"], [
+  ["AV valves CLOSE", "Start of ventricular squeeze", "End of filling = start of isovolumetric contraction"],
+  ["Semilunar valves OPEN", "Pressure beats the artery", "End of isovolumetric contraction = start of ejection"],
+  ["Semilunar valves CLOSE", "Ventricles relax", "End of ejection = start of isovolumetric relaxation"],
+  ["AV valves OPEN", "Pressure falls below the atria", "End of isovolumetric relaxation = start of filling"]
 ])}
-${MN("O gives, AB takes", "O has no proteins, so nobody's antibodies attack it. AB already has every protein, so it has no antibodies to attack anything.")}
+${MN("Pressure picks the winner", "Ventricle beats atrium: AV valve slams shut. Ventricle beats artery: semilunar valve pops open. Valves have no muscle of their own.")}
 </section>
-<section class="pr"><h3>Lab typing</h3>
-${MN("Clumping = the antigen is there", "Add anti-A serum: clumps if the blood has A. Add anti-B: clumps if it has B. Clumps in both = AB. Neither = O.")}
-</section>
-<section class="pr"><h3>Rh and pregnancy</h3>
-${FLOW([["Rh− mom, Rh+ baby", ""], ["1st pregnancy", "No problem: blood doesn't cross the placenta"], ["Birth", "Mom is exposed to + blood, makes anti-D antibodies"], ["2nd Rh+ baby", "Anti-D antibodies CROSS the placenta and attack: erythroblastosis fetalis"]])}
-${MN("RhoGAM prevents it", "Stops mom from forming anti-D. Every Rh− mother gets it every pregnancy.")}
-${MN("With Rh included", "Universal donor = O negative. Universal recipient = AB positive.")}
+<section class="pr"><h3>Where the blood goes</h3>
+${TBL(["Side", "Path during ejection"], [
+  ["Right", "Right ventricle → pulmonary valve → pulmonary trunk → lungs"],
+  ["Left", "Left ventricle → aortic valve → AORTA → body"]
+])}
+${MN("Heart sounds", "Lub = AV valves close. Dub = semilunar valves close.")}
+${MN("ECG ties in", "P → atria squeeze. QRS → ventricles squeeze. T → ventricles relax. Faster heart rate squeezes diastole, not systole.")}
 </section>`,
 "chunks":[
- {"t":"Antigens and antibodies","h":`${MN("Antigen on the cell, antibody against what you don't have", "A has anti-B. B has anti-A. AB has none. O has both.")}`,"q":[0,1,2,3,4,5]},
- {"t":"Who gives, who takes","h":`${MN("O gives, AB takes", "With Rh: O− donor, AB+ recipient.")}`,"q":[6,7,8,9,10]},
- {"t":"Lab clumping","h":`${MN("Clumps = that antigen is present", "Anti-A clumps → has A. Both clump → AB. Neither → O.")}`,"q":[11,12,13]},
- {"t":"Rh","h":`${MN("Second baby is the one at risk", "Mom makes anti-D after the first birth. RhoGAM every pregnancy prevents it.")}`,"q":[14,15,16,17]}
+ {"t":"Phases and valve timing","h":`${MN("Valves open at the END of a phase and close at the START of the next.", "AV close: end of filling. Semilunar open: end of isovolumetric contraction. Semilunar close: end of ejection. AV open: end of isovolumetric relaxation.")}`,"q":K.r[0]},
+ {"t":"Blood flow and sounds","h":`${MN("Right: RV → pulmonary valve → pulmonary trunk. Left: LV → aortic valve → AORTA.", "Lub = AV close. Dub = semilunar close.")}`,"q":K.r[1]},
+ {"t":"ECG tie-in and numbers","h":`${MN("P → atria. QRS → ventricles. T → relax.", "SV = EDV − ESV. CO = HR × SV.")}`,"q":K.r[2]}
 ],
-"q":[
-["ABO antigens (agglutinogens) are found:","On the surface of RBCs",["In the plasma","In platelets","In the buffy coat"],"Proteins on the cell."],
-["Agglutinins are:","Preformed antibodies in the plasma",["Proteins on RBCs","Clotting factors","White blood cells"],"Against the antigens you don't have."],
-["Type A blood has which antibodies?","Anti-B",["Anti-A","Both anti-A and anti-B","None"],"Against what it doesn't have."],
-["Type B blood has which antibodies?","Anti-A",["Anti-B","Both","None"],"Against A."],
-["Type AB blood has which antibodies?","None",["Anti-A","Anti-B","Both"],"It has both antigens."],
-["Type O blood has which antibodies?","Both anti-A and anti-B",["None","Anti-A only","Anti-B only"],"It has neither antigen."],
-["The universal donor is type:","O",["AB","A","B"],"No antigens for anyone to attack."],
-["The universal recipient is type:","AB",["O","A","B"],"No antibodies to attack donor blood."],
-["Type A blood can safely receive:","A and O",["A and B","AB only","All types"],"No B antigen allowed."],
-["Type O blood can safely receive:","Only O",["All types","A and B","AB"],"It attacks both A and B."],
-["Including Rh, the universal donor is:","O negative",["AB positive","O positive","AB negative"],"No A, B or D antigens."],
-["In lab typing, blood clumps with anti-A serum but not anti-B. The type is:","A",["B","AB","O"],"Clumping means the antigen is there."],
-["Blood clumps with BOTH anti-A and anti-B serum. The type is:","AB",["O","A","B"],"Both antigens present."],
-["Blood clumps with neither anti-A nor anti-B serum. The type is:","O",["AB","A","B"],"No antigens."],
-["Erythroblastosis fetalis threatens an Rh+ fetus when:","An Rh− mother was sensitized in an earlier pregnancy",["The mother is Rh+","It's the first pregnancy","The father is Rh−"],"Usually the second or later Rh+ baby."],
-["During an Rh− mom's FIRST Rh+ pregnancy:","There's usually no problem",["The baby is always attacked","The mother has anti-D from birth","Blood freely crosses the placenta"],"Sensitization happens at birth."],
-["The antibody an Rh− mother forms is:","Anti-D",["Anti-A","Anti-B","Anti-Rh+"],"It CAN cross the placenta."],
-["RhoGAM is given to:","Prevent an Rh− mother from forming anti-D antibodies",["Make the baby Rh−","Boost the mother's antibodies","Treat anemia"],"Every Rh− mother, every pregnancy."]
-]};
-
-C.b_hemo = {"name":"Hemostasis & Clotting","primer":`
-<section class="pr"><h3>Three phases, in order</h3>
-${FLOW([["1. Vascular spasm", "Vessel constricts"], ["2. Platelet plug", "Platelets stick and pile up"], ["3. Coagulation", "Blood turns from liquid to gel"]])}
-${MN("Vascular spasm causes", "Direct injury to vessel smooth muscle, serotonin from endothelial cells, pain reflexes. More damage = more constriction (positive feedback).")}
-${TBL(["Platelets release", "Does"], [["Serotonin", "Enhances vascular spasm"], ["ADP", "Potent aggregating agent: attracts more platelets"], ["Thromboxane A", "Platelet aggregation + vasoconstriction"]])}
-${MN("Plug = positive feedback", "More platelets call more platelets. A plug forms in about 1 minute.")}
-${MN("Petechiae", "Small dark red spots from bleeding under the skin. Frequent ones can mean a platelet deficiency.")}
-</section>
-<section class="pr"><h3>Coagulation: three stages</h3>
-${TBL(["Stage", "What happens"], [
-  ["1", "Prothrombin activator (PCC) forms. EXTRINSIC: damaged tissue releases tissue thromboplastin + Stuart-Prower factor. INTRINSIC: blood touches collagen, Hageman factor activates"],
-  ["2", "Prothrombin activator converts PROTHROMBIN → THROMBIN"],
-  ["3", "Thrombin converts FIBRINOGEN → FIBRIN, a mesh that traps blood cells"]
-])}
-${MN("Only stage 1 differs", "Extrinsic = blood leaked OUT of the vessel (tissue damage). Intrinsic = blood stays INSIDE the damaged vessel. Extrinsic is faster: can clot in 15 seconds (usually 3–6 min).")}
-${MN("The chain", "PCC → prothrombin → THROMBIN → fibrinogen → FIBRIN. Pro- and -ogen are the inactive forms.")}
-</section>
-<section class="pr"><h3>After the clot</h3>
-${TBL(["Term", "Means"], [
-  ["Clot retraction", "Platelet actin contracts, pulls vessel edges together, squeezes out SERUM (plasma minus clotting proteins)"],
-  ["Dissolution (fibrinolysis)", "PLASMINOGEN → PLASMIN, which digests fibrin. Starts within 2 days"],
-  ["Thrombus", "A clot stuck in an unbroken vessel"],
-  ["Embolus", "A thrombus that broke free and floats. Lungs → pulmonary embolus. Brain → stroke"]
-])}
-${MN("What keeps clots from forming or growing", "Fast blood flow · smooth endothelium + prostacyclin (PGI₂) · fibrin soaks up thrombin · antithrombin III · TPA (clot-buster drug for heart attacks) · heparin (from basophils and endothelium).")}
-</section>`,
-"chunks":[
- {"t":"Three phases","h":`${FLOW([["Spasm", ""], ["Plug", ""], ["Coagulation", ""]])}${MN("Platelet chemicals", "Serotonin = spasm. ADP = call more platelets. Thromboxane A = aggregate + constrict.")}`,"q":[0,1,2,3,4,5,6]},
- {"t":"Coagulation","h":`${MN("PCC → prothrombin → thrombin → fibrinogen → fibrin", "Extrinsic (tissue thromboplastin, faster) vs intrinsic (Hageman factor). Only stage 1 differs.")}`,"q":[7,8,9,10,11,12,13,14]},
- {"t":"After the clot","h":`${MN("Retraction squeezes out serum. Plasmin dissolves it.", "Thrombus = stuck. Embolus = floating.")}`,"q":[15,16,17,18,19,20]},
- {"t":"Keeping clots in check","h":`${MN("Flow, smooth lining + PGI₂, fibrin, antithrombin III, TPA, heparin", "")}`,"q":[21,22,23,24,25]}
-],
-"q":[
-["Hemostasis means:","Stopping bleeding",["Making blood cells","Dissolving clots","Typing blood"],"Stasis = stopping."],
-["The FIRST phase of hemostasis is:","Vascular spasm",["Platelet plug formation","Coagulation","Fibrinolysis"],"Spasm → plug → coagulation."],
-["Which is NOT a cause of vascular spasm?","Heparin release",["Direct injury to vessel smooth muscle","Serotonin from endothelial cells","Pain reflexes"],"Heparin is an anticoagulant."],
-["Platelets release ADP to:","Attract and aggregate more platelets",["Dissolve the clot","Make fibrinogen","Block thrombin"],"Potent aggregating agent."],
-["Thromboxane A from platelets causes:","Platelet aggregation and vasoconstriction",["Clot dissolution","Vasodilation","RBC production"],"Same thromboxane from Unit 2."],
-["Platelet plug formation is an example of:","Positive feedback",["Negative feedback","Homeostatic balance","Feedforward inhibition"],"More platelets call more platelets."],
-["Small round dark red spots from bleeding under the skin are:","Petechiae",["Jaundice","Emboli","Hematomas only"],"Can signal platelet deficiency."],
-["In stage 1 of coagulation, the end product is:","Prothrombin activator (PCC)",["Fibrin","Thrombin","Plasmin"],"Prothrombin converting complex."],
-["In stage 2, prothrombin activator converts:","Prothrombin into thrombin",["Fibrinogen into fibrin","Plasminogen into plasmin","Fibrin into serum"],"Then thrombin does stage 3."],
-["In stage 3, thrombin converts:","Fibrinogen into fibrin",["Prothrombin into thrombin","Plasminogen into plasmin","Fibrin into fibrinogen"],"Fibrin = the mesh."],
-["Fibrin's job in a clot is to:","Form a mesh that traps blood cells",["Dissolve the clot","Attract platelets","Carry oxygen"],"Structural basis of the clot."],
-["The extrinsic pathway begins when:","Damaged tissue releases tissue thromboplastin",["Blood contacts collagen inside the vessel","Plasmin is activated","Heparin is released"],"Blood has leaked out of the vessel."],
-["The intrinsic pathway begins when blood contacts collagen and activates:","Hageman factor",["Tissue thromboplastin","Plasmin","Antithrombin III"],"Blood stays inside the vessel."],
-["Which pathway is faster?","Extrinsic",["Intrinsic","They're identical","Neither forms a clot"],"Can clot in as little as 15 seconds."],
-["The intrinsic and extrinsic pathways differ in:","Only stage 1",["All three stages","Only stage 3","Only stage 2"],"Stages 2 and 3 are the same."],
-["During clot retraction, the fluid squeezed out is:","Serum",["Plasma","Whole blood","Fibrinogen"],"Plasma minus clotting proteins."],
-["Clot retraction happens because platelets contain:","Actin that contracts",["Hemoglobin","Heparin","Myoglobin"],"Like a muscle cell."],
-["The enzyme that digests fibrin and dissolves a clot is:","Plasmin",["Thrombin","Prothrombin","Fibrinogen"],"Activated from plasminogen."],
-["Clot dissolution (fibrinolysis) begins within about:","2 days",["15 seconds","120 days","1 hour"],"Continues over several days."],
-["A clot that forms and stays in an unbroken vessel is a:","Thrombus",["Embolus","Petechia","Plug"],"Can block circulation."],
-["A thrombus that breaks free and floats in the blood is an:","Embolus",["Infarct","Plug","Aneurysm"],"Brain → stroke. Lungs → pulmonary embolus."],
-["Why does rapidly flowing blood usually not clot?","Clotting factors are diluted and washed away",["It has no platelets","It's too acidic","It lacks calcium"],"Can't accumulate."],
-["Prostacyclin (PGI₂) from the endothelium:","Prevents platelets from sticking",["Triggers clotting","Activates thrombin","Builds fibrin"],"Smooth, intact lining stays clot-free."],
-["Thrombin that isn't absorbed by fibrin is inactivated by:","Antithrombin III",["Plasmin","Heparin from RBCs","Serotonin"],"A plasma protein."],
-["TPA (tissue plasminogen activator) is used to:","Dissolve clots during a heart attack",["Speed up clotting","Raise platelet count","Type blood"],"Restores blood flow."],
-["Heparin is a natural anticoagulant made by:","Basophils and endothelial cells",["Neutrophils and RBCs","The kidney","Platelets only"],"Secreted in small amounts."]
-]};
+"q":K.q};
 
 Object.assign(CATS, C);
-UNITS.push({"name":"Blood & Hemostasis","deck":"Obj 52–58 · Blood, production and hemostasis","cats":["b_comp","b_prod","b_wbc","b_type","b_hemo"],"tab":"blood"});
-W.blood = [
-  ["EPO comes from the kidney","Not the marrow. The kidney senses low O₂ and tells the marrow to make RBCs."],
-  ["O gives, AB takes","O has no antigens (universal donor). AB has no antibodies (universal recipient). With Rh: O−, AB+."],
-  ["Second Rh+ baby is the one at risk","Mom makes anti-D after the first birth. RhoGAM every pregnancy prevents it."],
-  ["Thrombin vs plasmin","Thrombin makes fibrin (builds the clot). Plasmin digests fibrin (dissolves it)."],
-  ["Thrombus stays, embolus travels","A stuck clot vs a clot floating loose."]
+UNITS.push({"name":"Lab 8 · Cardiac Cycle","deck":"ECG, valves and the four phases","cats":["l8_ecg","l8_cycle"],"tab":"l8"});
+W.l8 = [
+  ["AV valves close at the end of filling","Two names: end of ventricular filling = start of isovolumetric contraction. Your post-lab listed isovolumetric relaxation and ejection too. Those are wrong."],
+  ["Don't forget the aorta","Right: RV → pulmonary valve → pulmonary trunk → lungs. Left: LV → aortic valve → AORTA → body. Your post-lab stopped at the aortic valve."],
+  ["Valves open at the END of a phase","AV valves open at the end of isovolumetric relaxation. Semilunar valves open at the end of isovolumetric contraction. You had both right."],
+  ["0.30 s PR = first-degree block","Slow, not dropped. Every P still gets a QRS. Normal is 0.12–0.20 s."],
+  ["ST up = reversible, deep Q = dead","Starving vs dead muscle."]
 ];
 })();
-
 </script>
+
 <script>
-/* ================= TAB 2 · RESPIRATORY (Obj 59–72) ================= */
+/* ================= LAB 9 · HOMEOSTASIS IN THE CARDIOVASCULAR SYSTEM ================= */
 (function(){
 const C = {};
 
-C.r_mech = {"name":"Ventilation Mechanics","primer":`
-<section class="pr"><h3>Anatomy you need</h3>
-${TBL(["Part", "Fact"], [
-  ["Trachea", "Windpipe. Hyaline cartilage rings, cilia + goblet cells (mucus) keep it clean"],
-  ["Bronchial tree", "2 main bronchi → bronchioles (~1 mm) → alveoli"],
-  ["Lungs", "RIGHT has 3 lobes, LEFT has 2. Each wrapped in pleura"],
-  ["Alveoli", "~300 million air sacs, wrapped in capillaries, lined with surfactant"]
-])}
-</section>
-<section class="pr"><h3>The one law: Boyle's</h3>
-${MN("Bigger box = lower pressure", "P₁V₁ = P₂V₂. Volume up → pressure down → air rushes IN. Volume down → pressure up → air pushed OUT. Air always flows from high pressure to low.")}
-${MN("Flow = ΔP / R", "More pressure difference = more flow. More resistance = less flow.")}
-${TBL(["Pressure", "Meaning"], [
-  ["Atmospheric", "~760 mmHg, the reference point"],
-  ["Alveolar (intrapulmonary)", "Inside the air sacs. Swings above and below atmospheric with each breath"],
-  ["Intrapleural", "In the pleural cavity. Always NEGATIVE (~4 mmHg below), because the lungs naturally recoil and alveolar fluid surface tension pulls inward"],
-  ["Transpulmonary", "Alveolar minus intrapleural. This difference holds the lungs OPEN"]
-])}
-</section>
-<section class="pr"><h3>In and out</h3>
-${TBL(["", "Inspiration (active)", "Expiration (quiet = passive)"], [
-  ["Muscles", "Diaphragm contracts and flattens (PHRENIC nerve). External intercostals lift ribs (intercostal nerves)", "Diaphragm and external intercostals RELAX"],
-  ["Volume", "Thoracic volume UP", "Volume DOWN (elastic recoil of the lungs)"],
-  ["Pressure", "Alveolar pressure drops below atmospheric", "Alveolar pressure rises above atmospheric"],
-  ["Air", "Flows IN", "Flows OUT"]
-])}
-${MN("Forced breathing adds helpers", "Forced IN: scalenes, sternocleidomastoid, pectoralis major. Forced OUT: internal intercostals + abdominal muscles.")}
-</section>`,
-"chunks":[
- {"t":"Anatomy","h":`${MN("Right 3, left 2", "Trachea has hyaline cartilage rings, cilia and goblet cells. ~300 million alveoli.")}`,"q":[0,1,2,3]},
- {"t":"Boyle and the pressures","h":`${MN("Volume up, pressure down, air in", "Intrapleural is always negative. Transpulmonary pressure holds the lungs open.")}`,"q":[4,5,6,7,8,9]},
- {"t":"In and out","h":`${MN("Inspiration is muscle, quiet expiration is recoil", "Diaphragm = phrenic nerve. Forced out = internal intercostals + abs. Forced in = scalenes, SCM, pecs.")}`,"q":[10,11,12,13,14,15,16,17]}
+const B = MKQ([
+[ /* what baroreceptors do */
+["Baroreceptors detect:","Stretch of the artery wall",["Blood oxygen","Blood pH","Heart rate"],"Stretch tracks pressure."],
+["An increase in baroreceptor stretch is usually a sign of:","Increased blood pressure",["Decreased blood pressure","Low blood oxygen","Low blood volume only"],"More pressure stretches the wall more."],
+["Decreased baroreceptor stretch usually signals:","Decreased blood pressure",["Increased blood pressure","High CO₂","Fever"],"Less pressure, less stretch."],
+["Baroreceptors are located in the:","Carotid sinuses and aortic arch",["Alveoli and bronchi","Kidneys and liver","Right atrium only"],"Where pressure matters most for the brain and body."],
+["Baroreceptor information is processed by the cardiovascular center in the:","Medulla oblongata",["Cerebellum","Pons only","Hypothalamus"],"Medulla = metronome."],
+["Baroreceptor feedback is an example of:","Negative feedback",["Positive feedback","Feed-forward only","No feedback"],"The response reverses the original change."],
+["The purpose of the baroreflex is to:","Keep blood pressure within its homeostatic range",["Raise BP as high as possible","Lower heart rate permanently","Control blood pH"],"Short-term BP control."]
 ],
-"q":[
-["The right lung has how many lobes?","3",["2","4","1"],"Left has 2 (room for the heart)."],
-["Tracheal rings are made of which cartilage?","Hyaline",["Elastic","Fibrocartilage","Bone"],"Keep the airway open."],
-["Which cells in the trachea produce mucus?","Goblet cells",["Alveolar cells","Pleural cells","Chondrocytes"],"Mucus + cilia keep the lungs clean."],
-["About how many alveoli are in the lungs?","300 million",["3 million","30,000","3 billion"],"Huge surface area."],
-["Boyle's law says that at constant temperature:","Pressure and volume are inversely related",["Pressure and volume rise together","Temperature sets volume","Gases flow low to high"],"P₁V₁ = P₂V₂."],
-["If thoracic volume increases, lung pressure:","Decreases, so air flows in",["Increases, so air flows out","Stays the same","Drops to zero"],"Bigger box, lower pressure."],
-["Air flows:","From higher pressure to lower pressure",["From lower to higher pressure","Only during expiration","Only when pressure is equal"],"Bulk flow."],
-["Atmospheric pressure at sea level is about:","760 mmHg",["100 mmHg","40 mmHg","120 mmHg"],"The reference point."],
-["Intrapleural pressure is normally:","Negative compared to atmospheric",["Equal to atmospheric","Higher than alveolar","Zero"],"About 4 mmHg below."],
-["What keeps the lungs from collapsing?","Transpulmonary pressure",["Elastic recoil","Surface tension","Intrapleural fluid volume"],"Alveolar minus intrapleural pressure."],
-["The diaphragm is controlled by the:","Phrenic nerve",["Vagus nerve","Intercostal nerves","Accessory nerve"],"Contracts and flattens."],
-["During quiet inspiration, the external intercostals:","Contract and lift the ribs",["Relax","Pull the ribs down","Do nothing"],"Increases thoracic volume."],
-["When the diaphragm contracts, it:","Flattens and moves down",["Domes up","Pushes air out","Relaxes"],"Increases thoracic volume."],
-["Quiet expiration is mainly:","Passive, from relaxation and elastic recoil",["Active, using the diaphragm","Driven by the external intercostals","Driven by the scalenes"],"Lungs naturally recoil."],
-["During expiration, alveolar pressure is:","Higher than atmospheric",["Lower than atmospheric","Equal to atmospheric","Negative"],"So air flows out."],
-["Forced expiration uses the:","Internal intercostals and abdominal muscles",["External intercostals","Scalenes","Sternocleidomastoid"],"They pull the ribs down and push the diaphragm up."],
-["Which is an accessory muscle of forced inspiration?","Sternocleidomastoid",["Internal intercostals","Transverse abdominis","Obliques"],"Also scalenes and pectoralis major."],
-["The natural tendency of the lungs to collapse is called:","Elastic recoil",["Compliance","Transpulmonary pressure","Ventilation"],"Opposes stretching."]
-]};
+[ /* two directions */
+["When baroreceptor stretch increases, the body's normal response is to:","Decrease cardiac output and decrease resistance",["Increase cardiac output and increase resistance","Increase cardiac output and decrease resistance","Decrease cardiac output and increase resistance"],"Both changes pull BP back down."],
+["When baroreceptor stretch decreases, the body's normal response is to:","Increase cardiac output (HR and SV) and increase resistance",["Decrease cardiac output and decrease resistance","Increase cardiac output and decrease resistance","Decrease cardiac output and increase resistance"],"Both changes push BP back up."],
+["High baroreceptor stretch causes heart rate to:","Decrease",["Increase","Stay the same","Double"],"Parasympathetic up, sympathetic down."],
+["Low baroreceptor stretch causes arterioles to:","Constrict (vasoconstriction)",["Dilate","Stay the same","Burst"],"That increases resistance."],
+["High baroreceptor stretch causes arterioles to:","Dilate (vasodilation)",["Constrict","Stay the same","Close"],"That decreases resistance."],
+["Which division of the autonomic nervous system speeds the heart when BP drops?","Sympathetic",["Parasympathetic","Somatic","Enteric"],"Fight or flight."],
+["You stand up fast and blood pools in your legs, so BP dips. The baroreceptors will:","Be stretched less, triggering a higher HR and vasoconstriction",["Be stretched more, triggering vasodilation","Stop working","Raise blood pH"],"Why you can feel a brief head rush before it corrects."],
+["Which system gives long-term BP control by adjusting blood volume?","The kidneys",["The baroreceptors","Skeletal muscle","The pons"],"Lab 13 picks this up."]
+]
+]);
 
-C.r_surf = {"name":"Surfactant, Resistance & COPD","primer":`
-<section class="pr"><h3>Surfactant and compliance</h3>
-${MN("Water is sticky. Surfactant breaks the stick.", "The alveoli are lined with a water film with high surface tension that pulls the walls together. Surfactant is a detergent-like LIPOPROTEIN from alveolar cells that cuts the surface tension so alveoli stay open.")}
-${MN("Compliance = stretchiness", "How much lung volume you get per change in pressure. The opposite of stiffness. Surfactant RAISES compliance.")}
-${MN("Respiratory distress syndrome", "Premature babies can't make surfactant yet. Leading cause of death in premature infants. Before birth it's fine: the lungs are full of fluid and O₂ comes from mom.")}
-</section>
-<section class="pr"><h3>Airway resistance</h3>
-${MN("Same rules as blood vessels", "Resistance depends on tube length, tube radius, and molecules bumping into each other. Radius matters most.")}
-${TBL(["Keeps airways OPEN", "Narrows airways"], [
-  ["Transpulmonary pressure", "Leukotrienes (bronchoconstriction, especially in allergy)"],
-  ["Cartilage rings (trachea/bronchi only)", "Inflammation, mucus"],
-  ["Lateral traction: elastic tissue pulls small bronchioles open", ""],
-  ["Epinephrine: bronchodilation", ""]
+C.l9_baro = {"name":"Baroreceptors & the Baroreflex","primer":`
+<section class="pr"><h3>Stretch = pressure</h3>
+${TBL(["", "Stretch UP (BP high)", "Stretch DOWN (BP low)"], [
+  ["Baroreceptor signal", "More firing to the medulla", "Less firing to the medulla"],
+  ["Heart rate and stroke volume", "Decrease, so cardiac output ↓", "Increase, so cardiac output ↑"],
+  ["Arterioles", "Dilate: resistance ↓", "Constrict: resistance ↑"],
+  ["Result", "BP falls back to normal", "BP rises back to normal"]
 ])}
-</section>
-<section class="pr"><h3>COPD: three diseases</h3>
-${TBL(["Disease", "What breaks"], [
-  ["Chronic bronchitis", "Long-term airway INFLAMMATION + lots of MUCUS. Persistent cough"],
-  ["Emphysema", "Walls between alveoli BREAK DOWN → fewer, bigger alveoli → less surface area → hypoxia. Strongly tied to smoking"],
-  ["Asthma", "Narrowed airways WITHOUT the mucus. Inflammation + bronchoconstriction (leukotrienes)"]
-])}
+${MN("Where they live", "Carotid sinuses and the aortic arch. They report to the cardiovascular center in the medulla.")}
+${MN("Hook", "Baro = barometer. A stretched vessel means pressure is high, so the body calms everything down. A slack vessel means pressure is low, so it tightens everything up.")}
+${MN("Negative feedback", "The response opposes the change. That keeps BP in its homeostatic range. It's the short-term fix; the kidneys handle long-term.")}
 </section>`,
 "chunks":[
- {"t":"Surfactant","h":`${MN("Detergent for the alveoli", "Cuts surface tension, keeps alveoli open, raises compliance. Preemies lack it: respiratory distress syndrome.")}`,"q":[0,1,2,3,4,5]},
- {"t":"Resistance","h":`${MN("Radius rules", "Epinephrine opens airways. Leukotrienes close them.")}`,"q":[6,7,8,9]},
- {"t":"COPD","h":`${MN("Bronchitis = mucus. Emphysema = walls break. Asthma = squeeze, no mucus.", "")}`,"q":[10,11,12,13,14,15]}
+ {"t":"What baroreceptors do","h":`${MN("Stretch ↑ = BP ↑. Stretch ↓ = BP ↓.", "Carotid sinus + aortic arch → medulla. Negative feedback.")}`,"q":B.r[0]},
+ {"t":"The two directions","h":`${MN("High stretch: CO ↓ and R ↓. Low stretch: CO ↑ and R ↑.", "Both levers move together, and both oppose the BP change.")}`,"q":B.r[1]}
 ],
-"q":[
-["Surfactant is a:","Detergent-like lipoprotein",["Hormone from the medulla","Type of white blood cell","Cartilage protein"],"Made by alveolar cells."],
-["Surfactant's main job is to:","Reduce surface tension so alveoli stay open",["Increase surface tension","Carry oxygen","Kill bacteria"],"Breaks the stickiness of water."],
-["Without surfactant, alveoli would:","Collapse",["Overinflate","Fill with blood","Produce more mucus"],"Water's surface tension pulls the walls together."],
-["Lung compliance is:","The change in lung volume for a change in pressure",["The resistance of the airways","The amount of air left after exhaling","The rate of breathing"],"Stretchiness; opposite of stiffness."],
-["Surfactant affects compliance by:","Increasing it, making lungs easier to expand",["Decreasing it","Having no effect","Making lungs stiffer"],"Easier to stretch."],
-["The leading cause of death in premature infants is:","Respiratory distress syndrome from lack of surfactant",["Emphysema","Asthma","Pneumonia"],"Surfactant cells too immature."],
-["Airway resistance depends most on:","Airway radius",["Air temperature","Number of lobes","Hemoglobin"],"Plus length and molecule interactions."],
-["Epinephrine affects the airways by causing:","Bronchodilation",["Bronchoconstriction","Mucus production","Alveolar collapse"],"Relaxes airway smooth muscle."],
-["Leukotrienes cause:","Bronchoconstriction",["Bronchodilation","More surfactant","Lower resistance"],"Especially during inflammation and allergy."],
-["Elastic tissue pulling small bronchioles open as the lungs expand is called:","Lateral traction",["Elastic recoil","Compliance","Transpulmonary pressure"],"Small airways have no cartilage."],
-["Long-term airway inflammation with lots of mucus and a persistent cough is:","Chronic bronchitis",["Emphysema","Asthma","Respiratory distress syndrome"],"Mucus is the giveaway."],
-["The disease where alveolar walls break down into fewer, larger alveoli is:","Emphysema",["Asthma","Chronic bronchitis","Pneumothorax"],"Less surface area for gas exchange."],
-["Emphysema causes hypoxia mainly because:","Gas-exchange surface area is reduced",["Airways fill with mucus","The diaphragm is paralyzed","Surfactant increases"],"Fewer alveolar walls."],
-["Narrowed airways WITHOUT mucus production, triggered by allergies or irritants, describes:","Asthma",["Chronic bronchitis","Emphysema","Pneumonia"],"Inflammation + bronchoconstriction."],
-["Which disease correlates most strongly with cigarette smoking?","Emphysema",["Asthma","Respiratory distress syndrome","Anemia"],"Her slide: correlates extremely well."],
-["The three diseases grouped as COPD in lecture are:","Chronic bronchitis, emphysema, asthma",["Pneumonia, flu, cold","Asthma, anemia, jaundice","Emphysema, RDS, embolism"],"Chronic obstructive pulmonary disease."]
-]};
+"q":B.q};
 
-C.r_vol = {"name":"Lung Volumes & Function Tests","primer":`
-<section class="pr"><h3>Draw it (she says to)</h3>
-${TBL(["Volume", "Amount", "Meaning"], [
-  ["Tidal volume (TV)", "500 ml", "One normal quiet breath"],
-  ["Inspiratory reserve (IRV)", "~3100 ml (2100–3200)", "Extra you can force IN after a normal breath"],
-  ["Expiratory reserve (ERV)", "~1200 ml (1000–1200)", "Extra you can force OUT after a normal breath"],
-  ["Residual volume (RV)", "1200 ml", "Always stays in. Prevents lung collapse"]
-])}
-${TBL(["Capacity", "Formula", "Amount"], [
-  ["Inspiratory capacity", "TV + IRV", "3600 ml"],
-  ["Functional residual capacity (FRC)", "ERV + RV", "2400 ml"],
-  ["Vital capacity", "TV + IRV + ERV", "4800 ml"],
-  ["Total lung capacity", "All four", "6000 ml"]
-])}
-${MN("Volumes are single pieces, capacities are sums", "Vital capacity = all the air you can MOVE (everything except residual). Females are about 80% of these values.")}
-${MN("Dead space ~150 ml", "Air that never reaches the alveoli. Roughly your weight in pounds.")}
+const F = MKQ([
+[ /* BP, CO, R */
+["Blood pressure equals:","Cardiac output × peripheral resistance",["Cardiac output + resistance","Heart rate ÷ stroke volume","Resistance ÷ cardiac output"],"BP = CO × R."],
+["Cardiac output equals:","Heart rate × stroke volume",["HR + SV","HR ÷ SV","SV − HR"],"Beats per minute times mL per beat."],
+["How would a decrease in cardiac output affect blood pressure?","BP decreases",["BP increases","BP stays the same","BP doubles"],"They're directly related. Your post-lab wrote the 'increase' direction. Know both.",true],
+["How would an increase in peripheral resistance affect blood pressure?","BP increases",["BP decreases","No change","BP falls first, then rises"],"Directly related."],
+["Peripheral resistance is mainly set by:","Arteriole diameter",["Heart rate","Blood oxygen","Plasma pH"],"Narrower pipe, more resistance."],
+["Vasoconstriction ___ resistance and ___ blood pressure.","Increases; increases",["Decreases; decreases","Increases; decreases","Decreases; increases"],"Squeezed pipes push back harder."],
+["Vasodilation ___ resistance and ___ blood pressure.","Decreases; decreases",["Increases; increases","Increases; decreases","Decreases; increases"],"Wider pipes."],
+["Raising heart rate with nothing else changing will:","Increase cardiac output and BP",["Decrease BP","Decrease cardiac output","Not change BP"],"CO = HR × SV."]
+],
+[ /* infarction flowchart */
+["An infarction reduces cardiac output. What happens to BP first?","It falls",["It rises","It stays the same","It oscillates"],"BP = CO × R with CO down."],
+["After an infarction lowers CO, which step is the homeostatic response?","Increased resistance via vasoconstriction",["Increased CO via vasodilation","Decreased resistance via vasodilation","Decreased heart rate"],"The pump is the problem, so the body adjusts the other term.",true],
+["In the infarction flowchart, resistance is the homeostatic step because:","CO was changed by the outside cause, so the body adjusts the other variable",["Resistance is the first variable to fall","Baroreceptors only detect resistance","The body can't change resistance"],"Cause = CO. Fix = R."],
+["After an infarction, the full chain is:","CO ↓ → BP ↓ → R ↑ (vasoconstriction) → BP rises toward normal",["CO ↓ → BP ↑ → R ↓ → BP falls","CO ↑ → BP ↑ → R ↑","CO ↓ → R ↓ (vasodilation) → BP ↑"],"Cause, drop, counter-move."],
+["Your flowchart shows R ↑ via vasoconstriction. The sentence under it should say the body:","Constricts arterioles to raise resistance",["Dilates arterioles to raise resistance","Dilates arterioles to lower resistance","Constricts arterioles to lower resistance"],"Chart and sentence have to match. Your post-lab sentence said vasodilation.",true],
+["In the infarction flowchart the baroreceptors detect:","Decreased stretch (low BP)",["Increased stretch (high BP)","Low blood pH","High blood O₂"],"Low pressure, less stretch."]
+],
+[ /* drug flowchart */
+["A drug increases cardiac output. What happens to BP first?","It rises",["It falls","It stays the same","It stays the same until resistance changes"],"CO ↑ with R unchanged."],
+["After a drug raises CO, the baroreceptors detect:","Increased stretch",["Decreased stretch","No change","Increased pH"],"BP is up."],
+["After a drug raises CO, the homeostatic response is:","Vasodilation, which lowers resistance",["Vasoconstriction, which raises resistance","Lower heart rate only","Increased blood volume"],"The counter-move opposes the BP rise."],
+["The purpose of that homeostatic response is to:","Bring BP back to its normal range",["Raise BP further","Stop the drug working","Increase heart rate"],"Negative feedback."],
+["The full chain for the drug is:","CO ↑ → BP ↑ → R ↓ (vasodilation) → BP returns toward normal",["CO ↑ → BP ↓ → R ↑","CO ↑ → R ↑ → BP ↑↑","CO ↓ → BP ↓ → R ↑"],"A mirror image of the infarction."],
+["Quick rule for these flowcharts: the homeostatic step is the variable that:","The outside cause did NOT change, moving so it opposes the BP change",["The outside cause changed, moving further","Is always heart rate","Is always baroreceptor stretch"],"If CO is the cause, R is the fix."]
+]
+]);
+
+C.l9_flow = {"name":"BP = CO × R & Flowcharts","primer":`
+<section class="pr"><h3>The equation</h3>
+${MN("BP = CO × R", "CO = HR × SV. Resistance is mostly arteriole diameter. Both are DIRECTLY related to BP: more CO or more R, more BP.")}
+${TBL(["Vessel move", "Resistance", "BP"], [["Vasoconstriction", "↑", "↑"], ["Vasodilation", "↓", "↓"]])}
+${MN("The rule for every flowchart", "The OUTSIDE change is the cause. The body's homeostatic step is the OTHER variable, moving the way that opposes the BP change.")}
 </section>
-<section class="pr"><h3>Function tests</h3>
-${TBL(["Test", "Means"], [
-  ["Minute ventilation", "TV × breaths/min = 500 × 12 ≈ 6 L/min (up to ~200 L/min in exercise)"],
-  ["Forced vital capacity (FVC)", "Deep breath, blow it all out. LOW in RESTRICTIVE disease (lung tissue, pleura, chest wall)"],
-  ["FEV₁", "How much comes out in 1 second. Normally ~80% of FVC. LOW in OBSTRUCTIVE disease (airway resistance)"]
-])}
-${MN("Restrictive = can't fill. Obstructive = can't empty fast.", "FVC for restrictive, FEV₁ for obstructive.")}
+<section class="pr"><h3>The two flowcharts</h3>
+${FLOW([["Infarction", "CO ↓ (outside cause)"], ["BP ↓", "BP = CO × R"], ["Baroreceptors", "Less stretch"], ["Homeostatic step", "R ↑ via VASOCONSTRICTION"], ["BP", "Back toward normal"]])}
+${FLOW([["Drug", "CO ↑ (outside cause)"], ["BP ↑", "BP = CO × R"], ["Baroreceptors", "More stretch"], ["Homeostatic step", "R ↓ via VASODILATION"], ["BP", "Back toward normal"]])}
+${MN("The trap in your post-lab", "Your infarction flowchart says vasoconstriction (right), but the sentence under it says vasodilation. Infarction needs MORE resistance, so constrict.")}
 </section>`,
 "chunks":[
- {"t":"The four volumes","h":`${MN("TV 500, IRV ~3100, ERV ~1200, RV 1200", "Residual never leaves; it keeps the lungs open.")}`,"q":[0,1,2,3,4]},
- {"t":"The capacities","h":`${MN("Capacities are sums", "IC = TV+IRV. FRC = ERV+RV. VC = TV+IRV+ERV. TLC = everything (6000).")}`,"q":[5,6,7,8,9,10]},
- {"t":"The tests","h":`${MN("Minute ventilation = 500 × 12 = 6 L", "FVC low → restrictive. FEV₁ low → obstructive.")}`,"q":[11,12,13,14,15]}
+ {"t":"BP, CO and R","h":`${MN("BP = CO × R. Constrict = R ↑ = BP ↑. Dilate = R ↓ = BP ↓.", "Decrease CO → BP decreases. Increase R → BP increases.")}`,"q":F.r[0]},
+ {"t":"Infarction flowchart","h":`${MN("CO ↓ → BP ↓ → baroreceptors stretch less → R ↑ (CONSTRICT) → BP up.", "The homeostatic step is the vasoconstriction.")}`,"q":F.r[1]},
+ {"t":"Drug flowchart","h":`${MN("CO ↑ → BP ↑ → more stretch → R ↓ (DILATE) → BP down.", "Mirror image of the infarction. Purpose: BP back to normal range.")}`,"q":F.r[2]}
 ],
-"q":[
-["Tidal volume is about:","500 ml",["1200 ml","150 ml","6000 ml"],"One quiet breath."],
-["The air that stays in the lungs even after forced exhalation is the:","Residual volume",["Tidal volume","Expiratory reserve volume","Dead space"],"About 1200 ml."],
-["Residual volume's job is to:","Prevent lung collapse",["Carry CO₂","Warm the air","Increase dead space"],"Lungs are never fully empty."],
-["Extra air you can forcibly inhale after a normal breath is the:","Inspiratory reserve volume",["Expiratory reserve volume","Tidal volume","Vital capacity"],"~2100–3200 ml."],
-["Extra air you can forcibly exhale after a normal exhale is the:","Expiratory reserve volume",["Inspiratory reserve volume","Residual volume","Tidal volume"],"~1000–1200 ml."],
-["Inspiratory capacity equals:","TV + IRV",["TV + ERV","ERV + RV","TV + IRV + ERV"],"Everything you can breathe in."],
-["Vital capacity equals:","TV + IRV + ERV",["TV + IRV","ERV + RV","All volumes including RV"],"All exchangeable air."],
+"q":F.q};
+
+Object.assign(CATS, C);
+UNITS.push({"name":"Lab 9 · Homeostasis in the Cardiovascular System","deck":"Baroreceptors, BP = CO × R and cause-and-effect flowcharts","cats":["l9_baro","l9_flow"],"tab":"l9"});
+W.l9 = [
+  ["Vasoconstriction, not vasodilation, after an infarction","Your flowchart says constriction (right) but the sentence beneath says vasodilation. Infarction → CO ↓ → fix is R ↑ = constrict."],
+  ["Know both directions of BP = CO × R","Your post-lab answered 'decrease in CO' with the increase direction. Decrease CO → BP decreases."],
+  ["The outside cause is never the homeostatic step","CO changed from outside, so R is the body's counter-move. Drug raises CO → dilate. Infarction lowers CO → constrict."],
+  ["Stretch up = BP up","Baroreceptors detect stretch. More stretch → CO ↓ and R ↓."]
+];
+})();
+</script>
+
+<script>
+/* ================= LAB 10 · BLOOD TYPING ================= */
+(function(){
+const C = {};
+
+const A = MKQ([
+[ /* vocabulary */
+["An antigen is:","A molecule on a cell surface that can trigger an immune response",["An antibody floating in plasma","A type of white blood cell","A clotting factor"],"Usually a protein or carbohydrate."],
+["Which antigens does the ABO system assess?","A and B",["A and O","O and Rh","B and Rh"],"O is the absence of both."],
+["Which antigen does the Rh system assess?","Rh (the D antigen)",["A","B","O"],"Present = Rh positive."],
+["How many blood types are in the ABO system?","4 (A, B, AB, O)",["2","3","8"],"Add Rh and you get 8."],
+["How many blood types are in the Rh system?","2 (positive and negative)",["4","3","8"],"Antigen present or absent."],
+["Combining ABO and Rh gives how many blood types?","8",["4","6","12"],"4 × 2."],
+["Why doesn't the immune system normally make antibodies to A or B antigens on your own cells?","They are a normal part of the host",["Antibodies can't bind carbohydrates","Plasma has no immune cells","The antigens are hidden"],"Self molecules are tolerated."]
+],
+[ /* who has what */
+["Which antigens are present on type B blood?","B only",["A and B","A only","None"],"Same as your post-lab."],
+["Which antibodies are in the plasma of a person with type A blood?","Anti-B",["Anti-A","Anti-A and anti-B","Anti-O"],"Opposite of the antigen."],
+["Which antibodies are in the plasma of a person with type B blood?","Anti-A",["Anti-B","Anti-A and anti-B","None"],"Opposite of the antigen."],
+["Which antibodies are in the plasma of a person with type O blood?","Anti-A and anti-B",["None","Anti-O","Anti-A only"],"No A or B antigens, so both look foreign."],
+["Which antibodies are in the plasma of a person with type AB blood?","None",["Anti-A and anti-B","Anti-O","Anti-Rh"],"Both antigens are 'self'."],
+["Which of anti-A, anti-B and anti-O does not exist, and why?","Anti-O, because O means no antigen at all",["Anti-A, because A isn't an antigen","Anti-B, because B is too small","Anti-O, because type O people have no plasma"],"There is no O antigen to react against."],
+["Type O blood has which antigens on its RBCs?","None of A or B",["A and B","A only","O antigens"],"'O' is for zero."],
+["Type AB blood has which antigens on its RBCs?","A and B",["None","A only","O antigens"],"That's why AB can receive anything."],
+["Anti-D antibodies in an Rh-negative person appear:","Only after exposure to Rh-positive blood",["From birth","Never","Only in men"],"They aren't naturally present like anti-A and anti-B."]
+],
+[ /* universal and Rh */
+["Type O negative is the universal donor because its RBCs have:","No A, B or Rh antigens",["All the antigens","Only antibodies","Only the Rh antigen"],"Nothing for the recipient's antibodies to attack."],
+["Type AB positive is the universal recipient because its plasma has:","No anti-A, anti-B or anti-D antibodies",["All the antibodies","Only anti-O","Only anti-B"],"Nothing to attack donor cells."],
+["An Rh-negative mother with an Rh-positive baby is at greatest risk in:","A later pregnancy with an Rh-positive baby",["Her first pregnancy","Pregnancies with Rh-negative babies","Neither pregnancy"],"Exposure at the first birth makes anti-D. RhoGAM prevents it."]
+]
+]);
+
+C.l10_ab = {"name":"Antigens, Antibodies & Blood Types","primer":`
+<section class="pr"><h3>What each type carries</h3>
+${TBL(["Type", "Antigens on the RBC", "Antibodies in the plasma"], [
+  ["A", "A", "Anti-B"],
+  ["B", "B", "Anti-A"],
+  ["AB", "A and B", "None"],
+  ["O", "None", "Anti-A and anti-B"]
+])}
+${MN("Antibodies are the opposite of the antigens", "You can't have an antibody against your own antigen. O gives (no antigens), AB takes (no antibodies).")}
+${MN("Rh is its own system", "The Rh (D) antigen is either there (Rh+) or not (Rh−). Anti-D isn't made until an Rh− person meets Rh+ blood.")}
+${MN("Anti-O does not exist", "O means NO antigen. There is nothing to make an antibody against.")}
+${MN("Counting", "ABO = 4 types. Rh = 2 types. Together = 8.")}
+</section>`,
+"chunks":[
+ {"t":"Vocabulary","h":`${MN("Antigen = surface molecule that can trigger the immune system.", "ABO assesses A and B. Rh assesses Rh (D). 4 × 2 = 8 types.")}`,"q":A.r[0]},
+ {"t":"Who has what","h":`${MN("A: A + anti-B. B: B + anti-A. AB: both + none. O: none + both.", "Anti-O doesn't exist. Anti-D appears only after exposure.")}`,"q":A.r[1]},
+ {"t":"Universal types and Rh","h":`${MN("O− gives. AB+ takes.", "Rh− mom, Rh+ baby: the SECOND baby is at risk.")}`,"q":A.r[2]}
+],
+"q":A.q};
+
+const T = MKQ([
+[ /* reading clumps */
+["In a blood typing test, clumping with an antiserum means:","The matching antigen is present on the RBCs",["The antibody is present in the plasma","The blood is infected","The test failed"],"The known antiserum clumps the unknown antigen."],
+["Blood clumps with anti-A serum only (not anti-B or anti-Rh). The type is:","A negative",["A positive","AB negative","O negative"],"Same as your post-lab."],
+["Blood clumps with anti-A and anti-Rh but not anti-B. The type is:","A positive",["A negative","AB positive","O positive"],"A antigen and Rh antigen."],
+["Blood clumps with anti-B only. The type is:","B negative",["B positive","AB negative","O negative"],"B antigen, no Rh."],
+["Blood clumps with no antiserum at all. The type is:","O negative",["O positive","AB negative","A negative"],"No A, B or Rh antigens."],
+["Blood clumps with all three antisera (anti-A, anti-B, anti-Rh). The type is:","AB positive",["AB negative","O positive","A positive"],"Every antigen is present."],
+["Blood clumps with anti-Rh only. The type is:","O positive",["O negative","AB positive","A positive"],"Only the Rh antigen is present."],
+["Blood clumps with anti-A and anti-B but not anti-Rh. The type is:","AB negative",["AB positive","O negative","A negative"],"A and B present, Rh absent."],
+["Agglutination happens because antibodies:","Cross-link antigens on neighboring RBCs",["Dissolve the plasma","Digest hemoglobin directly","Stop clotting factors"],"Bridges between cells make clumps."],
+["Your hypothesis was 'if blood clumps, it has this antigen.' Clumping with anti-B serum supports that the blood has:","The B antigen",["Anti-B antibodies","The A antigen","No antigens"],"The antiserum is the known. The antigen is the unknown."]
+],
+[ /* transfusions */
+["A person with type B negative blood can safely receive blood from:","B negative and O negative",["B positive and O positive","A negative and AB negative","Any type"],"Same as your post-lab."],
+["Type O negative can safely receive blood from:","O negative only",["Any type","O positive and O negative","AB negative"],"It has anti-A and anti-B, and Rh− can make anti-D."],
+["Type AB positive can receive blood from:","Any ABO and Rh type",["AB only","AB positive only","O negative only"],"No antibodies to attack."],
+["Type A positive can safely receive from:","A+, A−, O+ and O−",["A+ and AB+","B+ and O+","A+ only"],"No B antigen allowed. Rh+ can take either Rh."],
+["Type O positive can safely receive from:","O positive and O negative",["Any positive type","A positive and B positive","O negative only"],"No A or B antigens."],
+["Why is giving type A blood to a type B person dangerous?","The recipient's anti-A antibodies would attack the donor RBCs",["The recipient lacks the B antigen so can't clot","The donor's anti-A can't be neutralized","Type A blood has no hemoglobin"],"Agglutination and hemolysis."],
+["The universal donor is:","O negative",["AB positive","O positive","AB negative"],"No A, B or Rh antigens."],
+["The universal recipient is:","AB positive",["O negative","AB negative","O positive"],"No antibodies at all."],
+["Rule of thumb for any transfusion:","The donor RBCs must not carry an antigen the recipient has antibodies against",["The recipient's antigens must match the donor's antibodies","Both must be the same Rh type","The donor must be type O"],"Donor antigens vs recipient antibodies."]
+]
+]);
+
+C.l10_test = {"name":"Typing Results & Transfusions","primer":`
+<section class="pr"><h3>Reading the clumps</h3>
+${MN("Clumping = that antigen is present", "Drop of blood + anti-A, anti-B and anti-Rh serum. Agglutination happens because antibodies cross-link RBCs.")}
+${TBL(["Clumps with", "Blood type"], [
+  ["Anti-A only", "A negative"],
+  ["Anti-A + anti-Rh", "A positive"],
+  ["Anti-B only", "B negative"],
+  ["Anti-B + anti-Rh", "B positive"],
+  ["Anti-A + anti-B", "AB negative"],
+  ["All three", "AB positive"],
+  ["Anti-Rh only", "O positive"],
+  ["Nothing", "O negative"]
+])}
+</section>
+<section class="pr"><h3>Who can receive what</h3>
+${MN("The test", "Does the donor carry any antigen the recipient has antibodies against? If yes, no.")}
+${TBL(["Recipient", "Can receive from"], [
+  ["O−", "O− only"],
+  ["O+", "O+, O−"],
+  ["A−", "A−, O−"],
+  ["A+", "A+, A−, O+, O−"],
+  ["B−", "B−, O−"],
+  ["B+", "B+, B−, O+, O−"],
+  ["AB−", "AB−, A−, B−, O−"],
+  ["AB+", "Everyone"]
+])}
+</section>`,
+"chunks":[
+ {"t":"Reading clumps","h":`${MN("Clump = antigen present. Count the clumps.", "A, B, Rh each get a yes/no. No clumps at all = O negative.")}`,"q":T.r[0]},
+ {"t":"Transfusions","h":`${MN("Donor antigens vs recipient antibodies.", "B− takes B− and O−. O− gives to all. AB+ takes from all.")}`,"q":T.r[1]}
+],
+"q":T.q};
+
+Object.assign(CATS, C);
+UNITS.push({"name":"Lab 10 · Blood Typing","deck":"Antigens, antibodies, typing results and transfusions","cats":["l10_ab","l10_test"],"tab":"l10"});
+W.l10 = [
+  ["Antibodies are the opposite of the antigens","A has anti-B, B has anti-A, O has both, AB has none. You had all of these right, so just keep it automatic."],
+  ["Anti-O doesn't exist","O means no antigen, so there's nothing to react against. You had this right."],
+  ["Count the clumps","Clump with anti-A = A antigen, with anti-B = B antigen, with anti-Rh = Rh+. No clumps = O negative."],
+  ["Donor antigens vs recipient antibodies","B− can take B− and O−. If you can't recite who can give to whom, use this rule."]
+];
+})();
+</script>
+
+<script>
+/* ================= LAB 11 · RESPIRATORY CAPACITIES ================= */
+(function(){
+const C = {};
+
+const V = MKQ([
+[ /* volumes and capacities */
+["Tidal volume is about:","500 mL",["1200 mL","150 mL","6000 mL"],"One quiet breath."],
+["The air that stays in the lungs even after a maximal exhale is the:","Residual volume",["Tidal volume","Expiratory reserve volume","Dead space"],"About 1200 mL."],
+["Extra air you can forcibly inhale after a normal inhale is the:","Inspiratory reserve volume",["Expiratory reserve volume","Tidal volume","Residual volume"],"About 3100 mL."],
+["Extra air you can forcibly exhale after a normal exhale is the:","Expiratory reserve volume",["Inspiratory reserve volume","Residual volume","Tidal volume"],"About 1200 mL."],
+["Which three volumes are summed to get vital capacity?","TV + IRV + ERV",["TV + IRV + RV","IRV + ERV + RV","TV + ERV + RV"],"All the air you can move. RV is left out."],
+["Total lung capacity equals:","Vital capacity + residual volume",["Vital capacity + tidal volume","TV + IRV","ERV + RV"],"All four volumes."],
+["Which is larger, vital capacity or total lung volume, and why?","Total lung volume, because it includes the residual volume",["Vital capacity, because it includes everything","They are equal","Vital capacity, because it includes dead space"],"TLC = VC + RV. Same as your post-lab."],
 ["Functional residual capacity equals:","ERV + RV",["TV + IRV","TV + ERV","IRV + RV"],"Air left after a normal exhale."],
-["Total lung capacity is normally about:","6000 ml",["4800 ml","500 ml","2400 ml"],"Sum of all four volumes."],
-["Vital capacity differs from total lung capacity by the:","Residual volume",["Tidal volume","Dead space","Inspiratory reserve"],"VC = TLC − RV."],
-["Female lung values are usually about what percent of male values?","80%",["50%","100%","120%"],"Her slide."],
-["Anatomical dead space is about:","150 ml",["500 ml","1200 ml","6 L"],"Roughly your weight in pounds."],
-["Minute ventilation at rest is about:","6 L/min",["500 ml/min","200 L/min","60 L/min"],"500 ml × 12 breaths."],
-["FEV₁ is normally about what percent of FVC?","80%",["50%","100%","20%"],"Exhaled in the first second."],
-["A low FEV₁ points to which kind of lung disease?","Obstructive",["Restrictive","Neither","Only cardiac"],"Increased airway resistance; can't empty fast."],
-["A poor forced vital capacity points to which kind of lung disease?","Restrictive",["Obstructive","Neither","Only asthma"],"Problems with lung tissue, pleura, chest wall."]
-]};
+["Inspiratory capacity equals:","TV + IRV",["ERV + RV","TV + ERV","IRV + ERV"],"The most you can inhale from rest."],
+["Total lung capacity in a healthy adult is about:","6000 mL",["500 mL","1200 mL","4800 mL"],"Vital capacity is about 4800 mL."]
+],
+[ /* measuring in lab */
+["Which volume can't be measured by exhaling into a balloon?","Residual volume",["Tidal volume","Expiratory reserve volume","Vital capacity"],"It never leaves the lungs."],
+["Converting units: 1 mL equals:","1 cm³",["10 cm³","0.1 cm³","1 m³"],"A cubic centimeter and a milliliter are the same volume."],
+["The volume of a sphere with radius r is:","4/3 πr³",["πr²","4πr²","2πr"],"Used to estimate a balloon's volume from its diameter."],
+["Estimating air volume from a balloon's diameter is only approximate because:","A real balloon isn't a perfect sphere",["Air has no volume","Balloons don't stretch","Diameter can't be measured"],"The formula assumes a sphere."],
+["Exhaling one normal quiet breath into a balloon measures about:","Tidal volume",["Vital capacity","Residual volume","Total lung capacity"],"One resting breath."],
+["Breathing in as deeply as you can and then exhaling everything you can into a balloon measures:","Vital capacity",["Tidal volume","Residual volume","Total lung capacity"],"Everything you can move."],
+["Exhaling as hard as you can after a normal quiet exhale measures:","Expiratory reserve volume",["Vital capacity","Tidal volume","Inspiratory reserve volume"],"Just the extra push."],
+["Minute ventilation equals:","Tidal volume × respiratory rate",["Vital capacity × heart rate","Tidal volume ÷ respiratory rate","Residual volume × rate"],"For example, 500 mL × 12 breaths = 6000 mL/min."]
+],
+[ /* what changes VC */
+["Vital capacity ___ with age because:","Decreases; the lungs and chest lose elasticity and the breathing muscles weaken",["Increases; the lungs grow","Stays the same; only RV changes","Decreases; blood volume falls"],"Same as your post-lab answer."],
+["Residual volume tends to ___ with age.","Increase",["Decrease","Disappear","Equal tidal volume"],"Less recoil, more trapped air."],
+["Vital capacity is generally greater when:","Standing than lying on your back",["Lying than standing","Identical in both positions","Sitting hunched over"],"Lying down is the limited position.",true],
+["Why does lying down reduce vital capacity?","Abdominal organs push up on the diaphragm and limit expansion",["Gravity pulls the diaphragm upward","Alveoli collapse","Blood O₂ falls"],"Standing, gravity pulls the organs away from the diaphragm. Your post-lab sentence read as if standing is the limit.",true]
+]
+]);
 
-C.r_gas = {"name":"Gas Exchange & Transport","primer":`
-<section class="pr"><h3>Where exchange happens</h3>
-${TBL(["Term", "Where"], [["External respiration", "LUNGS: alveoli ↔ blood"], ["Internal respiration", "TISSUES: systemic capillaries ↔ cells"]])}
-${MN("Respiratory membrane", "Alveolar wall + capillary wall, only ~0.4 microns thick. ~70 m² of surface (a handball court, 40× your skin). RBCs pass single file.")}
-${MN("Each gas moves down its own partial pressure", "Alveolar O₂ 100 vs venous blood 40 → O₂ moves INTO the blood. Venous CO₂ 46 vs alveolar 40 → CO₂ moves INTO the alveoli.")}
-</section>
-<section class="pr"><h3>Oxygen: 97% rides hemoglobin</h3>
-${TBL(["Fact", "Answer"], [
-  ["Dissolved in plasma", "~3%"],
-  ["Bound to hemoglobin (oxyhemoglobin, HbO₂)", "~97%"],
-  ["Arterial saturation", "98%"],
-  ["Venous saturation", "75%: a built-in O₂ reserve"],
-  ["Curve shape", "S-shaped: the first O₂ that binds makes the next three easier"]
+C.l11_vol = {"name":"Volumes, Capacities & Measuring","primer":`
+<section class="pr"><h3>Four volumes, four capacities</h3>
+${TBL(["Volume", "About", "What it is"], [
+  ["Tidal volume (TV)", "500 mL", "One quiet breath"],
+  ["Inspiratory reserve (IRV)", "3100 mL", "Extra you can inhale"],
+  ["Expiratory reserve (ERV)", "1200 mL", "Extra you can exhale"],
+  ["Residual volume (RV)", "1200 mL", "Never leaves. Keeps the lungs open"]
 ])}
-${MN("What lowers saturation (makes Hb let go)", "Low pO₂ (most important), ACID (low pH), HEAT, CO₂. That's the Bohr effect: busy tissues make CO₂ and acid, so Hb dumps O₂ exactly where it's needed.")}
-${MN("Carbon monoxide", "Binds hemoglobin ~200× stronger than O₂ and takes its seat. Colorless, odorless (exhaust, smoke). Causes hypoxia.")}
+${TBL(["Capacity", "Made of", "About"], [
+  ["Inspiratory (IC)", "TV + IRV", "3600 mL"],
+  ["Functional residual (FRC)", "ERV + RV", "2400 mL"],
+  ["Vital (VC)", "TV + IRV + ERV", "4800 mL"],
+  ["Total lung (TLC)", "VC + RV", "6000 mL"]
+])}
+${MN("VC = what you can blow out. TLC = the whole tank.", "TLC is bigger because it includes the residual volume.")}
 </section>
-<section class="pr"><h3>CO₂: 70% as bicarbonate</h3>
-${TBL(["Form", "Share"], [["Dissolved in plasma", "~7%"], ["Bound to globin (carbaminohemoglobin)", "~23%"], ["Bicarbonate ions (HCO₃⁻)", "~70%"]])}
-<p class="mono" style="font-size:18px"><b>CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺</b></p>
-${MN("The formula to memorize", "Carbonic anhydrase (in RBCs) speeds the first step. More CO₂ → more H⁺ → lower pH (more acidic).")}
-${MN("Breathing moves the formula", "HYPERventilation blows off CO₂ → shifts LEFT → more basic. HYPOventilation keeps CO₂ → shifts RIGHT → more acidic.")}
+<section class="pr"><h3>Measuring with balloons</h3>
+${MN("Diameter → radius → volume", "V = 4/3 πr³. 1 mL = 1 cm³. A real balloon isn't a perfect sphere, so the result is an estimate.")}
+${MN("RV can't be measured", "It never leaves your lungs, so you can't exhale it into a balloon. That also means TLC isn't measured directly.")}
+${MN("Minute ventilation", "TV × breaths per minute.")}
+${MN("What lowers VC", "Aging (less elasticity, weaker muscles), lying on your back (organs push up on the diaphragm), and restrictive disease.")}
 </section>`,
 "chunks":[
- {"t":"Where and why","h":`${MN("External = lungs. Internal = tissues.", "Gases move from high partial pressure to low. O₂ 100 → 40 into blood. CO₂ 46 → 40 into alveoli.")}`,"q":[0,1,2,3,4,5]},
- {"t":"Oxygen","h":`${MN("97% on hemoglobin", "Arterial 98% saturated, venous 75%. Acid, heat, CO₂ make Hb let go (Bohr). CO steals the seat, 200× stronger.")}`,"q":[6,7,8,9,10,11,12,13,14]},
- {"t":"CO₂ and the formula","h":`${MN("70% bicarbonate, 23% on globin, 7% dissolved", "CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺. More CO₂ = more acid.")}`,"q":[15,16,17,18,19,20]}
+ {"t":"Volumes and capacities","h":`${MN("TV 500, IRV 3100, ERV 1200, RV 1200.", "VC = TV + IRV + ERV = 4800. TLC = VC + RV = 6000. FRC = ERV + RV. IC = TV + IRV.")}`,"q":V.r[0]},
+ {"t":"Measuring in lab","h":`${MN("Balloon: diameter → sphere formula → mL. RV can't be exhaled.", "Quiet breath = TV. Max breath out = VC. Hard push after normal exhale = ERV.")}`,"q":V.r[1]},
+ {"t":"What changes vital capacity","h":`${MN("Age ↓ VC and ↑ RV. Lying down ↓ VC.", "Standing: gravity pulls organs off the diaphragm. Lying: organs press up on it.")}`,"q":V.r[2]}
 ],
-"q":[
-["Gas exchange between the alveoli and blood is:","External respiration",["Internal respiration","Ventilation","Cellular respiration"],"In the lungs."],
-["Gas exchange between systemic capillaries and tissue cells is:","Internal respiration",["External respiration","Ventilation","Pulmonary circulation"],"In the tissues."],
-["The respiratory membrane is about how thick?","0.4 microns",["4 mm","1 cm","40 microns"],"Easy diffusion."],
-["The lungs' gas-exchange surface is about the size of a:","Handball court (~70 m²)",["Dinner plate","Football field","Sheet of paper"],"About 40× the skin."],
-["Alveolar pO₂ is ~100 and venous blood pO₂ is ~40. Oxygen moves:","From alveoli into the blood",["From blood into alveoli","Not at all","Only with ATP"],"High to low."],
-["Venous pCO₂ is ~46 and alveolar pCO₂ is ~40. CO₂ moves:","From blood into the alveoli",["From alveoli into blood","Not at all","Into the tissues"],"High to low."],
-["About what percent of O₂ is carried bound to hemoglobin?","97%",["3%","70%","50%"],"Only ~3% dissolves in plasma."],
-["Hemoglobin with oxygen bound is called:","Oxyhemoglobin",["Carbaminohemoglobin","Bicarbonate","Methemoglobin"],"HbO₂."],
-["Arterial blood at rest is about what percent saturated?","98%",["75%","50%","100% always"],"Venous is ~75%."],
-["Venous blood is still about 75% saturated, which represents a:","Venous O₂ reserve",["Sign of disease","Carbon monoxide problem","Bicarbonate shift"],"Backup O₂ for exertion."],
-["The oxyhemoglobin saturation curve is:","S-shaped",["A straight line","U-shaped","Flat"],"First O₂ makes the next ones easier."],
-["The most important factor determining hemoglobin saturation is:","pO₂",["Temperature","Blood type","Heart rate"],"High pO₂ = high saturation."],
-["In active tissues, rising CO₂ and falling pH make hemoglobin release more O₂. This is the:","Bohr effect",["Hering-Breuer reflex","Boyle's law","Chloride shift"],"O₂ unloading accelerates."],
-["Rising body temperature makes hemoglobin saturation:","Decrease",["Increase","Stay the same","Reach 100%"],"Heat helps unload O₂."],
-["Carbon monoxide is dangerous because it:","Binds hemoglobin ~200× more strongly than O₂",["Dissolves in plasma","Raises O₂ saturation","Acts as a buffer"],"O₂ can't bind."],
-["Most CO₂ is carried in the blood as:","Bicarbonate ions (~70%)",["Dissolved CO₂ (~70%)","Carbaminohemoglobin (~70%)","Oxyhemoglobin"],"~23% on globin, ~7% dissolved."],
-["CO₂ bound to the globin part of hemoglobin is:","Carbaminohemoglobin",["Oxyhemoglobin","Bicarbonate","Carbonic acid"],"About 23%."],
-["The enzyme that speeds CO₂ + H₂O → H₂CO₃ is:","Carbonic anhydrase",["Plasmin","Thrombin","ATPase"],"Found in RBCs."],
-["Per the formula, if CO₂ goes up, blood pH:","Goes down (more acidic)",["Goes up","Stays the same","Becomes exactly 7"],"More CO₂ → more H⁺."],
-["Hyperventilation shifts the formula:","Left, making the blood more basic",["Right, more acidic","Not at all","Left, more acidic"],"Blowing off CO₂."],
-["Hypoventilation makes the blood:","More acidic",["More basic","Unchanged","Lower in CO₂"],"CO₂ builds up, shifts right."]
-]};
+"q":V.q};
 
-C.r_ctrl = {"name":"Control of Breathing","primer":`
-<section class="pr"><h3>The brainstem runs it</h3>
-${TBL(["Center", "Job"], [
-  ["Medulla", "Sets the basic RHYTHM. Fires the phrenic (diaphragm) and intercostal nerves. Normal 12–15 breaths/min. Suppress it and breathing stops"],
-  ["Pons (pneumotaxic center)", "Smooths the switch from in to out by INHIBITING the medulla. Without it, inspirations run very long. It turns off breathing in"]
-])}
-${MN("Expiration is passive", "The medulla drives inspiration. Quiet breathing out is just recoil.")}
+const M = MKQ([
+[ /* breath-holding */
+["During a long breath hold, the urge to breathe is mainly due to:","Rising CO₂ (falling pH)",["Falling blood O₂","Falling body temperature","Low blood glucose"],"Same as your post-lab answer."],
+["Which factor has the greatest influence on respiratory rate?","Blood level of carbon dioxide",["Blood level of oxygen","Muscular level of oxygen","Blood glucose"],"CO₂ (through pH) is the main driver."],
+["The chemoreceptors that drive normal breathing are the:","Central chemoreceptors in the medulla (CO₂ and pH)",["Peripheral chemoreceptors (O₂ only)","Stretch receptors","Baroreceptors"],"Central = center = medulla."],
+["Peripheral chemoreceptors (carotid and aortic bodies) respond mainly to:","Dangerously low O₂ (below about 60 mmHg)",["Small CO₂ changes","Blood pressure","Lung stretch"],"The backup alarm."],
+["Hyperventilating before a dive:","Lowers CO₂ but doesn't meaningfully raise blood O₂",["Raises blood O₂ a lot","Raises CO₂","Has no effect on CO₂"],"It delays the urge to breathe without adding oxygen."],
+["Why is hyperventilating before diving dangerous?","It delays the urge to breathe while O₂ keeps falling",["It floods the blood with CO₂","It collapses the alveoli","It raises blood pressure"],"You can black out with no warning."],
+["Why can't hyperventilation load much extra O₂ into the blood?","Hemoglobin is already nearly fully saturated at normal breathing",["Hemoglobin can't bind O₂ twice","Plasma already holds all the O₂","RBCs are destroyed"],"Arterial saturation is about 97%."],
+["Static apnea: moving and burning more energy during a breath hold:","Makes more CO₂ and shortens the hold",["Lengthens the hold","Lowers CO₂","Raises pH"],"Same as your post-lab answer."],
+["Why does a higher heart rate or more movement shorten a breath hold?","Higher metabolism uses O₂ faster and makes CO₂ faster",["It raises blood pH","It lowers CO₂","It increases alveolar surface"],"CO₂ reaches the trigger level sooner."]
+],
+[ /* lung disease */
+["Emphysema destroys the elastic tissue of the lungs. Which action becomes harder?","Exhaling",["Inhaling","Neither","Both equally"],"Lost recoil traps air."],
+["Why does emphysema trap air in the lungs?","The lungs lose elastic recoil",["Surfactant increases","The lungs are too stiff","The diaphragm is paralyzed"],"Exhaling depends on recoil."],
+["Tuberculosis makes the lungs fibrotic and stiff. Which action becomes harder?","Inhaling",["Exhaling","Neither","Only holding the breath"],"Stiff lungs resist expanding."],
+["Stiff, fibrotic lungs have low:","Compliance",["Recoil","Residual volume","Surfactant"],"Compliance = stretchy."],
+["Emphysema is classed as:","Obstructive",["Restrictive","Vascular","Neither"],"Hard to get air OUT."],
+["Tuberculosis or fibrosis is classed as:","Restrictive",["Obstructive","Vascular","Neither"],"Hard to expand."],
+["In emphysema, residual volume tends to:","Increase",["Decrease","Stay at zero","Equal the tidal volume"],"Trapped air."]
+]
+]);
+
+C.l11_mech = {"name":"Breath-Holding, CO₂ & Lung Disease","primer":`
+<section class="pr"><h3>What makes you want to breathe</h3>
+${MN("CO₂, not O₂", "Rising CO₂ (falling pH) is the trigger. Central chemoreceptors in the medulla do most of the work. Peripheral chemoreceptors (carotid and aortic bodies) only wake up when O₂ gets dangerously low (below about 60).")}
+${MN("Hyperventilating before a dive", "It blows off CO₂, so you feel fine, but it adds almost no O₂ because hemoglobin is already about 97% full. Result: O₂ drops with no warning, and you black out.")}
+${MN("Static apnea", "Moving or burning energy makes CO₂ faster and uses O₂ faster, so the hold gets shorter.")}
 </section>
-<section class="pr"><h3>Chemoreceptors: CO₂ is the boss</h3>
-${TBL(["", "Central", "Peripheral"], [
-  ["Where", "Medulla (reads CSF)", "Carotid bodies + aortic bodies"],
-  ["Senses", "CO₂ → H⁺ → pH. Super sensitive", "O₂, but only once pO₂ drops below ~60 mmHg"],
-  ["Normal", "pCO₂ 40 (35–45), pH 7.35–7.45", "pO₂ 80–100"]
+<section class="pr"><h3>Emphysema vs tuberculosis</h3>
+${TBL(["", "Emphysema", "Tuberculosis (fibrosis)"], [
+  ["Problem", "Elastic tissue destroyed", "Lung scarred and stiff"],
+  ["Hardest part", "EXHALING (no recoil, air trapped)", "INHALING (hard to expand)"],
+  ["Type", "Obstructive", "Restrictive"],
+  ["Residual volume", "Goes UP", "Vital capacity goes DOWN"]
 ])}
-${MN("You respond to CO₂, not O₂", "Even with plenty of O₂, rising CO₂ makes you feel like you're suffocating (Apollo 13). Falling O₂ can go unnoticed for a long time, because hemoglobin has a big reserve.")}
-${MN("Low pH, high CO₂, low O₂", "All three increase ventilation.")}
-</section>
-<section class="pr"><h3>Other controls</h3>
-${TBL(["Control", "Does"], [
-  ["Hering-Breuer reflex", "Stretch receptors in inflated lungs stop inspiration. Protects against overinflating"],
-  ["Irritant reflexes", "Dust, smoke, mucus → via the VAGUS → bronchoconstriction"],
-  ["Emotions", "Hypothalamus/limbic system change rate and depth"],
-  ["Cortical control", "Voluntary: you can choose to hold your breath or breathe faster"]
-])}
+${MN("Hook", "Recoil pulls air out. Compliance lets lungs stretch in. No recoil = stuck breath out. No compliance = stuck breath in.")}
 </section>`,
 "chunks":[
- {"t":"Medulla and pons","h":`${MN("Medulla = rhythm. Pons = off switch for breathing in.", "12–15 breaths/min. Expiration is passive.")}`,"q":[0,1,2,3,4]},
- {"t":"Chemoreceptors","h":`${MN("Central reads CO₂/pH. Peripheral reads O₂ below 60.", "CO₂ is the main driver.")}`,"q":[5,6,7,8,9,10]},
- {"t":"Reflexes","h":`${MN("Hering-Breuer = don't overfill. Irritant = vagus, constrict.", "")}`,"q":[11,12,13,14]}
+ {"t":"Breath-holding","h":`${MN("CO₂ builds up. That's the urge.", "Central = center = medulla (CO₂). Peripheral = perimeter (O₂ below 60). Hyperventilating removes CO₂, not adds O₂.")}`,"q":M.r[0]},
+ {"t":"Lung disease","h":`${MN("Emphysema: no recoil, can't exhale. TB: stiff, can't inhale.", "Obstructive vs restrictive.")}`,"q":M.r[1]}
 ],
-"q":[
-["The basic rhythm of breathing is set by the:","Medulla",["Pons","Cerebellum","Hypothalamus"],"Fires phrenic and intercostal nerves."],
-["Normal resting breathing rate is about:","12–15 breaths/min",["30–40 breaths/min","4–6 breaths/min","60 breaths/min"],"Her slide."],
-["The pneumotaxic center of the pons:","Inhibits the medulla to end inspiration",["Starts inspiration","Senses O₂","Controls the diaphragm directly"],"Turns off breathing in."],
-["Without the pneumotaxic center, inspirations become:","Very long",["Very short","Normal","Impossible"],"Nothing turns them off."],
-["During quiet breathing, expiration is:","Passive",["Driven by the medulla","Driven by the pons","Voluntary only"],"Elastic recoil."],
-["The strongest driver of breathing rate is the level of:","CO₂ (and H⁺)",["O₂","Glucose","Calcium"],"Central chemoreceptors are very sensitive to it."],
-["Central chemoreceptors are located in the:","Medulla",["Carotid bodies","Aortic arch","Lungs"],"They read CO₂ through the CSF."],
-["Peripheral chemoreceptors are located in the:","Carotid and aortic bodies",["Medulla","Pons","Alveoli"],"They sense O₂."],
-["Peripheral O₂ sensors only stimulate breathing once pO₂ drops below about:","60 mmHg",["100 mmHg","90 mmHg","40 mmHg"],"Hemoglobin's reserve hides early drops."],
-["Normal arterial pCO₂ is about:","40 mmHg",["100 mmHg","60 mmHg","760 mmHg"],"Range 35–45."],
-["The Apollo 13 crew felt like they were suffocating with plenty of O₂ because:","CO₂ was building up",["O₂ was too high","Their pons failed","They had emphysema"],"We respond to CO₂, not O₂."],
-["Stretch receptors that stop inspiration to prevent overinflation trigger the:","Hering-Breuer reflex",["Bohr effect","Irritant reflex","Boyle's law"],"Protective response."],
-["Irritant reflexes act through the vagus nerve to cause:","Bronchoconstriction",["Bronchodilation","Deeper inspiration","Surfactant release"],"Keeps dust and smoke out."],
-["Strong emotions change breathing through the:","Hypothalamus",["Cerebellum","Pons only","Spinal cord"],"Limbic system → sympathetic centers."],
-["Holding your breath on purpose is an example of:","Cortical (voluntary) control",["The Hering-Breuer reflex","Chemoreceptor control","The Bohr effect"],"Motor cortex → respiratory muscles."]
-]};
+"q":M.q};
 
 Object.assign(CATS, C);
-UNITS.push({"name":"Respiratory System","deck":"Obj 59–72 · Respiratory, part A","cats":["r_mech","r_surf","r_vol","r_gas","r_ctrl"],"tab":"resp"});
-W.resp = [
-  ["Boyle's law runs breathing","Volume up → pressure down → air in. Volume down → pressure up → air out."],
-  ["Right lung 3 lobes, left 2","Room for the heart on the left."],
-  ["Capacities are sums of volumes","Vital capacity = TV + IRV + ERV. Total = all four (6000 ml)."],
-  ["CO₂ drives breathing, not O₂","Central chemoreceptors read CO₂/pH. Peripheral O₂ sensors only kick in below ~60 mmHg."],
-  ["Memorize the formula","CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺. More CO₂ = more acid."]
+UNITS.push({"name":"Lab 11 · Respiratory Capacities","deck":"Lung volumes, balloon measurements, chemoreceptors and lung disease","cats":["l11_vol","l11_mech"],"tab":"l11"});
+W.l11 = [
+  ["Lying down lowers vital capacity","Your post-lab sentence reads as if standing is the limited position. Lying on your back, abdominal organs push the diaphragm up. Standing, gravity pulls them away."],
+  ["Urge to breathe = CO₂","Hyperventilating blows off CO₂. It doesn't add O₂."],
+  ["Emphysema = can't exhale, TB = can't inhale","Recoil pulls air out. Compliance lets lungs stretch in."],
+  ["TLC > VC","TLC = VC + RV. RV can't be exhaled into a balloon."]
 ];
 })();
-
 </script>
+
 <script>
-/* ================= TAB 3 · ACID-BASE (Obj 59–72, part B) ================= */
+/* ================= LAB 12 · BLOOD GAS AND pH HOMEOSTASIS ================= */
 (function(){
 const C = {};
 
-C.a_ph = {"name":"pH & Buffers","primer":`
-<section class="pr"><h3>Acids give, bases take</h3>
-${TBL(["", "Acid", "Base"], [["Does", "RELEASES H⁺", "ACCEPTS (binds) H⁺"], ["Example", "HCl (strong: dissociates easily)", "OH⁻ (grabs H⁺ to make water)"], ["More of it means", "More H⁺ → more acidic", "Fewer free H⁺ → more basic (alkaline)"]])}
-${MN("pH goes DOWN when H⁺ goes UP", "Opposite directions, always. More H⁺ = lower pH = more acidic.")}
-${TBL(["pH", "Means"], [["0–14", "The scale. Logarithmic: 1 unit = 10× change in H⁺"], ["7", "Neutral (pure water)"], ["Below 7", "Acidic"], ["Above 7", "Basic"], ["7.35–7.45", "Arterial blood"], ["4.5–8.0", "Urine"]])}
-</section>
-<section class="pr"><h3>Three lines of defense</h3>
-${TBL(["Defense", "Speed / role"], [
-  ["Buffers", "Instant. Soak up or release H⁺ to resist swings. They DON'T remove H⁺, just lock it up"],
-  ["Lungs", "The first system to act. Breathe CO₂ off or hold it in"],
-  ["Kidneys", "Slowest but ULTIMATELY responsible. The only way to get rid of metabolic acids (lactic, uric, phosphoric). Excrete or reabsorb bicarbonate"]
-])}
-${TBL(["Buffer", "Main place"], [["Bicarbonate", "BLOOD (carbonic acid–bicarbonate system)"], ["Protein", "Inside CELLS"], ["Hemoglobin", "Inside RBCs"], ["Phosphate", "URINE"]])}
-${MN("Kidney trade", "To reabsorb bicarbonate, the kidney must secrete H⁺. More CO₂ → more H⁺ secretion.")}
-</section>`,
-"chunks":[
- {"t":"Acids, bases, pH","h":`${MN("Acid gives H⁺, base takes it", "More H⁺ = lower pH. 7 = neutral. Each unit = 10×. Blood 7.35–7.45.")}`,"q":[0,1,2,3,4,5,6,7]},
- {"t":"Buffers, lungs, kidneys","h":`${MN("Buffers instant, lungs first system, kidneys final say", "Bicarbonate = blood. Protein = cells. Hemoglobin = RBCs. Phosphate = urine.")}`,"q":[8,9,10,11,12,13,14,15,16]}
+const P = MKQ([
+[ /* CO2 and pH */
+["The normal range of blood pH is:","7.35 to 7.45",["6.8 to 7.0","7.8 to 8.0","7.0 to 7.2"],"Narrow, and tightly controlled."],
+["A blood pH below 7.35 is:","Acidosis",["Alkalosis","Normal","Hypoxia"],"Above 7.45 is alkalosis."],
+["CO₂ generally affects blood pH by:","Making it more acidic (lower pH) as CO₂ rises",["Making it more basic as CO₂ rises","Having no effect","Only changing O₂"],"CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻."],
+["Rising CO₂ lowers pH because CO₂:","Combines with water to make carbonic acid, which releases H⁺",["Binds hydroxide directly","Neutralizes bicarbonate","Is a base"],"CO₂ is acid in disguise."],
+["Hypoventilation causes CO₂ to ___ and pH to ___.","Rise; fall",["Fall; rise","Rise; rise","Fall; fall"],"Your COPD answer said hypoventilation and lower pH but skipped the CO₂ rise.",true],
+["Hyperventilation causes CO₂ to ___ and pH to ___.","Fall; rise",["Rise; fall","Rise; rise","Fall; fall"],"Respiratory alkalosis."],
+["Barbiturates suppress respiration. The chain is:","↓ breathing → CO₂ builds up → pH falls (acidosis)",["↓ breathing → CO₂ falls → pH rises","↑ breathing → CO₂ falls → pH rises","↓ breathing → O₂ rises → pH rises"],"Your post-lab went from hypoventilation straight to lower pH. The CO₂ step is the link.",true],
+["After an infusion of acid, the expected response is:","pH drops, then RR rises, CO₂ falls and pH is pulled back up",["pH rises, RR falls, CO₂ rises","pH drops and RR falls","No change"],"The lungs compensate."],
+["The FAST compensation (minutes) for a metabolic acidosis is:","Hyperventilation, which blows off CO₂",["Kidneys retaining bicarbonate","Hypoventilation","More sweating"],"Lungs are quick. Kidneys are slow."],
+["The SLOW compensation (hours to days) for a respiratory acidosis is:","Kidneys retaining bicarbonate and excreting H⁺",["Faster breathing","Slower breathing","A faster heart rate"],"Kidneys take their time."],
+["Chemoreceptors raise respiratory rate when blood H⁺ (acid):","Increases",["Decreases","Stays the same","Is buffered by hemoglobin only"],"More acid, faster breathing."]
 ],
-"q":[
-["An acid is any substance that:","Releases H⁺",["Accepts H⁺","Releases OH⁻ only","Has a pH above 7"],"Acids give."],
-["A base:","Accepts (binds) H⁺",["Releases H⁺","Always has pH below 7","Is always HCl"],"Bases take."],
-["HCl is a strong acid because it:","Dissociates readily, releasing lots of H⁺",["Binds H⁺ tightly","Has no hydrogen","Is a buffer"],"Strong tendency to dissociate."],
-["As H⁺ concentration rises, pH:","Falls",["Rises","Stays at 7","Becomes 14"],"Opposite directions."],
-["A pH of 7 is:","Neutral",["Acidic","Basic","The pH of blood"],"Pure water."],
-["A one-unit change in pH equals a change in H⁺ concentration of:","10×",["2×","100×","1×"],"The scale is logarithmic."],
-["Normal arterial blood pH is about:","7.35–7.45",["6.8–7.0","7.8–8.0","4.5–8.0"],"Slightly basic."],
-["Normal urine pH ranges from about:","4.5–8.0",["7.35–7.45","1–2","9–11"],"Her slide."],
-["Buffers work by:","Binding H⁺ when pH drops and releasing it when pH rises",["Eliminating H⁺ from the body","Making new acids","Raising CO₂"],"They resist swings; reversible."],
-["Buffers do NOT:","Eliminate H⁺ from the body",["Bind H⁺","Release H⁺","Resist pH changes"],"They lock it up until it can be dealt with."],
-["The primary buffer in the blood is:","Bicarbonate",["Phosphate","Hemoglobin","Protein"],"Carbonic acid–bicarbonate system."],
-["The primary buffer inside cells is:","Protein",["Bicarbonate","Phosphate","Hemoglobin"],"Intracellular."],
-["The primary buffer inside RBCs is:","Hemoglobin",["Phosphate","Bicarbonate","Albumin"],"Makes sense: RBCs are full of it."],
-["The primary buffer in urine is:","Phosphate",["Bicarbonate","Hemoglobin","Protein"],"Urinary buffer."],
-["Which system acts FIRST to correct a pH imbalance?","Respiratory",["Renal","Digestive","Endocrine"],"Breathing changes fast."],
-["Which organ is ultimately responsible for getting rid of metabolic acids?","Kidneys",["Lungs","Liver","Heart"],"The only way out for lactic, uric, phosphoric acids."],
-["For the kidney to reabsorb bicarbonate, it must:","Secrete H⁺",["Retain H⁺","Excrete CO₂","Release EPO"],"A trade."]
-]};
+[ /* sort the imbalance */
+["pH ↓ and CO₂ ↑ (opposite directions) suggests:","Respiratory acidosis",["Metabolic acidosis","Respiratory alkalosis","Metabolic alkalosis"],"Opposite = respiratory. CO₂ is driving the pH."],
+["pH ↓ and CO₂ ↓ (same direction) suggests:","Metabolic acidosis with respiratory compensation",["Respiratory acidosis","Respiratory alkalosis","Normal"],"Same = metabolic. CO₂ is the lungs compensating."],
+["pH ↑ and CO₂ ↓ suggests:","Respiratory alkalosis",["Metabolic alkalosis","Respiratory acidosis","Metabolic acidosis"],"Hyperventilation. Opposite = respiratory."],
+["pH ↑ and CO₂ ↑ suggests:","Metabolic alkalosis with respiratory compensation",["Respiratory alkalosis","Respiratory acidosis","Metabolic acidosis"],"Same = metabolic. The lungs hold CO₂ to pull pH down."],
+["If the CO₂ change moves in the SAME direction as the pH change, the CO₂ change is:","The compensation, not the cause",["The cause of the pH change","Unrelated","A lab error"],"This is the test behind 'could the CO₂ change have induced the pH change?'"],
+["If the CO₂ change moves OPPOSITE to the pH change, the CO₂ change:","Could have caused the pH change",["Is the compensation","Is irrelevant","Is impossible"],"CO₂ drives pH in the opposite direction."],
+["Which condition produces metabolic acidosis?","Lactic acid buildup from anaerobic metabolism",["COPD","Barbiturate overdose","Hyperventilation"],"Cells without enough O₂ make lactic acid."],
+["Which is a cause of metabolic alkalosis?","Prolonged vomiting (loss of stomach acid)",["Diabetic ketoacidosis","COPD","Severe diarrhea"],"Diarrhea loses bicarbonate and causes acidosis."]
+]
+]);
 
-C.a_imb = {"name":"Acidosis & Alkalosis","primer":`
-<section class="pr"><h3>Step 1 always: is the cause breathing or not?</h3>
-${TBL(["", "Cause", "Examples"], [
-  ["Respiratory ACIDOSIS", "Too little breathing → CO₂ builds up", "Holding breath, COPD/asthma, barbiturates or other drugs suppressing breathing"],
-  ["Respiratory ALKALOSIS", "Too much breathing → CO₂ blown off", "Hyperventilation, panic attack"],
-  ["Metabolic ACIDOSIS", "Too much acid OR lost bicarbonate (not CO₂)", "Diabetic ketoacidosis, lactic acid, severe DIARRHEA, kidney failure"],
-  ["Metabolic ALKALOSIS", "Lost acid OR too much bicarbonate", "Excessive VOMITING (lose stomach acid), too many ANTACIDS"]
+C.l12_ph = {"name":"pH, CO₂ & Compensation","primer":`
+<section class="pr"><h3>CO₂ is acid in disguise</h3>
+${MN("CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻", "More CO₂ means more H⁺, so pH drops. Normal pH 7.35–7.45. Below = acidosis. Above = alkalosis.")}
+${TBL(["Breathing", "CO₂", "pH", "Result"], [
+  ["Hypoventilation", "↑", "↓", "Respiratory acidosis"],
+  ["Hyperventilation", "↓", "↑", "Respiratory alkalosis"]
 ])}
-${MN("Diarrhea = acidosis, vomiting = alkalosis", "Diarrhea loses bicarbonate (base). Vomiting loses stomach acid.")}
+${MN("Compensation speed", "Lungs: minutes (change breathing rate). Kidneys: hours to days (retain or dump bicarbonate and H⁺).")}
 </section>
-<section class="pr"><h3>Step 2: compensation</h3>
-${MN("Metabolic problems: the lungs compensate", "Metabolic ACIDOSIS → HYPERventilate to blow off CO₂ (acid). Metabolic ALKALOSIS → HYPOventilate to keep CO₂.")}
-${MN("Respiratory problems: breathing CAN'T compensate", "Breathing caused it. The kidneys have to fix it.")}
-<p class="mono" style="font-size:18px"><b>CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺</b></p>
-${MN("Run the formula", "Less breathing → CO₂ up → H⁺ up → pH down. More breathing → CO₂ down → H⁺ down → pH up. Normal bicarbonate:carbonic acid ratio is 20:1.")}
-</section>
-<section class="pr"><h3>Her two practice problems</h3>
-${TBL(["Scenario", "Cause type", "What happens"], [
-  ["Vomiting stomach acid raises blood pH", "Metabolic alkalosis", "Breathing SLOWS to compensate → CO₂ UP, O₂ DOWN"],
-  ["Barbiturates suppress breathing", "Respiratory acidosis", "CO₂ UP, O₂ DOWN, pH DOWN"]
+<section class="pr"><h3>The sorting rule</h3>
+${MN("OPPOSITE = Respiratory. SAME = Metabolic.", "If pH and CO₂ move in OPPOSITE directions, CO₂ is driving the pH, so it's respiratory. If they move the SAME direction, the CO₂ change is the lungs compensating, so the cause is metabolic.")}
+${TBL(["pH", "CO₂", "Imbalance", "Who compensates"], [
+  ["↓", "↑", "Respiratory acidosis", "Kidneys (slow)"],
+  ["↑", "↓", "Respiratory alkalosis", "Kidneys (slow)"],
+  ["↓", "↓", "Metabolic acidosis", "Lungs (fast, ↑ RR)"],
+  ["↑", "↑", "Metabolic alkalosis", "Lungs (fast, ↓ RR)"]
 ])}
-${TBL(["Symptoms", "Acidosis", "Alkalosis"], [["Nervous system", "Headache, sleepiness, confusion, coma (depressed)", "Confusion, light-headedness, tingling, stupor (excited)"], ["Muscles", "Seizures, weakness", "Twitching, prolonged spasms, convulsions"]])}
-${MN("Metabolic acidosis extras", "Potassium shifts out of cells, nausea, anorexia, stupor, coma.")}
+${MN("Causes", "Respiratory acidosis: COPD, barbiturates. Metabolic acidosis: lactic acid, ketones, diarrhea. Metabolic alkalosis: vomiting.")}
 </section>`,
 "chunks":[
- {"t":"Respiratory causes","h":`${MN("Too little breathing = acidosis. Too much = alkalosis.", "COPD, barbiturates, holding breath → acidosis. Panic attack → alkalosis. Lungs can't compensate for themselves.")}`,"q":[0,1,2,3,4,5]},
- {"t":"Metabolic causes","h":`${MN("Diarrhea = acidosis, vomiting = alkalosis", "Ketoacidosis, lactic acid, kidney failure → acidosis. Antacids → alkalosis.")}`,"q":[6,7,8,9,10,11,12]},
- {"t":"Compensation","h":`${MN("Metabolic acidosis → breathe faster. Metabolic alkalosis → breathe slower.", "Run the formula: less breathing → CO₂ up → pH down.")}`,"q":[13,14,15,16,17,18,19,20,21]}
+ {"t":"CO₂ and pH","h":`${MN("More CO₂ = lower pH. Hypoventilate: CO₂ ↑ pH ↓.", "Lungs compensate in minutes. Kidneys in days. Don't skip the CO₂ step in a chain.")}`,"q":P.r[0]},
+ {"t":"Sort the imbalance","h":`${MN("Opposite = Respiratory. Same = Metabolic.", "Same direction means CO₂ is the compensation, not the cause.")}`,"q":P.r[1]}
 ],
-"q":[
-["Holding your breath (CO₂ retention) leads to:","Respiratory acidosis",["Respiratory alkalosis","Metabolic acidosis","Metabolic alkalosis"],"CO₂ builds up."],
-["A panic attack with rapid breathing leads to:","Respiratory alkalosis",["Respiratory acidosis","Metabolic acidosis","Metabolic alkalosis"],"Too much CO₂ blown off."],
-["A patient with severe COPD retaining CO₂ is most likely in:","Respiratory acidosis",["Respiratory alkalosis","Metabolic alkalosis","Normal balance"],"Can't get CO₂ out."],
-["The hallmark of respiratory acidosis is elevated:","Arterial pCO₂ and H⁺",["Bicarbonate only","O₂","pH"],"Both CO₂ and H⁺ up."],
-["Barbiturates suppress ventilation. CO₂, O₂ and pH change how?","CO₂ up, O₂ down, pH down",["CO₂ down, O₂ up, pH up","CO₂ up, O₂ up, pH up","No change"],"Her practice problem: respiratory acidosis."],
-["Can breathing compensate for a respiratory acid-base problem?","No; breathing caused it",["Yes, always","Only for alkalosis","Only during sleep"],"The kidneys have to handle it."],
-["Diabetic ketoacidosis causes:","Metabolic acidosis",["Respiratory acidosis","Metabolic alkalosis","Respiratory alkalosis"],"Excess acid production."],
-["Excess lactic acid from anaerobic metabolism causes:","Metabolic acidosis",["Metabolic alkalosis","Respiratory alkalosis","Respiratory acidosis"],"Excess acid production."],
-["Severe diarrhea causes metabolic acidosis because it:","Loses bicarbonate",["Loses stomach acid","Raises CO₂","Adds bicarbonate"],"Lose the base, left with acid."],
-["Kidney failure tends to cause:","Metabolic acidosis",["Metabolic alkalosis","Respiratory alkalosis","Nothing"],"Acid isn't excreted."],
-["Excessive vomiting causes:","Metabolic alkalosis",["Metabolic acidosis","Respiratory acidosis","Respiratory alkalosis"],"Lose stomach acid (H⁺)."],
-["Taking way too many antacids can cause:","Metabolic alkalosis",["Metabolic acidosis","Respiratory acidosis","Respiratory alkalosis"],"Excess bicarbonate intake."],
-["Metabolic acidosis is a decrease in the ratio of:","Bicarbonate to carbonic acid",["CO₂ to O₂","H⁺ to OH⁻ in urine","Sodium to potassium"],"Normal ratio is 20:1."],
-["The normal bicarbonate to carbonic acid ratio is:","20:1",["1:1","1:20","7:1"],"Her slide."],
-["The body compensates for metabolic acidosis by:","Hyperventilating",["Hypoventilating","Holding its breath","Vomiting"],"Blow off CO₂ (acid)."],
-["The body compensates for metabolic alkalosis by:","Hypoventilating",["Hyperventilating","Sweating","Shivering"],"Keep CO₂ to rebuild acid."],
-["Vomiting raises blood pH. How do ventilation, CO₂ and O₂ change?","Ventilation down, CO₂ up, O₂ down",["Ventilation up, CO₂ down, O₂ up","No change","Ventilation up, CO₂ up"],"Her practice problem."],
-["Breathing out more CO₂ shifts the formula:","Left, lowering H⁺ and raising pH",["Right, raising H⁺","Left, raising H⁺","Not at all"],"CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺."],
-["Which change increases ventilation?","Low pH",["High pH","High O₂","Low CO₂"],"Low pH, high CO₂, low O₂ all speed breathing."],
-["Shifting of potassium out of cells, nausea and possible coma are effects of:","Metabolic acidosis",["Metabolic alkalosis","Respiratory alkalosis","Normal pH"],"Her characteristics list."],
-["Hyperirritability, spasms and convulsions are characteristic of:","Metabolic alkalosis",["Metabolic acidosis","Respiratory acidosis","Anemia"],"Alkalosis excites the nervous system."],
-["Tingling in the face and hands with twitching muscles suggests:","Alkalosis",["Acidosis","Hypothermia","Anemia"],"Alkalosis = excitable."]
-]};
+"q":P.q};
+
+const Z = MKQ([
+[ /* COPD */
+["A patient with a long smoking history and COPD has labored breathing with prolonged exhalation. Which imbalance is expected?","Respiratory acidosis",["Metabolic acidosis","Respiratory alkalosis","Metabolic alkalosis"],"CO₂ is retained."],
+["In the COPD patient, CO₂ is expected to:","Rise",["Fall","Stay the same","Disappear"],"The lungs can't clear it. Your post-lab named hypoventilation but not the CO₂ change.",true],
+["In the COPD patient, pH is expected to:","Fall",["Rise","Stay the same","Fluctuate wildly"],"More CO₂, more acid."],
+["What caused the COPD patient's imbalance?","Impaired ventilation (the lungs can't clear CO₂)",["Lactic acid production","Kidney failure","Excess bicarbonate"],"A lung problem."],
+["The compensation for the COPD patient's acidosis is:","Renal (the kidneys retain bicarbonate)",["Respiratory (faster breathing)","Cardiac (faster heart rate)","There is no compensation"],"The lungs are the problem, so the kidneys step in."],
+["Why can't the lungs compensate for the COPD patient?","The lungs are the cause of the problem",["They're too fast","The kidneys block them","pH is normal"],"You can't ask the broken organ to fix itself."]
+],
+[ /* heart failure */
+["A patient with chronic heart failure is pale, disoriented, breathing rapidly, with leg swelling and an elevated heart rate. Cells are running anaerobically. Which acid builds up?","Lactic acid",["Carbonic acid from hypoventilation","Hydrochloric acid","Nitric acid"],"Anaerobic metabolism makes lactic acid."],
+["That patient's primary imbalance is:","Metabolic acidosis",["Respiratory acidosis","Respiratory alkalosis","Metabolic alkalosis"],"Acid from cell metabolism."],
+["In the heart failure patient, pH, CO₂ and respiratory rate are expected to:","pH ↓, CO₂ ↓, RR ↑",["pH ↓, CO₂ ↑, RR ↓","pH ↑, CO₂ ↓, RR ↑","pH ↓, CO₂ ↓, RR ↓"],"The lungs blow off CO₂ to pull pH back up."],
+["What caused the heart failure patient's imbalance?","The heart isn't pumping enough blood, so cells go anaerobic and make lactic acid",["COPD","Hypoventilation","Prolonged vomiting"],"A circulation problem leading to a metabolism problem."],
+["The compensation for the heart failure patient's acidosis is:","Respiratory (hyperventilation lowers CO₂)",["Renal only","None","A lower respiratory rate"],"Fast."]
+],
+[ /* compare */
+["Which patient's imbalance is caused by ventilation, and which by cellular metabolism?","COPD = ventilation. Heart failure = cellular metabolism",["COPD = metabolism. Heart failure = ventilation","Both ventilation","Both cellular metabolism"],"Your post-lab named the first. Make sure you can name the second."],
+["Why does the heart failure patient breathe rapidly?","The lungs are compensating for the acid",["The patient has COPD","Hyperventilation is the cause","Low CO₂ triggers faster breathing"],"Chemoreceptors respond to acid."],
+["Both patients have fatigue, shortness of breath and poor oxygenation. What separates the two imbalances?","The direction of CO₂ compared with pH",["Their blood type","Their heart rate only","Their body temperature"],"Opposite = respiratory. Same = metabolic."],
+["Which pattern fits the COPD patient?","pH ↓, CO₂ ↑, kidneys compensate",["pH ↓, CO₂ ↓, lungs compensate","pH ↑, CO₂ ↓, kidneys compensate","pH ↑, CO₂ ↑, lungs compensate"],"Opposite directions, so respiratory."]
+]
+]);
+
+C.l12_cases = {"name":"ER Patient Cases","primer":`
+<section class="pr"><h3>Two patients, same complaints, different causes</h3>
+${TBL(["", "Patient 1: COPD", "Patient 2: Heart failure"], [
+  ["Clues", "Smoker, labored breathing, prolonged exhale", "Swollen legs, pale, disoriented, fast breathing, elevated HR"],
+  ["pH / CO₂ / RR", "pH ↓ / CO₂ ↑ / hypoventilation", "pH ↓ / CO₂ ↓ / RR ↑"],
+  ["Imbalance", "Respiratory acidosis", "Metabolic acidosis (lactic acid)"],
+  ["Cause", "Ventilation: the lungs can't clear CO₂", "Cellular metabolism: cells go anaerobic"],
+  ["Compensation", "KIDNEYS (slow)", "RESPIRATORY (fast)"]
+])}
+${MN("Hook", "COPD: the lungs ARE the problem, so the kidneys must rescue. Heart failure: the cells are the problem, so the lungs rescue.")}
+${MN("Same symptoms, different mechanism", "Check the CO₂: opposite to pH means respiratory, same as pH means metabolic.")}
+</section>`,
+"chunks":[
+ {"t":"Patient 1: COPD","h":`${MN("Lungs can't clear CO₂: CO₂ ↑, pH ↓.", "Respiratory acidosis. Kidneys compensate, because the lungs are broken.")}`,"q":Z.r[0]},
+ {"t":"Patient 2: Heart failure","h":`${MN("Cells go anaerobic: lactic acid. pH ↓, CO₂ ↓, RR ↑.", "Metabolic acidosis. Lungs compensate.")}`,"q":Z.r[1]},
+ {"t":"Compare the two","h":`${MN("COPD = ventilation. Heart failure = cellular metabolism.", "Opposite = respiratory. Same = metabolic.")}`,"q":Z.r[2]}
+],
+"q":Z.q};
 
 Object.assign(CATS, C);
-UNITS.push({"name":"Acid-Base Balance","deck":"Obj 59–72 · Respiratory, part B","cats":["a_ph","a_imb"],"tab":"acid"});
-W.acid = [
-  ["First question: breathing or not?","Breathing causes = respiratory. Everything else = metabolic."],
-  ["Diarrhea = acidosis, vomiting = alkalosis","Lose base vs lose stomach acid."],
-  ["Lungs compensate for metabolic problems","Acidosis → breathe faster. Alkalosis → breathe slower. They can't fix their own (respiratory) problems."],
-  ["Bicarbonate in blood, phosphate in urine","Protein inside cells, hemoglobin inside RBCs."],
-  ["Blood pH range","Her slides say both 7.35–7.4 and 7.35–7.45. Pick whichever choice starts at 7.35."]
+UNITS.push({"name":"Lab 12 · Blood Gas and pH Homeostasis","deck":"CO₂, pH, compensation and the two ER patients","cats":["l12_ph","l12_cases"],"tab":"l12"});
+W.l12 = [
+  ["Don't skip the CO₂ step","Hypoventilation → CO₂ ↑ → pH ↓. Your barbiturate and COPD answers went straight to lower pH."],
+  ["Opposite = Respiratory, Same = Metabolic","pH and CO₂ opposite: CO₂ is the cause. Same direction: CO₂ is the compensation."],
+  ["COPD: kidneys compensate. Heart failure: lungs compensate.","The broken organ can't fix itself."],
+  ["Acid infusion: pH drops FIRST","Then RR ↑, CO₂ ↓, pH pulled back up."]
 ];
 })();
-
 </script>
+
 <script>
-/* ================= TAB 4 · THERMOREGULATION (Obj 73–74) ================= */
+/* ================= LAB 13 · FLUID, ELECTROLYTE BALANCE AND RENAL FUNCTION ================= */
 (function(){
 const C = {};
 
-C.t_loss = {"name":"Body Temp & Heat Loss","primer":`
-<section class="pr"><h3>Core and shell</h3>
-${TBL(["Region", "Fact"], [
-  ["Core (skull, chest, abdomen)", "PRECISELY regulated"],
-  ["Shell (skin)", "Varies a lot. It's the heat-loss surface"]
-])}
-${TBL(["Reading", "Fact"], [["Oral", "98.6°F (shell)"], ["Rectal", "About 0.7° HIGHER than oral (core)"], ["Axillary", "98.6°F, doesn't swing with food or drink"], ["Otic (ear)", "Shell, 98.6°F"]])}
-${MN("Homeothermic", "We keep body temp in a narrow range (96–100°F) no matter the weather. Temp = heat production vs. heat loss and retention.")}
-${TBL(["Fact", "Number"], [["Daily swing", "1–1.8°F: LOW in the morning, HIGH in late afternoon/evening"], ["Women, 2nd half of cycle", "Higher, from PROGESTERONE (spike ~day 14)"], ["Convulsions", "106°F"], ["Absolute limit for life", "110°F"], ["Exercising muscle", "Makes 30–40× the heat of the rest of the body"], ["Biggest heat makers at rest", "Heart, brain, liver (most metabolically active)"]])}
+const O = MKQ([
+[ /* osmolarity logic */
+["Osmolarity measures:","The concentration of dissolved solutes",["Blood pressure","Blood volume","pH"],"Salty-ness."],
+["Normal plasma osmolarity is about:","300 mOsm/L (0.3 Osm)",["30 mOsm/L","3000 mOsm/L","0 mOsm/L"],"Tightly controlled."],
+["Plasma osmolarity is mostly set by:","Sodium (the main extracellular cation) and water",["Protein only","Glucose only","Calcium"],"Na⁺ and water balance."],
+["If the kidneys retain more sodium (water and other electrolytes unchanged), plasma osmolarity will:","Increase",["Decrease","Stay the same","Fall then rise"],"More solute."],
+["If the kidneys excrete more water (electrolytes unchanged), plasma osmolarity will:","Increase",["Decrease","Stay the same","Double"],"The same solute in less water."],
+["If the kidneys retain more water but excrete more sodium, plasma osmolarity will:","Decrease",["Increase","Stay the same","Depend on potassium only"],"Less solute in more water."],
+["Which hormone changes produce 'retain water, lose sodium'?","↑ ADH and ↓ aldosterone",["↓ ADH and ↑ aldosterone","↑ ADH and ↑ aldosterone","↓ ADH and ↓ aldosterone"],"Osmolarity falls."],
+["Which hormone changes maximize water retention?","↑ ADH and ↑ aldosterone",["↓ ADH and ↓ aldosterone","↑ ADH and ↓ aldosterone","↓ ADH and ↑ aldosterone"],"Both save fluid."]
+],
+[ /* hormones */
+["ADH (antidiuretic hormone) causes the kidneys to:","Reabsorb water ('saves water')",["Reabsorb sodium and secrete K⁺","Excrete more water","Excrete sodium"],"ADH = water."],
+["Aldosterone causes the kidneys to:","Reabsorb Na⁺ and secrete K⁺",["Reabsorb water only","Excrete Na⁺ and retain K⁺","Excrete water"],"'Saves Na, loses K.'"],
+["ADH is released from the:","Posterior pituitary",["Adrenal cortex","Kidney","Thyroid"],"Made in the hypothalamus."],
+["Aldosterone is secreted by the:","Adrenal cortex",["Posterior pituitary","Kidney","Hypothalamus"],"A steroid hormone."],
+["ADH makes the collecting duct reabsorb water by adding:","Aquaporins (water channels)",["Sodium pumps","Potassium channels","Insulin receptors"],"More channels, more water back in."]
+],
+[ /* high, low, low BP */
+["What is the hormonal response to INCREASED plasma osmolarity?","↑ ADH and ↓ aldosterone",["↓ ADH and ↑ aldosterone","↑ ADH and ↑ aldosterone","↓ ADH and ↓ aldosterone"],"Add water, dump sodium."],
+["What is the hormonal response to DECREASED plasma osmolarity?","↓ ADH and ↑ aldosterone",["↑ ADH and ↓ aldosterone","↑ ADH and ↑ aldosterone","↓ ADH and ↓ aldosterone"],"Dump water, keep sodium."],
+["How does the response to high osmolarity correct the problem?","Lower aldosterone lets Na⁺ be lost and higher ADH retains water",["Higher aldosterone adds Na⁺","Lower ADH adds water","Both hormones fall"],"Dilute and de-salt."],
+["How does the response to low osmolarity correct the problem?","Higher aldosterone retains Na⁺ and lower ADH lets water go",["Lower aldosterone and higher ADH","Both hormones rise","Both hormones fall"],"Concentrate it back up."],
+["During low blood pressure, ADH and aldosterone:","Both increase, maximizing water retention",["Both decrease","ADH decreases and aldosterone increases","Only aldosterone increases"],"Save fluid volume to raise BP."],
+["Someone eats a very salty meal and drinks little water. The expected hormone response is:","↑ ADH and ↓ aldosterone",["↓ ADH and ↑ aldosterone","↑ both","↓ both"],"High osmolarity."],
+["Someone drinks a huge amount of plain water. The expected hormone response is:","↓ ADH and ↑ aldosterone",["↑ ADH and ↓ aldosterone","↑ both","↓ both"],"Low osmolarity."]
+]
+]);
+
+C.l13_osm = {"name":"Osmolarity, ADH & Aldosterone","primer":`
+<section class="pr"><h3>Osmolarity is salty-ness</h3>
+${MN("Normal plasma osmolarity is about 300 mOsm/L", "More solute or less water: osmolarity ↑. Less solute or more water: osmolarity ↓. Sodium is the main solute.")}
+${TBL(["Kidney change", "Osmolarity"], [["Retain more Na⁺", "↑"], ["Excrete more water", "↑"], ["Retain more water, excrete more Na⁺", "↓"]])}
 </section>
-<section class="pr"><h3>Four ways to lose heat</h3>
-${TBL(["Mechanism", "How", "Share", "Picture"], [
-  ["Radiation", "Infrared waves to cooler objects", "60%, the BIGGEST", "A crowded room heating up"],
-  ["Conduction", "Direct contact. Water conducts better than air", "15%", "Warm butt on a cold chair"],
-  ["Convection", "Moving air or water carries heat away", "", "A fan"],
-  ["Evaporation", "Water absorbs heat and leaves as vapor", "25% (insensible)", "Sweat"]
+<section class="pr"><h3>ADH = water. Aldosterone = sodium.</h3>
+${TBL(["Hormone", "From", "Does"], [
+  ["ADH", "Posterior pituitary", "Collecting duct reabsorbs WATER (aquaporins). 'Saves water'"],
+  ["Aldosterone", "Adrenal cortex", "Reabsorbs Na⁺, secretes K⁺. 'Saves Na, loses K'"]
 ])}
-${MN("Insensible vs sensible", "INSENSIBLE perspiration: constant evaporation from lungs, mouth and skin that you can't feel. SENSIBLE: the sweat you can feel (heat, exercise, stress).")}
-${MN("Heat flows warm → cool", "Always down its gradient, like everything else this unit.")}
+${TBL(["Situation", "ADH", "Aldosterone", "Net effect"], [
+  ["HIGH osmolarity", "↑", "↓", "Add water, dump sodium"],
+  ["LOW osmolarity", "↓", "↑", "Dump water, keep sodium"],
+  ["LOW blood pressure", "↑", "↑", "Save everything"],
+  ["Maximize water retention", "↑", "↑", "Both together"]
+])}
+${MN("Hook", "Too salty: add water (ADH up), dump salt (aldosterone down). Too watery: dump water (ADH down), keep salt (aldosterone up). Low BP: save everything.")}
 </section>`,
 "chunks":[
- {"t":"Core vs shell","h":`${MN("Core is locked, shell drifts", "Rectal = core, ~0.7° higher than oral.")}`,"q":[0,1,2,3]},
- {"t":"The numbers","h":`${MN("96–100 normal. 106 convulsions. 110 limit.", "Lowest in the morning. Progesterone raises it in the 2nd half of the cycle.")}`,"q":[4,5,6,7,8,9]},
- {"t":"Heat loss","h":`${MN("Radiation 60, evaporation 25, conduction 15", "Convection = moving air (fan). Water conducts heat better than air.")}`,"q":[10,11,12,13,14,15,16,17]}
+ {"t":"Osmolarity logic","h":`${MN("More solute or less water = osmolarity ↑.", "Retain Na⁺ ↑. Excrete water ↑. Retain water + lose Na⁺ ↓.")}`,"q":O.r[0]},
+ {"t":"What each hormone does","h":`${MN("ADH = water (aquaporins). Aldosterone = Na⁺ in, K⁺ out.", "ADH from the posterior pituitary. Aldosterone from the adrenal cortex.")}`,"q":O.r[1]},
+ {"t":"High, low and low BP","h":`${MN("High osm: ADH ↑, aldo ↓. Low osm: ADH ↓, aldo ↑. Low BP: both ↑.", "Match the hormones to the problem.")}`,"q":O.r[2]}
 ],
-"q":[
-["Which body region's temperature is precisely regulated?","Core",["Shell","Skin of the hands","Feet"],"Skull, chest and abdomen organs."],
-["The shell is mainly the:","Skin",["Liver","Brain","Heart"],"The heat-loss surface."],
-["Compared to oral temperature, rectal temperature is usually:","About 0.7° higher",["About 0.7° lower","The same","2° lower"],"Rectal reflects the core."],
-["We maintain body temperature in a narrow range regardless of the weather, so we're called:","Homeothermic",["Ectothermic","Poikilothermic","Hypothermic"],"Keeps chemical reactions steady."],
-["Normal body temperature stays between about:","96 and 100°F",["90 and 95°F","100 and 104°F","98 and 99°F only"],"Despite big outdoor changes."],
-["Body temperature is usually lowest:","In the morning",["In late afternoon","In the evening","After exercise"],"Highest late afternoon/evening."],
-["Women's temperature is higher in the second half of the menstrual cycle because of:","Progesterone",["Estrogen","Insulin","Cortisol"],"The basis of ovulation predictor kits."],
-["Convulsions typically occur at a body temperature of about:","106°F",["100°F","110°F","95°F"],"Her slide."],
-["The absolute upper limit for life is about:","110°F",["106°F","104°F","120°F"],"Proteins denature."],
-["During exercise, skeletal muscle heat production is about how much higher than the rest of the body?","30–40×",["2×","100×","No higher"],"Muscle is a furnace."],
-["The largest share of heat loss at rest is by:","Radiation (60%)",["Conduction","Evaporation","Convection"],"Infrared waves."],
-["Heat lost through direct contact, like sitting on a cold chair, is:","Conduction",["Radiation","Convection","Evaporation"],"About 15%."],
-["Why do you lose more heat in cold water than cold air?","Water conducts heat better than air",["Water is warmer","Air conducts better","Water stops radiation"],"Conduction."],
-["A fan cools you mainly by:","Convection",["Conduction","Radiation","Insensible perspiration"],"Moving air replaces warmed air."],
-["Losing heat as water turns to vapor is:","Evaporation",["Convection","Radiation","Conduction"],"About 25%."],
-["Constant, unfelt water loss through lungs, mouth and skin is:","Insensible perspiration",["Sensible perspiration","Convection","Piloerection"],"You can't feel it."],
-["Sweat you can feel during exercise is:","Sensible perspiration",["Insensible perspiration","Radiation","Conduction"],"Triggered by heat or stress."],
-["Which organs produce the most heat at rest?","Heart, brain and liver",["Skin, hair and nails","Bones","Fat tissue"],"Most metabolically active."]
-]};
+"q":O.q};
 
-C.t_ctrl = {"name":"Hypothalamus, Fever & Heat Illness","primer":`
-<section class="pr"><h3>The hypothalamus is the thermostat</h3>
-${MN("Two kinds of sensors", "Peripheral thermoreceptors (skin) and central thermoreceptors (deep organs, hypothalamus). The central ones matter more, since the core must stay constant.")}
-${TBL(["Too COLD: make and keep heat", "Too HOT: lose heat"], [
-  ["Norepinephrine raises metabolic rate (chemical thermogenesis)", "VASODILATE skin vessels → you turn red → lose heat by radiation, conduction, convection"],
-  ["SHIVERING", "SWEATING (evaporation). Humidity blocks it: Ohio heat feels worse than Arizona heat"],
-  ["Thyroxine (slow, seasonal): TRH → TSH → thyroxine", "Burn fat stores (less insulation)"],
-  ["VASOCONSTRICT skin vessels → hands turn white, heat kept in the core", ""],
-  ["Less sweat, more insulation, PILOERECTION (goosebumps)", ""]
-])}
-${MN("Too much vasoconstriction", "Frostbite. Raynaud's syndrome = pathological vasoconstriction.")}
-${MN("Too hot destroys proteins, too cold breaks rhythm", "Fever too high denatures proteins. Hypothermia causes cardiac arrhythmias.")}
+const R = MKQ([
+[ /* RAAS */
+["Low blood pressure causes the kidneys to release:","Renin",["Aldosterone","ADH","Angiotensin II"],"From the juxtaglomerular cells."],
+["Renin is released in response to:","Low blood pressure or low kidney perfusion",["High blood pressure","High blood pH","High blood glucose"],"The kidney senses low flow."],
+["Renin converts angiotensinogen into:","Angiotensin I",["Angiotensin II","Aldosterone","ADH"],"Renin is the enzyme at the start of the chain."],
+["Angiotensin I is converted to angiotensin II by:","ACE (in the lungs)",["Renin","ADH","Thrombin"],"Angiotensin-converting enzyme."],
+["Angiotensin II raises BP directly by causing:","Vasoconstriction",["Vasodilation","A lower heart rate","Water loss"],"Raises resistance. Matches your post-lab answer."],
+["Besides vasoconstriction, angiotensin II stimulates:","Aldosterone release (also ADH and thirst)",["Insulin release","Renin inhibition","Lower blood volume"],"Everything pushes BP up."],
+["The renin-angiotensin system is an example of:","Negative feedback that raises BP when it is low",["Positive feedback","An open loop","Nothing"],"The response reverses the problem."],
+["A hemorrhage lowers BP. The kidneys release renin, so ___ rises and ___ is retained.","Angiotensin II; sodium and water",["Insulin; glucose","Renin inhibitors; water","ADH only; potassium"],"Vasoconstriction plus fluid retention."]
+],
+[ /* potassium */
+["Aldosterone raises Na⁺ reabsorption and ___ K⁺ secretion.","Increases",["Decreases","Doesn't change","Stops"],"It swaps Na⁺ in for K⁺ out."],
+["With high aldosterone, serum potassium tends to be:","Low",["High","Unchanged","Undetectable"],"K⁺ is lost in the urine."],
+["With low aldosterone, serum potassium tends to be:","High",["Low","Unchanged","Zero"],"K⁺ is retained."],
+["High sodium intake raises osmolarity, which ___ aldosterone and leads to ___ serum potassium.","Lowers; high",["Raises; low","Lowers; low","Raises; high"],"No aldosterone: Na⁺ is lost and K⁺ stays.",true],
+["Low sodium intake lowers osmolarity, which ___ aldosterone and leads to ___ serum potassium.","Raises; low",["Lowers; high","Raises; high","Lowers; low"],"Your post-lab covered only the high-sodium half. This is the other half.",true],
+["Why does high serum K⁺ develop during a high-sodium diet?","Aldosterone is low, so Na⁺ is lost in urine but K⁺ is retained",["Aldosterone is high, so K⁺ is retained","ADH is high, so K⁺ is concentrated","Aldosterone removes K⁺ in urine"],"Your post-lab explained this one."],
+["Why does low serum K⁺ develop during a low-sodium diet?","Aldosterone is high, so it saves Na⁺ and dumps K⁺ in urine",["Aldosterone is low, so K⁺ is lost","ADH is low","Renin is low so K⁺ is lost"],"The mirror image.",true],
+["Aldosterone is best summed up as:","'Saves Na⁺, loses K⁺'",["'Saves water only'","'Saves K⁺, loses Na⁺'","'Loses water and Na⁺'"],"Hook it."]
+],
+[ /* putting it together */
+["Cause → mechanism → response for HIGH osmolarity:","High osmolarity → ↑ ADH and ↓ aldosterone → kidneys retain water and lose Na⁺ → osmolarity falls",["High osmolarity → ↓ ADH and ↑ aldosterone → osmolarity falls","High osmolarity → ↑ both hormones → osmolarity falls","High osmolarity → no hormone change"],"Add water, dump salt."],
+["Cause → mechanism → response for LOW osmolarity:","Low osmolarity → ↓ ADH and ↑ aldosterone → kidneys lose water and keep Na⁺ → osmolarity rises",["Low osmolarity → ↑ ADH and ↓ aldosterone","Low osmolarity → ↑ both hormones","Low osmolarity → no hormone change"],"Dump water, keep salt."],
+["How do the changes in ADH and aldosterone during low BP affect water reabsorption?","Both increase reabsorption, maximizing water retention",["ADH increases and aldosterone decreases it","Both decrease it","Neither changes it"],"Same as your post-lab."]
+]
+]);
+
+C.l13_raas = {"name":"RAAS, Potassium & Putting It Together","primer":`
+<section class="pr"><h3>The renin chain</h3>
+${FLOW([["Low BP", "Kidney senses low flow"], ["Renin released", "Angiotensinogen → angiotensin I"], ["ACE", "Angiotensin I → angiotensin II"], ["Angiotensin II", "Vasoconstriction + aldosterone + ADH + thirst"], ["BP ↑", "Back toward normal"]])}
+${MN("Hook", "Renin is the match. Angiotensin II is the fire: it squeezes the vessels and calls in aldosterone and ADH.")}
 </section>
-<section class="pr"><h3>Fever = the thermostat gets turned UP</h3>
-${FLOW([["Infection", "WBCs release PYROGENS"], ["Hypothalamus", "Releases PROSTAGLANDINS"], ["Thermostat", "Reset higher"], ["Chill stage", "Body thinks it's cold: shivers, skin cold"], ["Fever breaks", "Thermostat back down: sweating, warm skin"]])}
-${MN("Why aspirin, ibuprofen, Tylenol work", "They block prostaglandins, so the thermostat drops.")}
-${MN("Fever helps, up to a point", "Slows some bacteria and raises heart rate so WBCs arrive faster. Crisis: proteins denature, brain damage. Death above ~110 or below ~75°F.")}
-</section>
-<section class="pr"><h3>Heat exhaustion vs heat stroke</h3>
-${TBL(["", "Heat exhaustion", "Heat stroke"], [
-  ["Is the body still cooling?", "YES: still sweating", "NO: cooling has FAILED"],
-  ["Skin", "Cool, moist, pale (clammy)", "Hot, DRY, red"],
-  ["Temp", "Not above 104°F", "Over 104°F (can hit 105–106)"],
-  ["Response", "Shade, water, cool off", "Call 911, emergency"]
+<section class="pr"><h3>Aldosterone is a swap meet</h3>
+${MN("Na⁺ in, K⁺ out", "High aldosterone: K⁺ is dumped, so serum K⁺ is LOW. Low aldosterone: K⁺ stays, so serum K⁺ is HIGH.")}
+${TBL(["Sodium intake", "Osmolarity", "Aldosterone", "Serum K⁺"], [
+  ["HIGH", "↑", "↓", "HIGH"],
+  ["LOW", "↓", "↑", "LOW"]
 ])}
-${MN("Two kinds of heat exhaustion", "Water depletion: thirst, weakness, headache. Salt depletion: nausea, muscle cramps, dizziness.")}
-${TBL(["Hypothermia (below 95°F)", "Range", "Signs"], [["Mild", "90–95°F", "Shivering, discomfort, apathy"], ["Moderate", "82–90°F", "Shivering, apathy"], ["Severe", "68–82°F", "No shivering, unconscious"], ["Profound", "Below 68°F", "No shivering, unconscious"]])}
+${MN("The half you skipped", "Your post-lab explained the high-sodium half (no aldosterone, K⁺ retained). The low-sodium half is the mirror: aldosterone up, K⁺ lost, serum K⁺ low.")}
 </section>`,
 "chunks":[
- {"t":"Thermostat responses","h":`${MN("Cold: shiver, constrict, NE, thyroxine, goosebumps. Hot: dilate, sweat.", "Red skin = dilated. White hands = constricted.")}`,"q":[0,1,2,3,4,5,6,7,8,9]},
- {"t":"Fever","h":`${MN("Pyrogens → prostaglandins → thermostat up", "Chill stage = shivering. Breaks = sweating. Aspirin blocks prostaglandins.")}`,"q":[10,11,12,13,14,15]},
- {"t":"Heat illness and hypothermia","h":`${MN("Exhaustion still sweats. Stroke stopped sweating.", "Hypothermia below 95. Severe = no shivering.")}`,"q":[16,17,18,19,20,21,22]}
+ {"t":"The renin chain","h":`${MN("Low BP → renin → angiotensin I → ACE → angiotensin II.", "Angiotensin II: vasoconstriction, aldosterone, ADH, thirst.")}`,"q":R.r[0]},
+ {"t":"Potassium","h":`${MN("Aldosterone: Na⁺ in, K⁺ out.", "High Na⁺ diet: aldo ↓, serum K⁺ ↑. Low Na⁺ diet: aldo ↑, serum K⁺ ↓.")}`,"q":R.r[1]},
+ {"t":"Putting it together","h":`${MN("High osm: ADH ↑, aldo ↓. Low osm: ADH ↓, aldo ↑. Low BP: both ↑.", "Cause → mechanism → response.")}`,"q":R.r[2]}
 ],
-"q":[
-["The body's thermostat is the:","Hypothalamus",["Medulla","Thyroid","Pituitary"],"Integrates heat loss and heat promotion."],
-["Which thermoreceptors are more essential to temperature control?","Central (core and hypothalamus)",["Peripheral (skin)","Both are identical","Neither"],"The core must stay constant."],
-["When it's cold, norepinephrine raises heat by:","Increasing metabolic rate",["Causing sweating","Dilating skin vessels","Lowering thyroxine"],"Chemical thermogenesis."],
-["When the environment cools gradually (summer to winter), heat production rises through:","TRH → TSH → more thyroxine",["Shivering only","More sweating","Vasodilation"],"Slow, seasonal."],
-["Skin turning red in the heat is due to:","Vasodilation of skin vessels",["Vasoconstriction","Piloerection","Shivering"],"Warm blood brought to the surface to lose heat."],
-["Hands turning white in the cold is due to:","Vasoconstriction of skin vessels",["Vasodilation","Sweating","Fever"],"Keeps blood and heat in the core."],
-["Why does sweating cool you less on a humid day?","Wet air can't absorb the evaporating water as well",["Humidity stops sweat production","Humidity raises radiation","Sweat freezes"],"Ohio heat vs Arizona heat."],
-["Goosebumps from arrector pili muscles are called:","Piloerection",["Shivering","Vasodilation","Raynaud's"],"A heat-retention mechanism."],
-["Pathological vasoconstriction in the fingers is:","Raynaud's syndrome",["Heat stroke","Petechiae","Hypothermia"],"Prolonged constriction can also cause frostbite."],
-["A body temperature that's too LOW mainly causes:","Cardiac arrhythmias",["Protein denaturing","Sweating","Fever"],"Too high destroys proteins."],
-["Fever begins when white blood cells release:","Pyrogens",["Heparin","EPO","Surfactant"],"They act on the hypothalamus."],
-["Pyrogens make the hypothalamus release:","Prostaglandins",["Thyroxine","Insulin","Histamine"],"Which reset the thermostat higher."],
-["Aspirin and ibuprofen reduce fever by:","Inhibiting prostaglandins",["Killing bacteria","Raising the thermostat","Causing shivering"],"Thermostat drops back."],
-["During the chill stage of a fever, a person:","Shivers and has cold skin",["Sweats heavily","Has hot, dry skin","Feels normal"],"Body thinks it's below the new set point."],
-["When a fever breaks, the person:","Sweats and has warm skin",["Starts shivering","Gets goosebumps","Turns pale"],"Thermostat drops; body sheds heat."],
-["A benefit of moderate fever is that it:","Inhibits some bacteria and speeds WBC delivery",["Strengthens proteins","Lowers heart rate","Prevents all infection"],"Up to a point."],
-["The key difference between heat exhaustion and heat stroke is that in heat stroke:","The body can no longer cool itself",["The person is still sweating","Temperature stays normal","Skin is cool and clammy"],"Homeostasis has failed."],
-["Hot, dry, red skin with a temperature over 104°F points to:","Heat stroke",["Heat exhaustion","Hypothermia","Fever chill stage"],"No sweating."],
-["Cool, clammy, pale skin with heavy sweating points to:","Heat exhaustion",["Heat stroke","Fever","Hypothermia"],"Body is still trying to cool."],
-["Muscle cramps, nausea and dizziness in the heat suggest:","Salt-depletion heat exhaustion",["Water-depletion heat exhaustion","Heat stroke","Hypothermia"],"Water depletion = thirst, weakness, headache."],
-["Hypothermia is a body temperature below:","95°F",["98.6°F","90°F","75°F"],"Mild is 90–95°F."],
-["Severe hypothermia is marked by:","No shivering and unconsciousness",["Intense shivering","Heavy sweating","Hot dry skin"],"Mild/moderate still shiver."],
-["Heat stroke requires:","Calling 911 / emergency care",["Just drinking water","A warm blanket","Exercise to sweat it out"],"Life-threatening."]
-]};
+"q":R.q};
 
 Object.assign(CATS, C);
-UNITS.push({"name":"Thermoregulation","deck":"Obj 73–74 · Thermoregulation","cats":["t_loss","t_ctrl"],"tab":"thermo"});
-W.thermo = [
-  ["Radiation is the biggest heat loss","60%. Evaporation 25%, conduction 15%."],
-  ["Fever is a thermostat reset, not a broken thermostat","Pyrogens → prostaglandins → set point up. Aspirin blocks prostaglandins."],
-  ["Exhaustion sweats, stroke doesn't","Heat stroke = cooling has failed: hot, dry, red, over 104°F."],
-  ["Red skin vs white hands","Vasodilation to lose heat vs vasoconstriction to keep it."]
+UNITS.push({"name":"Lab 13 · Fluid, Electrolyte Balance and Renal Function","deck":"Osmolarity, ADH, aldosterone, renin and potassium","cats":["l13_osm","l13_raas"],"tab":"l13"});
+W.l13 = [
+  ["Do both halves of the potassium question","High-sodium intake: aldosterone ↓, K⁺ retained, serum K⁺ high. Low-sodium intake: aldosterone ↑, K⁺ dumped, serum K⁺ low. Your post-lab answered only the first."],
+  ["ADH = water. Aldosterone = sodium (and loses K⁺)","ADH adds aquaporins. Aldosterone swaps Na⁺ in for K⁺ out."],
+  ["Low BP = both hormones up","Maximizes water retention. High osmolarity: ADH ↑ aldo ↓. Low osmolarity: ADH ↓ aldo ↑."],
+  ["Renin isn't the squeezer","Renin starts the chain. Angiotensin II does the vasoconstriction."]
 ];
 })();
-
 </script>
-<script>
-/* ================= TAB 5 · CRUNCH TIME (built from the Nov 17 full run, 81%) ================= */
-(function(){
-const C = {};
 
-C.ct_hemo = {"name":"Crunch: Hemostasis","crunch":true,
-"refs":["b_hemo-2","b_hemo-6","b_hemo-9","b_hemo-12","b_hemo-13","b_hemo-14","b_hemo-17","b_hemo-18","b_hemo-19","b_hemo-20","b_hemo-23"],
-"primer":`
-<section class="pr"><h3>The whole thing is a relay race</h3>
-${FLOW([["1. Spasm", "Vessel squeezes"], ["2. Plug", "Platelets pile on"], ["3. Coagulation", "Fibrin mesh"]])}
-${MN("Spasm causes: injury, serotonin, pain", "Heparin is NOT one. Heparin is an ANTI-coagulant, so it's on the other team.")}
-${MN("Pro → Thrombin → Fibrin", "Stage 1 builds PCC. Stage 2: PCC turns PROthrombin into THROMBIN. Stage 3: thrombin turns FIBRINOGEN into FIBRIN. Pro- and -ogen are the sleeping versions.")}
-</section>
-<section class="pr"><h3>Extrinsic vs intrinsic</h3>
-${TBL(["", "EXtrinsic", "INtrinsic"], [
-  ["Hook", "EXit: blood leaked OUT into tissue", "INside: blood stays IN the vessel"],
-  ["Starter", "Tissue thromboplastin", "Hageman factor (blood touches collagen)"],
-  ["Speed", "EXpress: FASTER, as little as 15 sec", "Slower"],
-  ["Differ in", "Only stage 1", "Only stage 1"]
-])}
-${MN("Two pathways, one finish line", "They only differ in how they START (stage 1). Stages 2 and 3 are the same road.")}
-</section>
-<section class="pr"><h3>After the clot</h3>
-${TBL(["Term", "Hook"], [
-  ["Thrombin", "BUILDS the clot (makes fibrin)"],
-  ["Plasmin", "DISSOLVES the clot. Plasmin = the cleanup crew. Starts within ~2 DAYS"],
-  ["Antithrombin III", "Mops up leftover thrombin so the clot doesn't spread. A plasma protein"],
-  ["Thrombus", "Stuck. Stays put in an unbroken vessel"],
-  ["Embolus", "Escaped. Broke free and floats (brain = stroke, lungs = pulmonary embolus)"],
-  ["Petechiae", "Pinpoint red dots from bleeding under the skin. Low platelets"]
-])}
-</section>`,
-"q":[
-["Which phase of hemostasis comes right after vascular spasm?","Platelet plug formation",["Coagulation","Fibrinolysis","Clot retraction"],"Spasm → plug → coagulation."],
-["Tissue thromboplastin starts which pathway?","Extrinsic",["Intrinsic","Both equally","Neither"],"EXtrinsic = blood EXited into damaged tissue."],
-["Hageman factor starts which pathway?","Intrinsic",["Extrinsic","Fibrinolysis","Platelet plug"],"INtrinsic = blood stays INside the vessel."],
-["Which converts prothrombin into thrombin?","Prothrombin activator (PCC)",["Plasmin","Fibrin","Antithrombin III"],"Stage 2."],
-["Which enzyme builds the clot, and which dissolves it?","Thrombin builds, plasmin dissolves",["Plasmin builds, thrombin dissolves","Both build","Fibrin builds, heparin dissolves"],"Plasmin = cleanup crew."],
-["A clot in a leg vein breaks loose and lodges in the lung. In the lung it's an:","Embolus (pulmonary embolus)",["Thrombus","Petechia","Plug"],"Escaped = embolus."],
-["Lots of petechiae can be a sign of:","Low platelet count",["Too much EPO","Polycythemia","Too much fibrin"],"Platelets seal small leaks."],
-["Antithrombin III's job is to:","Inactivate thrombin that fibrin didn't absorb",["Build fibrin","Dissolve fibrin","Attract platelets"],"Keeps the clot from spreading."]
-]};
-
-C.ct_resp = {"name":"Crunch: Respiratory","crunch":true,
-"refs":["r_mech-12","r_mech-15","r_mech-17","r_surf-3","r_surf-9","r_vol-1","r_vol-9","r_gas-0","r_gas-1","r_ctrl-11","r_ctrl-12"],
-"primer":`
-<section class="pr"><h3>Muscles</h3>
-${MN("Diaphragm = a plunger pulled DOWN", "It contracts, flattens and moves down. The chest gets bigger, pressure drops, air comes in. It never pushes air out.")}
-${MN("EXternal intercostals for inhale, INternal for exhale", "Opposites. Forced OUT = internal intercostals + abs (squeeze ribs down, shove the diaphragm up). The SCM is a forced-INhale helper.")}
-</section>
-<section class="pr"><h3>Three words that sound alike</h3>
-${TBL(["Term", "Picture"], [
-  ["Elastic recoil", "The lungs' urge to COLLAPSE. A stretched rubber band snapping back"],
-  ["Compliance", "STRETCHINESS. Volume change per pressure change. Opposite of stiff"],
-  ["Lateral traction", "Elastic tissue TUGGING small bronchioles open, like tent ropes. Small airways have no cartilage"]
-])}
-</section>
-<section class="pr"><h3>Volumes and where exchange happens</h3>
-${MN("Residual volume = Remains", "The ~1200 ml that never leaves, even after you blow everything out. Not ERV.")}
-${MN("VC = TLC − RV", "Vital capacity is everything you can MOVE. Total capacity is that plus the residual that never moves.")}
-${MN("EXternal respiration = EXchange with the outside air (LUNGS)", "INternal respiration = INside the body, at the TISSUES.")}
-${MN("Reflexes", "Hering-Breuer = stretch sensors, don't pop the lungs. Irritants via vagus → bronchoCONSTRICTION (close the door on smoke).")}
-</section>`,
-"q":[
-["When you inhale quietly, the diaphragm:","Contracts and moves down",["Relaxes and domes up","Pushes air out","Stays still"],"Plunger pulled down."],
-["Which muscles pull the ribs DOWN during forced exhale?","Internal intercostals",["External intercostals","Scalenes","Diaphragm"],"Internal = exhale."],
-["A stiff, fibrotic lung has:","Low compliance",["High compliance","More surfactant","More lateral traction"],"Compliance = stretchiness."],
-["Small bronchioles stay open as the lungs expand because of:","Lateral traction",["Cartilage rings","Elastic recoil","Residual volume"],"Tent ropes pulling outward."],
-["Which volume CANNOT be measured by blowing into a spirometer, because it never leaves?","Residual volume",["Tidal volume","Expiratory reserve volume","Vital capacity"],"Remains."],
-["TLC is 6000 ml and RV is 1200 ml. Vital capacity is:","4800 ml",["7200 ml","1200 ml","3600 ml"],"VC = TLC − RV."],
-["O₂ moving from capillaries into your thigh muscle is:","Internal respiration",["External respiration","Ventilation","Hering-Breuer"],"Tissues = internal."],
-["Inhaling smoke makes the airways:","Constrict, via the vagus",["Dilate, via epinephrine","Fill with surfactant","Stretch until Hering-Breuer fires"],"Close the door."]
-]};
-
-C.ct_rbc = {"name":"Crunch: RBCs & Blood Basics","crunch":true,
-"refs":["b_comp-0","b_comp-9","b_comp-13","b_prod-2","b_prod-10","b_prod-11","b_prod-12","b_prod-14","b_prod-16"],
-"primer":`
-<section class="pr"><h3>The assembly line</h3>
-${FLOW([["Hemocytoblast", "Stem cell"], ["Erythroblast", "BUILDER: makes ribosomes"], ["Normoblast", "Fills with Hb. At 34% → NUCleus out (Normoblast = No nucleus)"], ["Reticulocyte", "RELEASED into blood, still has Ribosomes"], ["Erythrocyte", "Done"]])}
-${MN("3–5 days to build, 120 days to live", "Stem cell → reticulocyte takes 3–5 days. 120 days is the lifespan, not the build time.")}
-${MN("Yolk sac → liver/spleen → red marrow", "First RBCs come from the YOLK SAC (3rd week of the embryo). Marrow takes over later.")}
-</section>
-<section class="pr"><h3>Numbers that collide</h3>
-${TBL(["Number", "Goes with"], [
-  ["55%", "Plasma (top of the tube). 45% = RBCs"],
-  ["97%", "How much of an RBC is hemoglobin"],
-  ["34%", "Hb level when the nucleus gets ejected"],
-  ["4", "O₂ per HEMOGLOBIN (one per iron)"],
-  ["1 billion", "O₂ per RBC (it's packed with hemoglobin)"]
-])}
-${MN("Only job: gas exchange", "RBCs carry O₂ and CO₂. Platelets do clotting.")}
-${MN("Pernicious anemia = no Intrinsic factor", "Stomach makes intrinsic factor, which you need to absorb B12. No B12 → can't make DNA → fewer RBCs.")}
-</section>`,
-"q":[
-["The RBC stage that spits out its nucleus is the:","Normoblast",["Erythroblast","Reticulocyte","Hemocytoblast"],"At ~34% hemoglobin."],
-["An RBC is built in about ___ and lives about ___.","3–5 days; 120 days",["120 days; 3–5 days","24 hours; 1 year","3 weeks; 30 days"],"Build fast, live long."],
-["One hemoglobin carries how many O₂?","4",["1 billion","97","34"],"One per iron. The RBC carries ~1 billion."],
-["Where are the very first RBCs in an embryo made?","Yolk sac",["Red bone marrow","Liver","Kidney"],"3rd week."],
-["Pernicious anemia traces back to a problem in the:","Stomach (intrinsic factor)",["Kidney (EPO)","Spleen","Liver (iron)"],"Can't absorb B12."]
-]};
-
-C.ct_wbc = {"name":"Crunch: WBCs & Counts","crunch":true,
-"refs":["b_wbc-2","b_wbc-4","b_wbc-6","b_wbc-10","b_wbc-11","b_wbc-12"],
-"primer":`
-<section class="pr"><h3>Two cells you swapped</h3>
-${TBL(["Cell", "Look", "Job", "Hook"], [
-  ["Neutrophil", "MULTI-lobed nucleus", "Phagocytize BACTERIA", "Most common. First responder. Many lobes = many arms"],
-  ["Basophil", "Big blue-purple granules", "HISTAMINE + HEPARIN", "Basophil = the B-H-H cell. Rarest"],
-  ["Lymphocyte", "Big round nucleus", "ANTIBODIES", "Not multilobed, no heparin"]
-])}
-${MN("Never Let Monkeys Eat Bananas", "Neutrophil > Lymphocyte > Monocyte > Eosinophil > Basophil.")}
-</section>
-<section class="pr"><h3>Counts: the crowd, the medics, the bouncers</h3>
-${TBL(["Cell", "Per µl", "Size word"], [
-  ["RBC", "4–6 MILLION", "Millions: the crowd"],
-  ["Platelets", "150,000–400,000", "Hundreds of thousands"],
-  ["WBC", "4,800–10,800", "Thousands: the bouncers"]
-])}
-${MN("RBC > platelets > WBC", "Big, medium, small. If the answer says millions, it's RBCs.")}
-</section>`,
-"q":[
-["A cell with a multilobed nucleus eating bacteria is a:","Neutrophil",["Basophil","Lymphocyte","Monocyte"],"Many lobes, first responder."],
-["Which cell releases histamine?","Basophil",["Neutrophil","Lymphocyte","Erythrocyte"],"B-H-H: histamine + heparin."],
-["Antibodies come from:","Lymphocytes",["Neutrophils","Basophils","Platelets"],"B and T cells."],
-["A count of 7,000 per µl is a normal count for:","WBCs",["RBCs","Platelets","Basophils alone"],"Thousands = WBCs."],
-["A count of 5 million per µl is a normal count for:","RBCs",["WBCs","Platelets","Neutrophils"],"Millions = RBCs."]
-]};
-
-C.ct_acid = {"name":"Crunch: Acid-Base","crunch":true,
-"refs":["a_ph-10","a_ph-16","a_imb-9","a_imb-15","a_imb-17","a_imb-19","a_imb-20"],
-"primer":`
-<section class="pr"><h3>Symptoms: Antsy vs Asleep</h3>
-${TBL(["", "ALKALOSIS = Antsy", "ACIDOSIS = Asleep"], [
-  ["Nerves", "Over-excited: tingling, spasms, convulsions", "Depressed: sleepy, confused, coma"],
-  ["Extras", "Hyperirritable", "Potassium leaks OUT of cells, nausea"]
-])}
-</section>
-<section class="pr"><h3>Causes and fixes</h3>
-${MN("Kidney failure = acidosis", "The kidneys are the only exit for metabolic acids. Exit closed → acid piles up.")}
-${MN("Blood buffer = Bicarbonate (B = B)", "Protein in cells, hemoglobin in RBCs, phosphate in urine.")}
-${MN("Kidney trade: H⁺ out, bicarb in", "To reabsorb bicarbonate, the kidney has to SECRETE H⁺.")}
-${MN("Metabolic alkalosis → breathe SLOWER", "Too basic, so hold onto CO₂ (acid in disguise). Metabolic acidosis → breathe faster.")}
-${MN("Breathe out CO₂ → less H⁺ → pH UP", "Less acid in disguise = more basic. The formula shifts left and USES UP H⁺.")}
-</section>`,
-"q":[
-["Muscle spasms and convulsions point to:","Alkalosis",["Acidosis","Hypothermia","Anemia"],"Antsy."],
-["Confusion drifting into coma points to:","Acidosis",["Alkalosis","Fever","Heat exhaustion"],"Asleep."],
-["Someone with failing kidneys can't excrete acid. Expect:","Metabolic acidosis",["Metabolic alkalosis","Respiratory alkalosis","Respiratory acidosis"],"Exit closed."],
-["After severe vomiting, the lungs respond by:","Slowing breathing to keep CO₂",["Speeding breathing to blow off CO₂","Stopping breathing","Making bicarbonate"],"Metabolic alkalosis → hypoventilate."],
-["Hyperventilating lowers H⁺ because it:","Removes CO₂, the acid in disguise",["Adds bicarbonate","Adds O₂, which is a base","Makes the kidneys secrete H⁺"],"Less CO₂ → less H⁺ → pH up."]
-]};
-
-C.ct_thermo = {"name":"Crunch: Thermo","crunch":true,
-"refs":["t_loss-5","t_loss-6","t_ctrl-0","t_ctrl-4","t_ctrl-7"],
-"primer":`
-<section class="pr"><h3>Five fixes</h3>
-${MN("Lowest in the morning", "Like a car on a cold morning. Highest late afternoon/evening.")}
-${MN("PROgesterone = PRO-heat", "Raises temp in the 2nd half of the cycle. Not estrogen.")}
-${MN("Thermostat = hypothalamus", "Not the pituitary, not the thyroid. Thyroid only sets furnace speed.")}
-${TBL(["Skin sign", "Cause", "When"], [
-  ["Red skin", "VASODILATION: warm blood to the surface", "Hot: dump heat"],
-  ["White fingers", "Vasoconstriction (Raynaud's if pathological)", "Cold: keep heat"],
-  ["Goosebumps", "PILOERECTION (arrector pili)", "Cold: trap warm air"]
-])}
-</section>`,
-"q":[
-["If you take your temperature at 6 a.m. and 6 p.m., the 6 a.m. reading is usually:","Lower",["Higher","Exactly the same","Higher only in women"],"Lowest in the morning."],
-["The hormone that raises temperature after ovulation is:","Progesterone",["Estrogen","Thyroxine","Cortisol"],"Pro-heat."],
-["Goosebumps help you:","Keep heat",["Lose heat","Sweat","Dilate skin vessels"],"Trap a layer of warm air."],
-["Your face flushes red on a hot day because skin vessels:","Dilate",["Constrict","Spasm (Raynaud's)","Clot"],"Bring warm blood up to dump heat."]
-]};
-
-Object.assign(CATS, C);
-UNITS.push({"name":"Crunch Time","deck":"Built from your Nov 17 full run · 49 misses + new angles","cats":["ct_hemo","ct_resp","ct_rbc","ct_wbc","ct_acid","ct_thermo"],"tab":"crunch"});
-W.crunch = [
-  ["Read the primer first, then Practice","Each pile is your real misses (red “Your miss” tag) plus a few new angles on the same fact."],
-  ["Hemostasis and Respiratory are half of it","22 of the 49. Do those two first."],
-  ["Alkalosis = Antsy, acidosis = Asleep","Spasms and convulsions vs sleepy and coma."],
-  ["Thrombin builds, plasmin dissolves","Thrombus stuck, embolus escaped."],
-  ["Millions, hundreds of thousands, thousands","RBCs, platelets, WBCs."]
-];
-})();
-
-</script>
 <script>
 (function(){
-const KEY = "bio2301-unit3-v1";
+const KEY = "bio2301-labexam2-v1";
 const ALL_IDS = [];
 const BYID = {};
 Object.entries(CATS).forEach(([cid, c]) => {
@@ -1277,18 +1041,19 @@ function load(){ try { const s = JSON.parse(localStorage.getItem(KEY) || "null")
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
 function cs(cid){ if (!store.cats[cid]) store.cats[cid] = { best: null, last: null, missed: [] }; return store.cats[cid]; }
 load();
-const TABS = ["crunch", "blood", "resp", "acid", "thermo", "all"];
-const SECT = TABS.filter(t => t !== "all" && t !== "crunch");
-const TLAB = { crunch: "Crunch Time", blood: "Blood", resp: "Respiratory", acid: "Acid-Base", thermo: "Thermoregulation", all: "Full Exam 3" };
+const TABS = ["l8", "l9", "l10", "l11", "l12", "l13", "all"];
+const SECT = TABS.filter(t => t !== "all");
+const TLAB = { l8: "8 · Cardiac Cycle", l9: "9 · CV Homeostasis", l10: "10 · Blood Typing", l11: "11 · Resp. Capacities", l12: "12 · Blood Gas & pH", l13: "13 · Fluid & Renal", all: "Full Lab Exam 2" };
 const TDESC = {
-  crunch: "Your 49 misses from the Nov 17 full run (81%), sorted into six piles. Each pile has a hook primer, your real misses and a few new angles",
-  blood: "Blood composition, RBC production and destruction, the WBC lineup, blood typing and Rh, hemostasis and clotting",
-  resp: "Ventilation mechanics, surfactant and COPD, lung volumes, gas exchange and transport, control of breathing",
-  acid: "pH, buffers, the lungs and kidneys, and how to sort respiratory vs metabolic acidosis and alkalosis",
-  thermo: "Core vs shell, the four ways to lose heat, the hypothalamic thermostat, fever, heat illness and hypothermia",
-  all: "Every Unit 3 section in one place. Use Full exam here for a real dress rehearsal"
+  l8: "ECG waves and intervals, AV blocks, the four phases of the cardiac cycle, valve timing and where the blood goes",
+  l9: "Baroreceptors, BP = CO × R, and the infarction and drug cause-and-effect flowcharts",
+  l10: "Antigens and antibodies, ABO and Rh, reading antiserum clumps and who can give to whom",
+  l11: "Lung volumes and capacities, balloon measurements, breath-holding and CO₂, emphysema vs tuberculosis",
+  l12: "CO₂ and pH, compensation, sorting respiratory vs metabolic, and the two ER patients",
+  l13: "Osmolarity, ADH, aldosterone, the renin chain and the potassium swap",
+  all: "Labs 8–13 in one place. Use Full exam here for a real dress rehearsal"
 };
-let tab = TABS.includes(store.tab) ? store.tab : "blood";
+let tab = TABS.includes(store.tab) ? store.tab : "l8";
 function tabUnits(t){ t = t || tab; return t === "all" ? UNITS.filter(u => u.tab !== "crunch") : UNITS.filter(u => u.tab === t); }
 function tabCats(t){ return tabUnits(t).flatMap(u => u.cats); }
 function tabIds(t){ return tabCats(t).flatMap(c => CATS[c].ids); }
@@ -1312,10 +1077,23 @@ function ring(p){
 }
 
 /* ---------- HUB ---------- */
-const TRACE = `<svg class="trace" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-label="Spirogram: quiet tidal breaths with one deep breath">
+function ecgPath(){
+  let d = "M0 75";
+  for (let b = 0; b < 3; b++){
+    const x0 = b * 330 + 20;
+    d += " L" + x0 + " 75";
+    for (let x = 0; x <= 40; x += 4) d += " L" + (x0 + 10 + x) + " " + (75 - 12 * Math.sin(Math.PI * x / 40)).toFixed(1);
+    d += " L" + (x0 + 60) + " 75 L" + (x0 + 80) + " 75";
+    d += " L" + (x0 + 86) + " 81 L" + (x0 + 96) + " 12 L" + (x0 + 108) + " 100 L" + (x0 + 116) + " 75 L" + (x0 + 140) + " 75";
+    for (let x = 0; x <= 60; x += 4) d += " L" + (x0 + 140 + x) + " " + (75 - 22 * Math.sin(Math.PI * x / 60)).toFixed(1);
+    d += " L" + (x0 + 210) + " 75";
+  }
+  return d + " L1000 75";
+}
+const TRACE = `<svg class="trace" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-label="ECG trace: P wave, QRS complex, T wave">
   <line class="ax" x1="0" y1="75" x2="1000" y2="75"></line>
-  <text x="140" y="52">TV</text><text x="450" y="12">IRV</text><text x="540" y="146">ERV</text>
-  <path class="ln" d="M0 75.0 L4 71.5 L8 68.3 L12 65.4 L16 63.2 L20 61.7 L24 61.0 L28 61.2 L32 62.3 L36 64.2 L40 66.8 L44 69.8 L48 73.2 L52 76.8 L56 80.2 L60 83.2 L64 85.8 L68 87.7 L72 88.8 L76 89.0 L80 88.3 L84 86.8 L88 84.6 L92 81.7 L96 78.5 L100 75.0 L104 71.5 L108 68.3 L112 65.4 L116 63.2 L120 61.7 L124 61.0 L128 61.2 L132 62.3 L136 64.2 L140 66.8 L144 69.8 L148 73.2 L152 76.8 L156 80.2 L160 83.2 L164 85.8 L168 87.7 L172 88.8 L176 89.0 L180 88.3 L184 86.8 L188 84.6 L192 81.7 L196 78.5 L200 75.0 L204 71.5 L208 68.3 L212 65.4 L216 63.2 L220 61.7 L224 61.0 L228 61.2 L232 62.3 L236 64.2 L240 66.8 L244 69.8 L248 73.2 L252 76.8 L256 80.2 L260 83.2 L264 85.8 L268 87.7 L272 88.8 L276 89.0 L280 88.3 L284 86.8 L288 84.6 L292 81.7 L296 78.5 L300 75.0 L304 71.5 L308 68.3 L312 65.4 L316 63.2 L320 61.7 L324 61.0 L328 61.2 L332 62.3 L336 64.2 L340 66.8 L344 69.8 L348 73.2 L352 76.8 L356 80.2 L360 83.2 L364 85.8 L368 87.7 L372 88.8 L376 89.0 L380 88.3 L384 86.8 L388 84.6 L392 81.7 L396 78.5 L400 75.0 L404 67.5 L408 60.1 L412 52.9 L416 46.1 L420 39.7 L424 33.9 L428 28.8 L432 24.3 L436 20.7 L440 17.9 L444 16.1 L448 15.1 L452 15.1 L456 16.1 L460 17.9 L464 20.7 L468 24.3 L472 28.8 L476 33.9 L480 39.7 L484 46.1 L488 52.9 L492 60.1 L496 67.5 L500 75.0 L504 82.5 L508 89.9 L512 97.1 L516 103.9 L520 110.3 L524 116.1 L528 121.2 L532 125.7 L536 129.3 L540 132.1 L544 133.9 L548 134.9 L552 134.9 L556 133.9 L560 132.1 L564 129.3 L568 125.7 L572 121.2 L576 116.1 L580 110.3 L584 103.9 L588 97.1 L592 89.9 L596 82.5 L600 75.0 L604 71.5 L608 68.3 L612 65.4 L616 63.2 L620 61.7 L624 61.0 L628 61.2 L632 62.3 L636 64.2 L640 66.8 L644 69.8 L648 73.2 L652 76.8 L656 80.2 L660 83.2 L664 85.8 L668 87.7 L672 88.8 L676 89.0 L680 88.3 L684 86.8 L688 84.6 L692 81.7 L696 78.5 L700 75.0 L704 71.5 L708 68.3 L712 65.4 L716 63.2 L720 61.7 L724 61.0 L728 61.2 L732 62.3 L736 64.2 L740 66.8 L744 69.8 L748 73.2 L752 76.8 L756 80.2 L760 83.2 L764 85.8 L768 87.7 L772 88.8 L776 89.0 L780 88.3 L784 86.8 L788 84.6 L792 81.7 L796 78.5 L800 75.0 L804 71.5 L808 68.3 L812 65.4 L816 63.2 L820 61.7 L824 61.0 L828 61.2 L832 62.3 L836 64.2 L840 66.8 L844 69.8 L848 73.2 L852 76.8 L856 80.2 L860 83.2 L864 85.8 L868 87.7 L872 88.8 L876 89.0 L880 88.3 L884 86.8 L888 84.6 L892 81.7 L896 78.5 L900 75.0 L904 71.5 L908 68.3 L912 65.4 L916 63.2 L920 61.7 L924 61.0 L928 61.2 L932 62.3 L936 64.2 L940 66.8 L944 69.8 L948 73.2 L952 76.8 L956 80.2 L960 83.2 L964 85.8 L968 87.7 L972 88.8 L976 89.0 L980 88.3 L984 86.8 L988 84.6 L992 81.7 L996 78.5 L1000 75.0"></path>
+  <text x="50" y="52">P</text><text x="118" y="14">QRS</text><text x="198" y="44">T</text>
+  <path class="ln" d="${ecgPath()}"></path>
 </svg>`;
 
 function renderHub(){
@@ -1333,8 +1111,8 @@ function renderHub(){
   const tabBtn = (t, label) => `<button class="tab ${t === "crunch" ? "ct-tab" : ""} ${tab === t ? "on" : ""}" data-act="tab" data-tab="${t}" aria-pressed="${tab === t}">${label}<span class="ct">${tabIds(t).length}</span></button>`;
   const W_ = W[tab] || SECT.flatMap(t => (W[t] || []).slice(0, 1));
   let h = `<header class="mast">
-    <div class="eyebrow">BIO 2301 · Human Physiology · Unit Exam 3 · Obj 52–74</div>
-    <h1>Unit 3 <span>Hub</span></h1>
+    <div class="eyebrow">BIO 2301 · Human Physiology · Lab Exam 2 · Labs 8–13</div>
+    <h1>Lab Exam 2 <span>Hub</span></h1>
     <p>${TDESC[tab]}. ${IDS.length} questions in ${cats.length} sections, each with Chunks and a Primer. Answers shuffle every run.</p>
     ${TRACE}
   </header>
@@ -1375,7 +1153,7 @@ function renderHub(){
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           ${m ? `<span class="chip bad">${m} missed</span>` : s.best === 100 ? `<span class="chip good">Cleared</span>` : ""}
-          ${nn ? `<span class="chip na">${nn} from notes</span>` : ""}
+          ${nn ? `<span class="chip na">${nn} to fix in post-lab</span>` : ""}
         </div>
         <div class="card-btns">
           ${c.chunks ? `<button class="btn na" data-act="cat-chunk" data-cat="${cid}" data-k="0">Chunks</button>` : ""}
@@ -1448,7 +1226,7 @@ function renderQuiz(){
     </div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="qcard">
-      <div class="qmeta"><span class="eyebrow">Q ${s.i + 1} of ${s.items.length}</span><span class="chip">${esc(CATS[b.cat].name)}</span>${b.n ? `<span class="chip na">From your notes</span>` : ""}${b.src ? `<span class="chip bad">Your miss</span>` : CATS[b.cat].crunch ? `<span class="chip">New angle</span>` : ""}</div>
+      <div class="qmeta"><span class="eyebrow">Q ${s.i + 1} of ${s.items.length}</span><span class="chip">${esc(CATS[b.cat].name)}</span>${b.n ? `<span class="chip na">Fix in your post-lab</span>` : ""}${b.src ? `<span class="chip bad">Your miss</span>` : CATS[b.cat].crunch ? `<span class="chip">New angle</span>` : ""}</div>
       <p class="qtext">${esc(b.q)}</p>
       <div class="opts">${opts}</div>
       ${fb}
@@ -1599,7 +1377,7 @@ function showKey(b){
 function totalMissedAll(){ return SECT.reduce((a, t) => a + tabCats(t).reduce((x, c) => x + cs(c).missed.length, 0), 0); }
 function missedText(){
   const out = [], picks = store.picks || {}; let n = 0;
-  SECT.concat(["crunch"]).map(t => [t, TLAB[t].toUpperCase()]).forEach(([t, label]) => {
+  SECT.map(t => [t, TLAB[t].toUpperCase()]).forEach(([t, label]) => {
     const lines = [];
     tabCats(t).forEach(cid => {
       const m = cs(cid).missed.filter(id => BYID[id]); if (!m.length) return;
@@ -1613,7 +1391,7 @@ function missedText(){
 function copyMissed(){
   const { text, n } = missedText();
   if (!n){ toast("Nothing missed. Suspicious, but nice."); return; }
-  copyText(`BIO 2301 Unit 3 misses (${n})\n\n` + text, `Copied ${n} misses`);
+  copyText(`BIO 2301 Lab Exam 2 misses (${n})\n\n` + text, `Copied ${n} misses`);
 }
 function copyText(t, msg){
   const fallback = () => {
@@ -1643,7 +1421,7 @@ function renderTransfer(){
     <section class="pr"><h3>Export from this computer</h3><p>Copy this, then email or text it to yourself.</p>
       <textarea class="box" id="exp-box" readonly>${esc(exp)}</textarea>
       <div class="actions"><button class="btn primary" data-act="do-export-copy">Copy progress</button></div></section>
-    <section class="pr"><h3>Import on this computer</h3><p>Paste an export from this Unit 3 hub. It replaces the scores saved here.</p>
+    <section class="pr"><h3>Import on this computer</h3><p>Paste an export from this Lab Exam 2 hub. It replaces the scores saved here.</p>
       <textarea class="box" id="imp-box" placeholder="Paste here"></textarea>
       <div class="actions"><button class="btn primary" data-act="do-import">Import progress</button></div>
       <p class="hint2" id="imp-msg"></p></section></div>`;
@@ -1655,7 +1433,7 @@ function doImport(){
     let o = JSON.parse(raw);
     if (o && o[KEY] !== undefined) o = typeof o[KEY] === "string" ? JSON.parse(o[KEY]) : o[KEY];
     if (!o || typeof o.cats !== "object") throw 0;
-    store = o; if (!TABS.includes(store.tab)) store.tab = "blood";
+    store = o; if (!TABS.includes(store.tab)) store.tab = "l8";
     tab = store.tab; save(); selected.clear(); renderHub(); window.scrollTo(0, 0); toast("Progress imported");
   } catch(e){
     document.getElementById("imp-msg").textContent = "That doesn't look like a hub export. Paste the whole thing, brackets and all.";
@@ -1677,9 +1455,9 @@ app.addEventListener("click", e => {
   const cats = tabCats();
   const IDS = tabIds();
   switch (act){
-    case "tab": tab = TABS.includes(b.dataset.tab) ? b.dataset.tab : "blood"; store.tab = tab; save(); selected.clear(); renderHub(); break;
+    case "tab": tab = TABS.includes(b.dataset.tab) ? b.dataset.tab : "l8"; store.tab = tab; save(); selected.clear(); renderHub(); break;
     case "all-practice": start("practice", IDS, TLAB[tab] + ": everything", cats); break;
-    case "all-exam": start("exam", IDS, tab === "all" ? "Full Exam 3" : TLAB[tab] + " exam", cats); break;
+    case "all-exam": start("exam", IDS, tab === "all" ? "Full Lab Exam 2" : TLAB[tab] + " exam", cats); break;
     case "all-missed": start("practice", allMissed(), "All missed"); break;
     case "notes": start("practice", IDS.filter(id => BYID[id].n), "From my notes"); break;
     case "study-all": renderStudy(cats); break;
