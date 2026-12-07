@@ -1014,6 +1014,265 @@ W.l13 = [
 </script>
 
 <script>
+/* ================= LAB 14 · DIGESTIVE PHYSIOLOGY ================= */
+(function(){
+const C = {};
+
+const D = MKQ([
+[ /* enzymes and hydrolysis */
+["Enzymes are:","Protein catalysts that speed up reactions",["Carbohydrates that store energy","Hormones that carry signals","Lipids that form membranes"],"They aren't used up in the reaction."],
+["Enzymes speed up a reaction by:","Lowering the activation energy",["Raising the temperature","Adding more substrate","Becoming part of the product"],"Same reaction, lower barrier."],
+["The substrate binds to the enzyme's:","Active site",["Hydrolysis site","Product pocket","Cofactor tail"],"Shape-specific, like a lock and key."],
+["Which conditions affect enzyme activity?","pH, temperature, and enzyme or substrate concentration",["Only the color of the solution","Only the amount of water","Nothing once the enzyme is made"],"Plus inhibitors."],
+["A boiled (heat-denatured) enzyme will:","Lose its shape and stop working",["Work twice as fast","Work the same","Turn into substrate"],"No shape, no active site."],
+["Hydrolysis is:","Breaking a bond by adding water",["Joining molecules by removing water","Burning glucose for energy","Dissolving salt in water"],"'Water-splitting.' This is how digestion cuts big molecules into monomers."],
+["Chemical digestion of large molecules into monomers is mainly done by:","Hydrolysis",["Dehydration synthesis","Oxidation","Condensation"],"Enzymes catalyze it."],
+["Why does each digestive enzyme have an optimal pH?","Away from its optimum, the enzyme's shape changes and activity drops",["Enzymes only work at pH 7","pH turns substrate into product","pH has no effect on enzymes"],"Pepsin likes acid. Amylase likes neutral."],
+["Names of enzymes usually end in:","-ase",["-ose","-ide","-ine"],"Amylase, lipase, protease."]
+],
+[ /* carbs: starch and cellulose */
+["What is cellulose?","A glucose polysaccharide in plant cell walls (fiber)",["A protein in animal tissue","A fat that stores energy","A disaccharide in milk"],"Starch and cellulose are both glucose chains, joined differently."],
+["Why can't humans digest cellulose?","We don't make the enzyme (cellulase) that cuts its bonds",["Cellulose is a protein","Saliva is too acidic","Cellulose is too small"],"It passes through as fiber."],
+["How do enzymes act differently on starch and cellulose?","Amylase can cut starch's bonds, but nothing we make can cut cellulose's bonds",["Amylase digests cellulose but not starch","Amylase digests both equally","Neither has bonds to cut"],"Same glucose, different linkage."],
+["Starch is digested by which enzyme?","Amylase",["Pepsin","Lipase","Trypsin"],"Amyl- = starch."],
+["Where does chemical digestion of starch begin?","The mouth (salivary amylase)",["The stomach","The liver","The large intestine"],"Pancreatic amylase finishes it in the small intestine."],
+["Amylase first breaks starch into smaller sugars such as:","Maltose",["Cellulose","Pepsin","Triglyceride"],"Maltase then makes glucose."],
+["Optimal digestion of carbohydrates requires which enzyme, pH and monomer?","Amylase, about pH 7, glucose",["Pepsin, about pH 2, glucose","Amylase, about pH 2, amino acids","Lipase, about pH 7, fatty acids"],"Neutral pH, ends in glucose."],
+["The final monomer of carbohydrate digestion is:","Glucose",["Amino acid","Fatty acid","Glycerol"],"Absorbed in the small intestine."],
+["Why is amylase active in the mouth and small intestine but not in the stomach?","Stomach acid (about pH 2) denatures it, while the mouth and small intestine are near neutral",["There is no starch in the stomach","Bile destroys it","The stomach has no water"],"pH again."]
+],
+[ /* protein and fat */
+["Optimal protein digestion requires which enzyme, pH and monomer?","Pepsin, about pH 2, amino acids",["Amylase, about pH 7, glucose","Pepsin, about pH 7, fatty acids","Lipase, about pH 2, amino acids"],"Acid stomach, protein in, amino acids out."],
+["Pepsin works best in the:","Acidic stomach",["Mouth","Neutral small intestine","Large intestine"],"Optimum around pH 2."],
+["The monomer of protein is:","Amino acid",["Glucose","Fatty acid","Nucleotide"],""],
+["The two steps required for fat digestion are:","Bile emulsifies the fat, then lipase digests it",["Lipase emulsifies, then bile digests","Amylase, then pepsin","Pepsin, then bile"],"Physical first, chemical second."],
+["Bile's job in fat digestion is to:","Break fat into tiny droplets, increasing the surface area for lipase",["Chemically cut triglycerides into fatty acids","Neutralize stomach acid","Digest protein"],"Emulsification."],
+["Is bile an enzyme?","No, it emulsifies fat physically and doesn't chemically digest it",["Yes, it's a lipase","Yes, it's an amylase","No, it's a hormone that digests protein"],"Bile = soap. Lipase = scissors."],
+["Lipase digests triglycerides into:","Fatty acids and monoglycerides (or glycerol)",["Amino acids","Glucose","Maltose"],"The monomers of fat."],
+["Bile emulsification is a ___ process.","Physical (mechanical)",["Chemical","Hydrolysis","Neither: it's absorption"],"No bonds are broken."],
+["Amylase digests ___, pepsin digests ___, and lipase digests ___.","Starch; protein; fat",["Protein; starch; fat","Fat; protein; starch","Starch; fat; protein"],"A for starch, P for protein, L for lipids."]
+]
+]);
+
+C.l14_enz = {"name":"Enzymes & Digesting Carbs, Protein, Fat","primer":`
+<section class="pr"><h3>Enzymes and hydrolysis</h3>
+${MN("Enzymes are protein catalysts", "They lower activation energy, bind the substrate at the active site, and aren't used up. pH, temperature and concentrations change their speed. Too hot or the wrong pH denatures them: the shape changes and they stop working.")}
+${MN("Hydrolysis = break a bond by adding water", "That's how digestion turns polymers into monomers.")}
+</section>
+<section class="pr"><h3>Who digests what</h3>
+${TBL(["Nutrient", "Enzyme", "Where / pH", "Monomer"], [
+  ["Carbohydrate (starch)", "AMYLASE (mouth, then pancreas) → maltose → maltase", "Neutral, about pH 7", "GLUCOSE"],
+  ["Protein", "PEPSIN (stomach), then pancreatic enzymes", "Acid, about pH 2", "AMINO ACIDS"],
+  ["Fat", "Step 1: BILE emulsifies (physical). Step 2: LIPASE digests (chemical)", "Small intestine", "FATTY ACIDS + MONOGLYCERIDES"]
+])}
+${MN("Hooks", "Amylase = starch, pepsin = protein, lipase = lipids. Bile = soap (it breaks fat into droplets, but isn't an enzyme). Each enzyme has its own happy pH: pepsin likes acid, amylase likes neutral.")}
+${MN("Starch vs cellulose", "Both are glucose chains. Amylase can cut starch's bonds. Humans make no cellulase, so cellulose is fiber. Amylase also stops working in the stomach, because pH 2 denatures it.")}
+</section>`,
+"chunks":[
+ {"t":"Enzymes and hydrolysis","h":`${MN("Protein catalysts. Lower activation energy. Active site. pH and temperature matter.", "Hydrolysis = break a bond by adding water. Boiled enzyme = denatured = dead.")}`,"q":D.r[0]},
+ {"t":"Carbs: starch and cellulose","h":`${MN("Amylase, pH 7, glucose. No cellulase, so cellulose is fiber.", "Amylase works in the mouth and small intestine, but the stomach's pH 2 denatures it.")}`,"q":D.r[1]},
+ {"t":"Protein and fat","h":`${MN("Pepsin, pH 2, amino acids. Fat: bile emulsifies, then lipase digests.", "Bile isn't an enzyme. Lipase makes fatty acids and monoglycerides.")}`,"q":D.r[2]}
+],
+"q":D.q};
+
+const T = MKQ([
+[ /* the tests */
+["Lugol's iodine detects:","Starch",["Glucose","Protein","Fat"],"Iodine binds starch."],
+["A positive Lugol's iodine test turns:","Blue-black",["Brick red","Stays yellow-brown","Bright green"],"Blue-black = starch present."],
+["A negative Lugol's iodine test stays:","Yellow-brown (the iodine's own color)",["Blue-black","Brick red","Colorless"],"No starch."],
+["Benedict's test detects:","Reducing sugars (like glucose and maltose)",["Starch","Protein","Fat"],"Sugar, not starch."],
+["Benedict's test is run by:","Heating the sample with the reagent",["Adding iodine","Chilling it on ice","Adding bile"],"Heat drives the color change."],
+["A negative Benedict's test stays:","Blue",["Brick red","Black","Purple"],"No sugar."],
+["A positive Benedict's test changes to:","Green, yellow, orange or brick red, depending on the amount of sugar",["Blue-black","Stays blue","Clear"],"Color shows how much sugar."],
+["In Benedict's test, more sugar gives a color closer to:","Brick red",["Pale blue","Green only","Blue-black"],"Blue → green → yellow → orange → brick red."],
+["How do you determine whether starch is present in a sample solution?","Add Lugol's iodine and look for blue-black",["Heat it with Benedict's reagent","Add pepsin","Measure its pH"],"Iodine = starch. Benedict's = sugar."]
+],
+[ /* reading results */
+["A sample tests positive for starch and negative for sugar. This means:","The starch hasn't been digested yet",["The starch is fully digested","Cellulose is present","Protein is present"],"Starch still there, no sugar made."],
+["A sample tests negative for starch and positive for sugar. This means:","The starch was broken down into sugar",["No digestion happened","Starch increased","Only cellulose is present"],"Digestion went to completion."],
+["Why would a sample test positive for both starch and sugar?","Digestion is partial: some starch remains and some has been broken into sugar",["The test is broken","Cellulose gives both results","Benedict's also detects starch"],"Caught mid-digestion."],
+["A tube has starch and boiled amylase. After incubation, expect:","Starch still present, no sugar",["No starch, lots of sugar","Both tests negative","Both tests positive"],"Boiling denatured the enzyme."],
+["Starch plus working amylase at pH 7: over time, Lugol's gets ___ and Benedict's gets ___.","Weaker; stronger",["Stronger; weaker","Stronger; stronger","Weaker; weaker"],"Starch disappears and sugar appears."],
+["Starch plus amylase at pH 2 (stomach-like) will give:","Little digestion, since acid denatures amylase",["Complete digestion","Faster digestion","Starch turning into protein"],"Wrong pH."],
+["A control tube with only starch and water stays starch-positive because:","There is no enzyme to digest it",["Water is acidic","Starch dissolves","Iodine makes starch"],"Controls show what happens with nothing added."],
+["Cellulose mixed with amylase tests Benedict's-negative because:","Amylase can't break cellulose's bonds, so no sugar is released",["Cellulose is already a sugar","Amylase is destroyed by heat","Benedict's can't detect glucose"],"Humans don't make cellulase."],
+["Why does temperature matter when running a digestion simulation?","Enzymes work best near body temperature, and too much heat denatures them",["Enzymes need freezing temperatures","Temperature doesn't matter","Heat creates substrate"],"Optimum, not maximum."]
+]
+]);
+
+C.l14_test = {"name":"Lugol's, Benedict's & Reading Results","primer":`
+<section class="pr"><h3>Two tests, two nutrients</h3>
+${TBL(["Test", "Detects", "Negative", "Positive"], [
+  ["Lugol's iodine", "STARCH", "Yellow-brown (iodine's own color)", "BLUE-BLACK"],
+  ["Benedict's (heated)", "Reducing SUGAR (glucose, maltose)", "Blue", "Green → yellow → orange → BRICK RED (more sugar = redder)"]
+])}
+${MN("Iodine is for starch. Benedict's is for sugar.", "Lugol's = L for 'long chain' (starch). Benedict's = B for 'break down' (sugars).")}
+</section>
+<section class="pr"><h3>Reading both together</h3>
+${TBL(["Lugol's (starch)", "Benedict's (sugar)", "Meaning"], [
+  ["+", "−", "Starch not digested yet"],
+  ["+", "+", "PARTIAL digestion: some starch left, some sugar made"],
+  ["−", "+", "Starch fully broken down to sugar"],
+  ["+", "−", "Also what you'd see with boiled enzyme, wrong pH, or no enzyme (control)"]
+])}
+${MN("Time course", "Working amylase at pH 7: starch signal fades, sugar signal grows.")}
+</section>`,
+"chunks":[
+ {"t":"The two tests","h":`${MN("Lugol's: starch. Blue-black = yes, yellow-brown = no.", "Benedict's: heat, sugar. Blue = no, green to brick red = yes.")}`,"q":T.r[0]},
+ {"t":"Reading results","h":`${MN("Starch + sugar − = not digested. Both + = partial. Starch − sugar + = done.", "Boiled enzyme, pH 2, no enzyme, or cellulose all mean no digestion.")}`,"q":T.r[1]}
+],
+"q":T.q};
+
+Object.assign(CATS, C);
+UNITS.push({"name":"Lab 14 · Digestive Physiology","deck":"Enzymes, hydrolysis, the three nutrients, Lugol's and Benedict's tests","cats":["l14_enz","l14_test"],"tab":"l14"});
+W.l14 = [
+  ["Your Lab 14 post-lab pages were blank","Everything here comes from the questions printed on them and her review sheet. Check the answers against the lab manual's background pages."],
+  ["Starch: amylase, about pH 7, glucose. Protein: pepsin, about pH 2, amino acids.","Fat takes two steps: bile emulsifies (physical), lipase digests (chemical). Bile is not an enzyme."],
+  ["Lugol's = starch (blue-black). Benedict's = sugar (blue to brick red).","Both positive = partial digestion."],
+  ["Amylase doesn't work in the stomach","Stomach pH is about 2, which denatures it. Mouth and small intestine are near neutral."],
+  ["No cellulase, so cellulose is fiber","Same glucose as starch, but a different bond that humans can't cut."]
+];
+})();
+</script>
+
+<script>
+/* ================= REVIEW SHEET MIRROR (items 1-27; 28-33 live in Lab 14) ================= */
+(function(){
+const C = {};
+
+const H = MKQ([
+[ /* heart, BP, ECG */
+["If heart rate increases and stroke volume stays the same, cardiac output and blood pressure:","Both increase",["Both decrease","Cardiac output increases and BP decreases","Neither changes"],"CO = HR × SV and BP = CO × R. (#1)"],
+["Vasoconstriction ___ peripheral resistance, which ___ blood pressure.","Increases; raises",["Decreases; lowers","Increases; lowers","Decreases; raises"],"Squeezed vessels push back harder. (#2)"],
+["Vasodilation ___ peripheral resistance, which ___ blood pressure.","Decreases; lowers",["Increases; raises","Decreases; raises","Increases; lowers"],"Wider vessels. (#3)"],
+["When blood pressure INCREASES, the body responds with:","Lower heart rate and vasodilation",["Higher heart rate and vasoconstriction","Higher heart rate and vasodilation","Lower heart rate and vasoconstriction"],"Baroreceptors stretched more, so both levers go down. (#4)"],
+["When blood pressure DECREASES, the body responds with:","Higher heart rate and vasoconstriction",["Lower heart rate and vasodilation","Higher heart rate and vasodilation","Lower heart rate and vasoconstriction"],"Baroreceptors stretched less, so both levers go up. (#4)"],
+["When blood pressure decreases, renin, angiotensin II and aldosterone all:","Increase",["Decrease","Stay the same","Only renin increases"],"The renin chain raises BP. (#5)"],
+["Renin, angiotensin II and aldosterone raise blood pressure by:","Vasoconstriction and sodium and water retention (more volume)",["Vasodilation and sodium loss","Lowering heart rate","Blocking ADH"],"Angiotensin II squeezes vessels. Aldosterone holds Na⁺ and water. (#5)"],
+["The atrioventricular (AV) valves sit between:","The atria and ventricles, and stop backflow into the atria during ventricular contraction",["The ventricles and arteries, stopping backflow into the ventricles","The atria and veins","The two ventricles"],"Tricuspid and bicuspid. (#6)"],
+["The semilunar valves sit between:","The ventricles and arteries, and stop backflow into the ventricles when they relax",["The atria and ventricles, stopping backflow into the atria","The atria and veins","The lungs and heart"],"Pulmonary and aortic. (#6)"],
+["Which valves are held by chordae tendineae so they don't flip into the atria?","The AV valves",["The semilunar valves","Both","Neither"],"Semilunar valves have no chordae. (#6)"],
+["The P wave, QRS complex and T wave represent:","Atrial depolarization, ventricular depolarization, ventricular repolarization",["Ventricular depolarization, atrial depolarization, atrial repolarization","Atrial repolarization, ventricular repolarization, SA node firing","AV delay, ventricular plateau, atrial contraction"],"(#7)"],
+["The PR interval, ST segment and QT interval represent:","AV node delay, the ventricular plateau, and total ventricular electrical activity",["The ventricular plateau, AV node delay, atrial activity","Atrial depolarization, ventricular relaxation, SA node firing","Ventricular repolarization, AV delay, atrial depolarization"],"(#8)"],
+["Ischemia vs infarction:","Ischemia is reduced blood flow that can be reversed. Infarction is tissue death",["Ischemia is tissue death. Infarction is reduced blood flow","They mean the same thing","Ischemia affects only veins"],"Starving vs dead. (#9)"],
+["ST-segment elevation can indicate:","Ongoing injury from poor blood supply (possibly an acute heart attack)",["A long AV delay","Old, healed damage","Normal atrial repolarization"],"Deep Q is the old damage. (#9)"]
+],
+]);
+
+C.rs_heart = {"name":"Sheet #1–9: Heart, BP & ECG","primer":`
+<section class="pr"><h3>Her items 1–9</h3>
+${MN("BP = CO × R. CO = HR × SV.", "HR ↑ → CO ↑ → BP ↑. Constrict → R ↑ → BP ↑. Dilate → R ↓ → BP ↓.")}
+${MN("Baroreflex", "BP up: HR ↓, vasodilation. BP down: HR ↑, vasoconstriction. BP down also triggers renin, angiotensin II and aldosterone, which constrict vessels and hold Na⁺ and water.")}
+${TBL(["Valves", "Where", "Job"], [
+  ["AV (tricuspid, bicuspid)", "Atria ↔ ventricles", "Stop backflow into the atria. Held by chordae tendineae"],
+  ["Semilunar (pulmonary, aortic)", "Ventricles ↔ arteries", "Stop backflow into the ventricles"]
+])}
+${MN("ECG", "P = atria depolarize. QRS = ventricles depolarize. T = ventricles repolarize. PR = AV delay. ST = plateau. QT = all ventricular activity. Ischemia = reversible, ST up. Infarction = dead tissue, deep Q.")}
+</section>`,
+"chunks":[
+ {"t":"BP and the baroreflex","h":`${MN("HR ↑ = CO ↑ = BP ↑. Constrict ↑ BP. Dilate ↓ BP.", "BP up: HR ↓ + dilate. BP down: HR ↑ + constrict + renin chain.")}`,"q":H.r[0].slice(0,7)},
+ {"t":"Valves and ECG","h":`${MN("AV valves: atria ↔ ventricles, chordae. Semilunar: ventricles ↔ arteries.", "P, QRS, T. PR, ST, QT. Ischemia vs infarction.")}`,"q":H.r[0].slice(7)}
+],
+"q":H.q};
+
+const R = MKQ([
+[ /* lungs, CO2, pH */
+["Extra air you can force in after a normal inhale is the ___, and extra air you can force out after a normal exhale is the ___.","IRV; ERV",["ERV; IRV","TV; RV","RV; TV"],"(#10)"],
+["Vital capacity, functional residual capacity and total lung capacity are calculated as:","VC = TV + IRV + ERV, FRC = ERV + RV, TLC = VC + RV",["VC = TV + IRV + RV, FRC = IRV + RV, TLC = VC + TV","VC = TV + ERV, FRC = TV + RV, TLC = IRV + ERV","VC = IRV + ERV + RV, FRC = TV + IRV, TLC = FRC + TV"],"(#11)"],
+["Which muscles do most of quiet inhalation?","The diaphragm and external intercostals",["Internal intercostals and abdominals","Rectus abdominis only","Trapezius and deltoid"],"(#12)"],
+["When the inhalation muscles contract, thoracic cavity volume:","Increases, lowering pressure so air flows in",["Decreases, raising pressure","Stays the same","Increases, raising pressure"],"Boyle's law: more volume, less pressure. (#12)"],
+["As blood CO₂ rises, blood pH:","Falls (more acidic)",["Rises","Stays the same","Rises then falls"],"CO₂ is acid in disguise. (#13)"],
+["Rebreathing your exhaled air makes blood CO₂:","Rise, because exhaled air is rich in CO₂",["Fall","Stay the same","Disappear"],"(#14)"],
+["Rebreathing exhaled air in a bag makes breathing rate:","Increase, because CO₂ rises and pH falls",["Decrease","Stop","Stay the same"],"Central chemoreceptors respond to CO₂. (#14)"],
+["The normal blood pH range is:","7.35 to 7.45, with acidosis below and alkalosis above",["6.8 to 7.0, with acidosis above and alkalosis below","7.8 to 8.0, with acidosis below and alkalosis above","7.0 to 7.2, with acidosis above and alkalosis below"],"(#20)"],
+["Respiratory acidosis is caused by:","Hypoventilation (CO₂ is retained)",["Hyperventilation","Lactic acid","Vomiting"],"(#21)"],
+["Respiratory alkalosis is caused by:","Hyperventilation (CO₂ is blown off)",["Hypoventilation","Diarrhea","Lactic acid"],"(#21)"],
+["For respiratory acidosis, the kidneys compensate by:","Excreting H⁺ and retaining bicarbonate",["Excreting bicarbonate and retaining H⁺","Breathing faster","Breathing slower"],"Slow, hours to days. (#21)"],
+["For respiratory alkalosis, the kidneys compensate by:","Excreting bicarbonate and retaining H⁺",["Excreting H⁺ and retaining bicarbonate","Breathing faster","Breathing slower"],"(#21)"],
+["Metabolic acidosis is caused by:","Gaining acid or losing bicarbonate (lactic acid, ketones, diarrhea)",["Hypoventilation","Vomiting","Hyperventilation"],"(#22)"],
+["Metabolic alkalosis is caused by:","Losing acid or gaining base (vomiting, antacids)",["Lactic acid","Diarrhea","Hypoventilation"],"(#22)"],
+["For metabolic acidosis, the respiratory system compensates by:","Hyperventilating to blow off CO₂",["Hypoventilating to keep CO₂","Excreting bicarbonate","Retaining H⁺"],"Fast, minutes. (#22)"],
+["For metabolic alkalosis, the respiratory system compensates by:","Hypoventilating to retain CO₂",["Hyperventilating to blow off CO₂","Retaining bicarbonate","Excreting H⁺"],"(#22)"],
+["The relationship among CO₂, bicarbonate and pH is:","CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻: more CO₂ lowers pH, and bicarbonate buffers the H⁺",["More CO₂ raises pH","Bicarbonate is an acid that lowers pH","CO₂ and bicarbonate don't affect pH"],"(#23)"]
+]
+]);
+
+C.rs_resp = {"name":"Sheet #10–14, 20–23: Lungs, CO₂ & pH","primer":`
+<section class="pr"><h3>Her items 10–14 and 20–23</h3>
+${MN("Volumes and capacities", "VC = TV + IRV + ERV. FRC = ERV + RV. TLC = VC + RV.")}
+${MN("Inhalation", "Diaphragm and external intercostals contract, thoracic volume ↑, pressure ↓, air flows in.")}
+${MN("Rebreathing", "Exhaled air is rich in CO₂, so blood CO₂ ↑, pH ↓, breathing rate ↑.")}
+${TBL(["Imbalance", "Cause", "Compensation"], [
+  ["Respiratory acidosis", "Hypoventilation", "Kidneys: excrete H⁺, keep HCO₃⁻"],
+  ["Respiratory alkalosis", "Hyperventilation", "Kidneys: excrete HCO₃⁻, keep H⁺"],
+  ["Metabolic acidosis", "Gain acid / lose bicarbonate", "Lungs: hyperventilate"],
+  ["Metabolic alkalosis", "Lose acid / gain base", "Lungs: hypoventilate"]
+])}
+${MN("CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻", "More CO₂, lower pH. Bicarbonate buffers.")}
+</section>`,
+"chunks":[
+ {"t":"Volumes, muscles, rebreathing","h":`${MN("VC = TV + IRV + ERV. TLC = VC + RV. Diaphragm and external intercostals.", "Rebreathing: CO₂ ↑, pH ↓, breathing ↑.")}`,"q":R.r[0].slice(0,7)},
+ {"t":"pH and compensation","h":`${MN("Resp acidosis: kidneys excrete H⁺. Resp alkalosis: kidneys excrete HCO₃⁻.", "Metabolic acidosis: hyperventilate. Metabolic alkalosis: hypoventilate.")}`,"q":R.r[0].slice(7)}
+],
+"q":R.q};
+
+const K = MKQ([
+[ /* kidney and fluids */
+["Adding water to the blood ___ osmolarity, and removing water ___ it.","Decreases; increases",["Increases; decreases","Decreases; decreases","Increases; increases"],"Dilutes or concentrates. (#15)"],
+["Adding sodium ___ osmolarity, and removing sodium ___ it.","Increases; decreases",["Decreases; increases","Increases; increases","Decreases; decreases"],"(#16)"],
+["ADH secretion is stimulated by:","High osmolarity (or low blood volume or pressure)",["Low osmolarity","High blood pressure","Drinking lots of water"],"Hypothalamic osmoreceptors. (#17)"],
+["ADH causes water reabsorption to ___ and urine production to ___.","Increase; decrease (a smaller, more concentrated volume)",["Decrease; increase","Increase; increase","Decrease; decrease"],"Aquaporins in the collecting duct. (#17)"],
+["How do the functions of ADH and aldosterone differ?","ADH retains water. Aldosterone retains sodium (and loses potassium)",["ADH retains sodium. Aldosterone retains water","Both retain potassium","ADH loses water. Aldosterone loses sodium"],"ADH = water, aldosterone = sodium. (#18)"],
+["How does the RAAS respond to decreased blood pressure?","Renin → angiotensin II → vasoconstriction plus aldosterone, so Na⁺ and water are retained and BP rises",["Renin falls, which causes vasodilation","ADH falls, which dilutes the blood","Aldosterone falls, which retains potassium"],"(#19)"]
+]
+]);
+
+C.rs_renal = {"name":"Sheet #15–19: Fluid Balance","primer":`
+<section class="pr"><h3>Her items 15–19</h3>
+${TBL(["Change", "Osmolarity"], [["Add water", "↓"], ["Remove water", "↑"], ["Add sodium", "↑"], ["Remove sodium", "↓"]])}
+${MN("ADH", "Stimulated by high osmolarity (or low volume/pressure). Water reabsorption ↑, urine volume ↓ and more concentrated.")}
+${MN("ADH = water. Aldosterone = sodium (loses K⁺).", "RAAS on low BP: renin → angiotensin II → vasoconstriction + aldosterone → Na⁺ and water kept → BP ↑.")}
+</section>`,
+"chunks":[
+ {"t":"Fluid balance","h":`${MN("Water in: osmolarity ↓. Sodium in: osmolarity ↑.", "ADH = water. Aldosterone = sodium. RAAS raises BP.")}`,"q":K.r[0]}
+],
+"q":K.q};
+
+const B = MKQ([
+[ /* blood types */
+["Which pairing of antigens and antibodies is correct?","Type AB: A and B antigens, no antibodies",["Type O: A and B antigens, no antibodies","Type A: B antigen, anti-B","Type B: A antigen, anti-A"],"(#24)"],
+["Which pairing of antigens and antibodies is correct?","Type O: no A or B antigens, anti-A and anti-B",["Type A: A antigen, anti-A","Type B: B antigen, anti-B","Type AB: no antigens, both antibodies"],"(#24)"],
+["Type A blood has:","A antigens and anti-B antibodies",["B antigens and anti-A antibodies","A and B antigens","No antigens"],"(#24)"],
+["Type B blood has:","B antigens and anti-A antibodies",["A antigens and anti-B antibodies","A and B antigens","No antigens"],"(#24)"],
+["The Rh factor is:","An antigen (D) on red blood cells: present means Rh-positive, absent means Rh-negative",["An antibody in plasma","A clotting factor","A white blood cell"],"(#25)"],
+["The universal red blood cell donor is ___ and the universal recipient is ___.","O negative; AB positive",["AB positive; O negative","O positive; AB negative","AB negative; O positive"],"(#26)"],
+["A person with A-positive blood can safely receive:","A+, A−, O+ and O−",["A+ and AB+","B+ and O+","A+ only"],"No B antigen allowed. Rh+ can take either Rh. (#27)"]
+]
+]);
+
+C.rs_blood = {"name":"Sheet #24–27: Blood Types","primer":`
+<section class="pr"><h3>Her items 24–27</h3>
+${TBL(["Type", "Antigens", "Antibodies"], [["A", "A", "Anti-B"], ["B", "B", "Anti-A"], ["AB", "A and B", "None"], ["O", "None", "Anti-A and anti-B"]])}
+${MN("Rh", "An antigen (D) on RBCs. Present = Rh+, absent = Rh−.")}
+${MN("O− gives, AB+ takes", "A+ can receive A+, A−, O+, O−.")}
+</section>`,
+"chunks":[
+ {"t":"Blood types","h":`${MN("Antibodies are the opposite of the antigens.", "O− gives. AB+ takes. A+ takes A+, A−, O+, O−.")}`,"q":B.r[0]}
+],
+"q":B.q};
+
+Object.assign(CATS, C);
+UNITS.push({"name":"Review Sheet · Her 33 questions as multiple choice","deck":"Items 1–27 in her order. Items 28–33 (digestive) are in Lab 14","cats":["rs_heart","rs_resp","rs_renal","rs_blood"],"tab":"rs"});
+W.rs = [
+  ["Lab Exam 2 covers Labs 8 through 14","Digestive is on the exam. Items 28–33 on her sheet are in the Lab 14 tab."],
+  ["She also says to review all PRE-lab and post-lab questions for Labs 8–14","This hub is built from your post-labs and her sheet. Pre-lab questions aren't in here yet."],
+  ["Four items the first version missed","HR → CO and BP, AV vs semilunar valves, ischemia vs infarction, and rebreathing exhaled air."],
+  ["Her wording is the best predictor","Her sheet is historically close to the exam, so run this tab first."]
+];
+})();
+</script>
+
+<script>
 (function(){
 const KEY = "bio2301-labexam2-v1";
 const ALL_IDS = [];
@@ -1041,20 +1300,22 @@ function load(){ try { const s = JSON.parse(localStorage.getItem(KEY) || "null")
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
 function cs(cid){ if (!store.cats[cid]) store.cats[cid] = { best: null, last: null, missed: [] }; return store.cats[cid]; }
 load();
-const TABS = ["l8", "l9", "l10", "l11", "l12", "l13", "all"];
+const TABS = ["rs", "l8", "l9", "l10", "l11", "l12", "l13", "l14", "all"];
 const SECT = TABS.filter(t => t !== "all");
-const TLAB = { l8: "8 · Cardiac Cycle", l9: "9 · CV Homeostasis", l10: "10 · Blood Typing", l11: "11 · Resp. Capacities", l12: "12 · Blood Gas & pH", l13: "13 · Fluid & Renal", all: "Full Lab Exam 2" };
+const TLAB = { rs: "Review Sheet", l8: "8 · Cardiac Cycle", l9: "9 · CV Homeostasis", l10: "10 · Blood Typing", l11: "11 · Resp. Capacities", l12: "12 · Blood Gas & pH", l13: "13 · Fluid & Renal", l14: "14 · Digestive", all: "Full Lab Exam 2" };
 const TDESC = {
+  rs: "Her 33 review-sheet questions as multiple choice, in her order. Digestive items 28–33 live in the Lab 14 tab. Start here",
   l8: "ECG waves and intervals, AV blocks, the four phases of the cardiac cycle, valve timing and where the blood goes",
   l9: "Baroreceptors, BP = CO × R, and the infarction and drug cause-and-effect flowcharts",
   l10: "Antigens and antibodies, ABO and Rh, reading antiserum clumps and who can give to whom",
   l11: "Lung volumes and capacities, balloon measurements, breath-holding and CO₂, emphysema vs tuberculosis",
   l12: "CO₂ and pH, compensation, sorting respiratory vs metabolic, and the two ER patients",
   l13: "Osmolarity, ADH, aldosterone, the renin chain and the potassium swap",
-  all: "Labs 8–13 in one place. Use Full exam here for a real dress rehearsal"
+  l14: "Enzymes and hydrolysis, digesting carbs, protein and fat, Lugol's iodine and Benedict's tests",
+  all: "Labs 8–14 in one place (the Review Sheet tab repeats these topics, so it isn't counted here). Use Full exam for a real dress rehearsal"
 };
-let tab = TABS.includes(store.tab) ? store.tab : "l8";
-function tabUnits(t){ t = t || tab; return t === "all" ? UNITS.filter(u => u.tab !== "crunch") : UNITS.filter(u => u.tab === t); }
+let tab = TABS.includes(store.tab) ? store.tab : "rs";
+function tabUnits(t){ t = t || tab; return t === "all" ? UNITS.filter(u => u.tab !== "rs") : UNITS.filter(u => u.tab === t); }
 function tabCats(t){ return tabUnits(t).flatMap(u => u.cats); }
 function tabIds(t){ return tabCats(t).flatMap(c => CATS[c].ids); }
 
@@ -1111,7 +1372,7 @@ function renderHub(){
   const tabBtn = (t, label) => `<button class="tab ${t === "crunch" ? "ct-tab" : ""} ${tab === t ? "on" : ""}" data-act="tab" data-tab="${t}" aria-pressed="${tab === t}">${label}<span class="ct">${tabIds(t).length}</span></button>`;
   const W_ = W[tab] || SECT.flatMap(t => (W[t] || []).slice(0, 1));
   let h = `<header class="mast">
-    <div class="eyebrow">BIO 2301 · Human Physiology · Lab Exam 2 · Labs 8–13</div>
+    <div class="eyebrow">BIO 2301 · Human Physiology · Lab Exam 2 · Labs 8–14</div>
     <h1>Lab Exam 2 <span>Hub</span></h1>
     <p>${TDESC[tab]}. ${IDS.length} questions in ${cats.length} sections, each with Chunks and a Primer. Answers shuffle every run.</p>
     ${TRACE}
@@ -1433,7 +1694,7 @@ function doImport(){
     let o = JSON.parse(raw);
     if (o && o[KEY] !== undefined) o = typeof o[KEY] === "string" ? JSON.parse(o[KEY]) : o[KEY];
     if (!o || typeof o.cats !== "object") throw 0;
-    store = o; if (!TABS.includes(store.tab)) store.tab = "l8";
+    store = o; if (!TABS.includes(store.tab)) store.tab = "rs";
     tab = store.tab; save(); selected.clear(); renderHub(); window.scrollTo(0, 0); toast("Progress imported");
   } catch(e){
     document.getElementById("imp-msg").textContent = "That doesn't look like a hub export. Paste the whole thing, brackets and all.";
@@ -1455,7 +1716,7 @@ app.addEventListener("click", e => {
   const cats = tabCats();
   const IDS = tabIds();
   switch (act){
-    case "tab": tab = TABS.includes(b.dataset.tab) ? b.dataset.tab : "l8"; store.tab = tab; save(); selected.clear(); renderHub(); break;
+    case "tab": tab = TABS.includes(b.dataset.tab) ? b.dataset.tab : "rs"; store.tab = tab; save(); selected.clear(); renderHub(); break;
     case "all-practice": start("practice", IDS, TLAB[tab] + ": everything", cats); break;
     case "all-exam": start("exam", IDS, tab === "all" ? "Full Lab Exam 2" : TLAB[tab] + " exam", cats); break;
     case "all-missed": start("practice", allMissed(), "All missed"); break;
