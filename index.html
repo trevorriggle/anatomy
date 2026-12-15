@@ -269,6 +269,24 @@ details.watch[open] summary::after{content:"−"}
 .cdots{display:flex; gap:6px; margin:4px 0 14px}
 .cdot{width:28px; height:8px; border-radius:6px; background:var(--line)}
 .cdot.done{background:var(--good)} .cdot.on{background:var(--k)}
+.gph{display:block;width:100%;max-width:460px;margin:6px 0 16px}.gph text{fill:var(--ink2);font:12px var(--mono)}.gph .ax{stroke:var(--ink3);stroke-width:1.5}.gph .gr{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.match{margin-top:18px}.mhint{color:var(--ink2);margin:0 0 12px;max-width:70ch}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.mpill{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px}
+.mpill.on{background:var(--k);color:var(--k-ink);border-color:var(--k)}
+.mbest{margin-left:auto;color:var(--ink3);font-size:13px}
+.mbank{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;padding:12px;margin:6px 0 14px;border:2px dashed var(--line);border-radius:14px;background:var(--surface2);position:sticky;top:8px;z-index:2}
+.mchip{border:1.5px solid var(--k);background:var(--k-soft);color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;cursor:grab;user-select:none;touch-action:manipulation}
+.mchip.sel{outline:3px solid var(--na);outline-offset:2px}.mchip.drag{opacity:.4}.mchip:disabled{cursor:default;opacity:1}
+.mslots{display:grid;gap:8px}
+.mslot{display:grid;grid-template-columns:1fr minmax(170px,auto);gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.mdesc{color:var(--ink)}.mdrop{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;min-height:40px;padding:4px 8px;border:1.5px dashed var(--line);border-radius:10px}
+.mph{color:var(--ink3);font-size:13px}.mans{font-size:14px;color:var(--good)}
+.mslot.hov .mdrop,.mbank.hov{border-color:var(--k);background:var(--k-soft)}
+.mslot.ok{border-color:var(--good);background:var(--good-soft)}.mslot.ok .mdrop{border-style:solid;border-color:var(--good)}
+.mslot.bad{border-color:var(--bad);background:var(--bad-soft)}.mslot.bad .mdrop{border-style:solid;border-color:var(--bad)}
+.mscore{font-size:20px;font-weight:700;color:var(--bad)}.mscore.ok{color:var(--good)}
+@media (max-width:640px){.mslot{grid-template-columns:1fr}.mdrop{justify-content:flex-start}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -648,6 +666,156 @@ W.deck = [
 </script>
 
 <script>
+/* ================= HORMONE MATCHING (drag and drop) ================= */
+const MATCH = [
+  ["Kidney & Blood Pressure", [
+    ["ADH", "Keeps water in the collecting ducts (less urine)", "Posterior pituitary, when osmolarity is high or BP is low"],
+    ["Aldosterone", "Keeps Na⁺ and dumps K⁺ in the kidney", "Adrenal cortex, when angiotensin II arrives"],
+    ["ANP", "Dumps Na⁺ and water to lower BP", "The atria, when high blood volume stretches them"],
+    ["Renin", "Turns angiotensinogen into angiotensin I", "Juxtaglomerular cells, when BP is low"],
+    ["Angiotensin II", "Constricts arterioles; releases aldosterone and ADH", "Made from angiotensin I by ACE"],
+    ["ACE", "Turns angiotensin I into angiotensin II", "The lungs"],
+    ["PTH", "Raises blood calcium (kidney keeps Ca²⁺)", "Parathyroid glands, when blood calcium is low"]
+  ]],
+  ["Stress & Glucose (HPA axis)", [
+    ["CRH", "Tells the anterior pituitary to release ACTH", "Hypothalamus, during stress"],
+    ["ACTH", "Tells the adrenal cortex to release cortisol", "Anterior pituitary, when CRH arrives"],
+    ["Cortisol", "Raises blood glucose; shuts off CRH and ACTH", "Adrenal cortex, when ACTH arrives"],
+    ["Insulin", "Lowers blood glucose", "Pancreas (beta cells), when glucose is high"],
+    ["Glucagon", "Raises blood glucose by breaking down glycogen", "Pancreas (alpha cells), when glucose is low"],
+    ["Epinephrine", "Fight or flight: raises HR, BP and glucose", "Adrenal medulla, on sympathetic signal"]
+  ]],
+  ["Thyroid & Other Pituitary", [
+    ["TRH", "Tells the anterior pituitary to release TSH", "Hypothalamus"],
+    ["TSH", "Tells the thyroid to release T3 and T4", "Anterior pituitary, when TRH arrives"],
+    ["T3 / T4 (thyroxine)", "Sets the basal metabolic rate; shuts off TRH and TSH", "Thyroid gland, when TSH arrives"],
+    ["Calcitonin", "Lowers blood calcium", "Thyroid gland, when calcium is high"],
+    ["GH", "Growth of bone and muscle; raises glucose", "Anterior pituitary"],
+    ["Prolactin", "Milk production", "Anterior pituitary"],
+    ["Oxytocin", "Uterine contractions and milk let-down", "Posterior pituitary"]
+  ]],
+  ["Appetite & Digestion", [
+    ["Leptin", "Decreases appetite", "Adipose (fat) tissue"],
+    ["Ghrelin", "Increases appetite", "The stomach, when it's empty"],
+    ["NPY", "Brain signal that stimulates eating", "Hypothalamus, during fasting or exercise"],
+    ["Gastrin", "Increases stomach acid and motility", "Stomach wall, when food arrives"],
+    ["Histamine", "Increases HCl through H2 receptors", "Stomach wall"],
+    ["Secretin", "Triggers bicarbonate from the pancreas", "Duodenum, when acidic chyme arrives"],
+    ["CCK", "Makes the gallbladder release bile", "Duodenum, when fatty chyme arrives"],
+    ["GIP", "Slows stomach secretion and motility", "Duodenum, when chyme arrives"]
+  ]],
+  ["Reproduction", [
+    ["GnRH", "Tells the pituitary to release FSH and LH", "Hypothalamus"],
+    ["FSH", "Grows follicles (female) and sperm (male)", "Anterior pituitary"],
+    ["LH", "Triggers ovulation (female) and testosterone (male)", "Anterior pituitary (surges mid-cycle)"],
+    ["Testosterone", "Male traits; shuts off GnRH and LH", "Interstitial (Leydig) cells of the testes"],
+    ["Estrogen", "Rebuilds the endometrium (first half of cycle)", "The growing follicle"],
+    ["Progesterone", "Keeps the endometrium ready after ovulation", "The corpus luteum, later the placenta"],
+    ["hCG", "Keeps the corpus luteum alive in early pregnancy", "The embryo's chorion"]
+  ]],
+  ["Enzymes & Stomach Secretions", [
+    ["Amylase", "Breaks starch into maltose", "Salivary glands and pancreas"],
+    ["Pepsin", "Breaks protein into peptides in the stomach", "Chief cells (as pepsinogen), activated by HCl"],
+    ["Trypsin", "Breaks protein in the small intestine", "Pancreas, activated by enterokinase"],
+    ["Lipase", "Breaks fat into fatty acids", "Mostly the pancreas"],
+    ["Bile", "Emulsifies fat into droplets (not an enzyme)", "Made by the liver, stored in the gallbladder"],
+    ["HCl", "Activates pepsin and kills bacteria", "Parietal cells"],
+    ["Intrinsic factor", "Lets the intestine absorb vitamin B12", "Parietal cells"]
+  ]],
+  ["Neurotransmitters (PRST)", [
+    ["Acetylcholine", "Constricts the pupil (parasympathetic)", "Parasympathetic nerve endings"],
+    ["Norepinephrine", "Dilates the pupil (sympathetic)", "Sympathetic nerve endings"],
+    ["Dopamine", "Smooth movement; too little causes Parkinson's", "Neurons in the brain"],
+    ["Agonist", "A drug that mimics a transmitter (more effect)", "A drug, not made by the body"],
+    ["Antagonist", "A drug that blocks a receptor (less effect)", "A drug, not made by the body"],
+    ["Reuptake inhibitor", "Keeps transmitter in the synapse longer", "A drug, not made by the body"]
+  ]]
+];
+W.horm = [
+  ["ADH = water. Aldosterone = salt. ANP = A Nice Pee.","ANP is the only kidney hormone that lowers BP."],
+  ["Hypothalamus → pituitary → gland, three times","CRH → ACTH → cortisol. TRH → TSH → T3/T4. GnRH → FSH + LH."],
+  ["The end product shuts off the two above it","Cortisol shuts off CRH and ACTH. T4 shuts off TRH and TSH."],
+  ["Insulin lowers glucose. Glucagon, cortisol, epinephrine and GH raise it.","Only one hormone lowers it."],
+  ["PTH raises calcium, calcitonin lowers it","Calci-TONE it down."]
+];
+
+const MATCHUI = (function(){
+  const KEY = "bio2301-finals-match";
+  let best = {}; try { best = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){}
+  const st = { g: 0, mode: 1, place: {}, sel: null, done: false, order: null, bank: null, sheet: false };
+  const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const E = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  const items = () => MATCH[st.g][1];
+  function deal(){ const n = items().length; st.order = sh([...Array(n).keys()]); st.bank = sh([...Array(n).keys()]); st.place = {}; st.sel = null; st.done = false; }
+  deal();
+  const bk = () => st.g + "-" + st.mode;
+  function chip(i){
+    const it = items()[i], on = st.sel === i ? " sel" : "";
+    return `<button type="button" class="mchip${on}" draggable="${!st.done}" data-chip="${i}" ${st.done ? "disabled" : ""}>${E(it[0])}</button>`;
+  }
+  function body(){
+    const it = items(), used = new Set(Object.values(st.place));
+    const right = st.done ? st.order.filter(s => st.place[s] === s).length : 0;
+    const b = best[bk()];
+    return `<p class="mhint">Drag each chemical onto the box it matches, then hit <b>Done</b>. Or tap a chemical, then tap a box. Tap a placed chemical to pick it back up.</p>
+    <div class="mrow">${MATCH.map((g, i) => `<button type="button" class="mpill ${i === st.g ? "on" : ""}" data-m="group" data-i="${i}">${E(g[0])}</button>`).join("")}</div>
+    <div class="mrow"><button type="button" class="mpill ${st.mode === 1 ? "on" : ""}" data-m="mode" data-i="1">Match to what it does</button><button type="button" class="mpill ${st.mode === 2 ? "on" : ""}" data-m="mode" data-i="2">Match to where it comes from</button>
+      <span class="mbest mono">${b != null ? "Best: " + b + "/" + it.length : "Not tried yet"}</span></div>
+    <div class="mbank" data-zone="bank">${st.bank.filter(i => !used.has(i)).map(chip).join("") || `<span class="mph">${st.done ? "" : "All placed. Hit Done to check."}</span>`}</div>
+    <div class="mslots">${st.order.map(s => {
+      const p = st.place[s], cls = st.done ? (p === s ? " ok" : " bad") : "";
+      return `<div class="mslot${cls}" data-slot="${s}"><div class="mdesc">${E(it[s][st.mode])}</div>
+        <div class="mdrop">${p != null ? chip(p) : `<span class="mph">drop here</span>`}${st.done && p !== s ? `<span class="mans">→ <b>${E(it[s][0])}</b></span>` : ""}</div></div>`;
+    }).join("")}</div>
+    <div class="actions">${st.done
+      ? `<span class="mscore mono ${right === it.length ? "ok" : ""}">${right} / ${it.length} correct</span><button type="button" class="btn primary" data-m="again">Shuffle and try again</button>`
+      : `<button type="button" class="btn primary" data-m="check">Done</button><button type="button" class="btn ghost" data-m="clear">Clear board</button>`}
+      <button type="button" class="btn ghost" data-m="sheet">${st.sheet ? "Hide" : "Show"} cheat sheet</button></div>
+    ${st.sheet ? `<div class="tblw"><table class="tbl"><thead><tr><th>Chemical</th><th>What it does</th><th>Where it comes from</th></tr></thead><tbody>${it.map(r => `<tr><td><b>${E(r[0])}</b></td><td>${E(r[1])}</td><td>${E(r[2])}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
+  }
+  let root = null;
+  const draw = () => { if (root) root.innerHTML = body(); };
+  function put(chipI, slot){
+    if (st.done) return;
+    Object.keys(st.place).forEach(k => { if (st.place[k] === chipI) delete st.place[k]; });
+    if (slot != null) st.place[slot] = chipI;
+    st.sel = null; draw();
+  }
+  function bind(){
+    root = document.getElementById("match"); if (!root) return;
+    root.addEventListener("click", e => {
+      const m = e.target.closest("[data-m]");
+      if (m){
+        const a = m.dataset.m;
+        if (a === "group"){ st.g = +m.dataset.i; deal(); }
+        else if (a === "mode"){ st.mode = +m.dataset.i; deal(); }
+        else if (a === "check"){ st.done = true; const r = st.order.filter(s => st.place[s] === s).length; if (best[bk()] == null || r > best[bk()]){ best[bk()] = r; try { localStorage.setItem(KEY, JSON.stringify(best)); } catch(e){} } }
+        else if (a === "again") deal();
+        else if (a === "clear"){ st.place = {}; st.sel = null; }
+        else if (a === "sheet") st.sheet = !st.sheet;
+        draw(); return;
+      }
+      if (st.done) return;
+      const c = e.target.closest("[data-chip]");
+      if (c){ const i = +c.dataset.chip; st.sel = st.sel === i ? null : i; draw(); return; }
+      const s = e.target.closest("[data-slot]");
+      if (s && st.sel != null){ put(st.sel, +s.dataset.slot); return; }
+      if (e.target.closest('[data-zone="bank"]') && st.sel != null) put(st.sel, null);
+    });
+    root.addEventListener("dragstart", e => { const c = e.target.closest("[data-chip]"); if (!c || st.done) return; e.dataTransfer.setData("text/plain", c.dataset.chip); e.dataTransfer.effectAllowed = "move"; c.classList.add("drag"); });
+    root.addEventListener("dragend", () => root.querySelectorAll(".drag,.hov").forEach(x => x.classList.remove("drag", "hov")));
+    root.addEventListener("dragover", e => { const t = e.target.closest("[data-slot],[data-zone='bank']"); if (t && !st.done){ e.preventDefault(); root.querySelectorAll(".hov").forEach(x => x !== t && x.classList.remove("hov")); t.classList.add("hov"); } });
+    root.addEventListener("drop", e => {
+      const t = e.target.closest("[data-slot],[data-zone='bank']"); if (!t || st.done) return; e.preventDefault();
+      const i = parseInt(e.dataTransfer.getData("text/plain"), 10); if (isNaN(i)) return;
+      put(i, t.dataset.slot != null ? +t.dataset.slot : null);
+    });
+  }
+  return { html: () => `<section id="match" class="match">${body()}</section>`, bind, count: MATCH.reduce((a, g) => a + g[1].length, 0) };
+})();
+</script>
+
+<script>
 /* ================= PRST (Physiology Reasoning Skills Test) ================= */
 (function(){
 const C = {};
@@ -712,24 +880,62 @@ ${MN("Positive Romberg = sways only with eyes CLOSED", "Vestibular or propriocep
 ],
 "q":B.q};
 
+const GL = (xt, yt, xl, series, ymin, ymax) => {
+  const L = 52, T = 30, PW = 270, PH = 140, n = xl.length;
+  const X = i => L + i * PW / (n - 1), Y = v => T + PH * (1 - (v - ymin) / (ymax - ymin));
+  const col = ["var(--k)", "var(--na)"];
+  let s = `<svg class="gph" viewBox="0 0 340 252" role="img" aria-label="Line graph of ${yt} against ${xt}">`;
+  [ymin, (ymin + ymax) / 2, ymax].forEach(v => { s += `<line class="gr" x1="${L}" x2="${L + PW}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; });
+  s += `<line class="ax" x1="${L}" y1="${T}" x2="${L}" y2="${T + PH}"/><line class="ax" x1="${L}" y1="${T + PH}" x2="${L + PW}" y2="${T + PH}"/>`;
+  xl.forEach((t, i) => { s += `<text x="${X(i)}" y="${T + PH + 16}" text-anchor="middle">${t}</text>`; });
+  s += `<text x="${L + PW / 2}" y="${T + PH + 34}" text-anchor="middle">${xt}</text><text x="6" y="${T - 16}">${yt}</text>`;
+  series.forEach(([name, vals], k) => {
+    const pts = vals.map((v, i) => [X(i), Y(v)]);
+    s += `<polyline fill="none" stroke="${col[k]}" stroke-width="2.5" ${k ? 'stroke-dasharray="7 5"' : ""} points="${pts.map(p => p.join(",")).join(" ")}"/>`;
+    pts.forEach(([x, y]) => { s += k ? `<rect x="${x - 4.5}" y="${y - 4.5}" width="9" height="9" fill="${col[k]}"/>` : `<circle cx="${x}" cy="${y}" r="5" fill="${col[k]}"/>`; });
+    const lx = L + 10 + k * 140, ly = T + PH + 54;
+    s += `<line x1="${lx}" x2="${lx + 26}" y1="${ly - 4}" y2="${ly - 4}" stroke="${col[k]}" stroke-width="2.5" ${k ? 'stroke-dasharray="7 5"' : ""}/>` + (k ? `<rect x="${lx + 8.5}" y="${ly - 8.5}" width="9" height="9" fill="${col[k]}"/>` : `<circle cx="${lx + 13}" cy="${ly - 4}" r="5" fill="${col[k]}"/>`) + `<text x="${lx + 32}" y="${ly}">${name}</text>`;
+  });
+  return s + `</svg>`;
+};
+const SP = (xt, yt, pts) => {
+  const L = 52, T = 30, PW = 270, PH = 140;
+  let s = `<svg class="gph" viewBox="0 0 340 216" role="img" aria-label="Scatter plot of ${yt} against ${xt}">`;
+  s += `<line class="ax" x1="${L}" y1="${T}" x2="${L}" y2="${T + PH}"/><line class="ax" x1="${L}" y1="${T + PH}" x2="${L + PW}" y2="${T + PH}"/>`;
+  s += `<text x="${L + PW / 2}" y="${T + PH + 30}" text-anchor="middle">${xt} →</text><text x="6" y="${T - 16}">${yt} ↑</text>`;
+  pts.forEach(([x, y]) => { s += `<circle cx="${L + x / 100 * PW}" cy="${T + PH * (1 - y / 100)}" r="4.5" fill="var(--k)"/>`; });
+  return s + `</svg>`;
+};
+const jit = (f, k) => Array.from({length: 12}, (_, i) => { const x = 5 + i * 8; const r = Math.sin(i * 12.9898 + k) * 43758.5453; return [x, Math.max(4, Math.min(96, f(x) + ((r - Math.floor(r)) - .5) * 18))]; });
+const H4 = ["0", "2", "4", "6"];
+const SC = (a, b) => GL("Hours studied", "Test score", H4, [["No caffeine", a], ["Caffeine", b]], 40, 100);
+const EFF = ["Studying only", "Caffeine only", "Both", "Neither"];
+const opt = a => [a, EFF.filter(x => x !== a)];
+const GQ = "The graph shows test scores after different hours of studying, with and without caffeine. What had an effect?";
+
 const G = MKQ([
-[ /* 4 EMG */
+[ /* 4 EMG and correlation */
 ["An electromyogram (EMG) measures:","Electrical activity of skeletal muscle",["The force a muscle produces","Electrical activity of the heart","Nerve conduction in the brain"],"Electro-MYO-gram."],
-["As a muscle produces more force, the EMG signal:","Gets larger, because more motor units are recruited",["Gets smaller, because the muscle tires","Stays the same, because EMG doesn't relate to force","Disappears at maximum force"],"More force = more motor units firing = more electrical activity."],
-["A graph shows EMG amplitude rising steadily as grip force rises. The relationship is:","A positive correlation",["A negative correlation","No correlation","Impossible to tell from a graph"],"Both go up together."],
-["A graph shows one variable falling as the other rises. This is:","A negative correlation",["A positive correlation","No correlation","Cause and effect"],"Opposite directions = negative."],
-["A graph shows a flat line or randomly scattered points. This means:","No relationship",["A strong positive correlation","A strong negative correlation","A weak but real correlation"],"Changing one doesn't move the other."],
-["Force increases from 10 to 50 kg, but the measured value stays at about 2 ms every time. The value is:","Not related to force",["Positively correlated with force","Negatively correlated with force","Causing the force to increase"],"It doesn't change when force changes."]
+["As a muscle produces more force, the EMG signal:","Gets larger",["Gets smaller, because the muscle tires","Stays the same at every force","Disappears at maximum force"],"More force = more motor units firing = more electrical activity."],
+["The graph shows EMG amplitude at different grip forces. The relationship is:","A positive correlation",["A negative correlation","No relationship","Positive at first, then negative"],"The dots rise left to right: as force goes up, EMG goes up.",false,SP("Grip force", "EMG amplitude", jit(x => 10 + x * .8, 1))],
+["The graph shows maximum grip force after different amounts of time squeezing. The relationship is:","A negative correlation",["A positive correlation","No relationship","Positive at first, then negative"],"The dots fall left to right: the longer you squeeze, the weaker you get (fatigue).",false,SP("Minutes squeezing", "Max grip force", jit(x => 90 - x * .75, 2))],
+["The graph shows reaction time for people of different heights. The relationship is:","No relationship",["A positive correlation","A negative correlation","Negative at first, then positive"],"The dots are scattered with no trend, so height tells you nothing about reaction time.",false,SP("Height", "Reaction time", [[6,72],[13,28],[20,55],[27,84],[34,40],[42,63],[49,22],[57,78],[64,47],[72,30],[80,69],[88,52],[94,35]])],
+["The graph shows a nerve's conduction delay at different grip forces. The delay is:","Not related to force",["Positively correlated with force","Negatively correlated with force","Caused by the force"],"A flat line means the value didn't change when force changed.",false,GL("Grip force (kg)", "Delay (ms)", ["10", "20", "30", "40", "50"], [["Delay", [2, 2.05, 1.95, 2, 2.02]]], 0, 4)]
 ],
 [ /* 5 study + caffeine */
 ["Test scores: no study + no caffeine = 60, no study + caffeine = 60, 4 hrs study + no caffeine = 85, 4 hrs study + caffeine = 85. What had an effect?","Studying only",["Caffeine only","Both studying and caffeine","Neither"],"Scores change only when studying changes."],
 ["Test scores: no study + no caffeine = 60, no study + caffeine = 75, 4 hrs study + no caffeine = 60, 4 hrs study + caffeine = 75. What had an effect?","Caffeine only",["Studying only","Both studying and caffeine","Neither"],"Scores change only when caffeine changes."],
-["Test scores: no study + no caffeine = 60, no study + caffeine = 70, 4 hrs study + no caffeine = 80, 4 hrs study + caffeine = 90. What had an effect?","Both",["Studying only","Caffeine only","Neither"],"Each one adds points on its own."],
-["Test scores are 70 in all four groups (with or without studying, with or without caffeine). What had an effect?","Neither",["Studying only","Caffeine only","Both"],"Flat everywhere = no relationship."],
-["A graph puts hours of studying on the x-axis and has two lines, one for caffeine and one for no caffeine. The two lines sit on top of each other and both slope upward. This shows:","An effect of studying only",["An effect of caffeine only","Effects of both","No effect of either"],"Slope = studying effect. Gap between lines = caffeine effect. No gap here."],
-["Same kind of graph: both lines are flat, but the caffeine line sits higher than the no-caffeine line. This shows:","An effect of caffeine only",["An effect of studying only","Effects of both","No effect of either"],"Flat = studying does nothing. Gap = caffeine does something."],
-["Same kind of graph: both lines slope upward, and the caffeine line is higher. This shows:","Both",["Studying only","Caffeine only","Neither"],"Slope AND gap."],
-["When reading these graphs, what tells you about the variable on the x-axis?","Whether the lines slope",["Whether there's a gap between the lines","The color of the lines","The number of lines"],"The gap tells you about the variable that the separate lines stand for."]
+["Test scores: no study + no caffeine = 60, no study + caffeine = 70, 4 hrs study + no caffeine = 80, 4 hrs study + caffeine = 90. What had an effect?","Both studying and caffeine",["Studying only","Caffeine only","Neither"],"Each one adds points on its own."],
+["Test scores are 70 in all four groups (with or without studying, with or without caffeine). What had an effect?","Neither",["Studying only","Caffeine only","Both studying and caffeine"],"Flat everywhere = no relationship."],
+[GQ, ...opt("Studying only"), "The lines slope up (studying matters) but sit on top of each other (no gap, so caffeine does nothing).", false, SC([55, 65, 75, 85], [56, 66, 76, 86])],
+[GQ, ...opt("Caffeine only"), "The lines are flat (studying does nothing) but there's a gap (caffeine changes the score).", false, SC([60, 60, 60, 60], [78, 78, 78, 78])],
+[GQ, ...opt("Both"), "The lines slope up (studying matters) AND there's a gap (caffeine matters).", false, SC([50, 60, 70, 80], [62, 72, 82, 92])],
+[GQ, ...opt("Neither"), "Flat lines and no gap: nothing changed the score.", false, SC([70, 70, 70, 70], [71, 71, 71, 71])],
+[GQ, ...opt("Caffeine only"), "Flat lines, so studying did nothing. There's a gap, so caffeine had an effect. Here caffeine LOWERED scores, but a downward effect is still an effect.", false, SC([80, 80, 80, 80], [62, 62, 62, 62])],
+[GQ, ...opt("Both"), "The lines slope (studying matters) and there's a gap (caffeine matters). It doesn't matter that the gap is small.", false, SC([50, 62, 74, 86], [56, 68, 80, 92])],
+["The graph shows test scores after different hours of gaming the night before, with and without caffeine. What had an effect?","Gaming only",["Caffeine only","Both","Neither"],"The lines slope DOWN, so gaming matters (it lowers scores). No gap, so caffeine does nothing.", false, GL("Hours gaming", "Test score", H4, [["No caffeine", [88, 76, 64, 52]], ["Caffeine", [89, 77, 65, 53]]], 40, 100)],
+["When reading these graphs, what tells you about the variable on the x-axis?","Whether the lines slope",["Whether there's a gap between the lines","The colors of the lines","How many lines there are"],"Moving right along the x-axis means changing that variable. If the score changes as you move, the lines slope."],
+["When reading these graphs, what tells you about the variable in the legend (the separate lines)?","Whether there's a gap between the lines",["Whether the lines slope","Where the lines start on the x-axis","How steep the steepest line is"],"Each line is one group. If the groups score differently, one line sits higher than the other."]
 ]
 ]);
 
@@ -832,7 +1038,7 @@ const BYID = {};
 Object.entries(CATS).forEach(([cid, c]) => {
   c.q.forEach((x, i) => {
     const id = cid + "-" + i;
-    const item = { id, cat: cid, q: x[0], a: x[1], d: x[2], e: x[3], n: !!x[4] };
+    const item = { id, cat: cid, q: x[0], a: x[1], d: x[2], e: x[3], n: !!x[4], g: x[5] || "" };
     BYID[id] = item; ALL_IDS.push(id);
   });
   c.ids = c.q.map((_, i) => cid + "-" + i);
@@ -852,11 +1058,12 @@ function load(){ try { const s = JSON.parse(localStorage.getItem(KEY) || "null")
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
 function cs(cid){ if (!store.cats[cid]) store.cats[cid] = { best: null, last: null, missed: [] }; return store.cats[cid]; }
 load();
-const TABS = ["u4", "deck", "prst", "all"];
+const TABS = ["u4", "horm", "deck", "prst", "all"];
 const SECT = TABS.filter(t => t !== "all");
-const TLAB = { u4: "Unit 4 Review Sheet", deck: "Lecture Extras", prst: "PRST", all: "Both Exams" };
+const TLAB = { u4: "Unit 4 Review Sheet", horm: "Hormone Matching", deck: "Lecture Extras", prst: "PRST", all: "Both Exams" };
 const TDESC = {
   u4: "Her 50 Unit 4 review questions as multiple choice, in her order: urinary, metabolism and nutrition, reproduction, digestive enzymes",
+  horm: "Drag-and-drop matching for every hormone, enzyme and transmitter: kidney, HPA, thyroid, appetite, reproduction, enzymes and the PRST drugs",
   deck: "Lecture material from her kidney, digestive and reproduction decks that the review sheet doesn't ask about. Run it after the sheet",
   prst: "Her PRST review sheet as reasoning questions: drug effects, the corneal reflex, balance, graphs, feedback loops and fluid balance",
   all: "Everything: both review sheets plus the lecture extras. Use Full exam for a dress rehearsal"
@@ -916,16 +1123,17 @@ function renderHub(){
   const missed = allMissed().length;
   const noteIds = IDS.filter(id => BYID[id].n);
 
-  const tabBtn = (t, label) => `<button class="tab ${t === "crunch" ? "ct-tab" : ""} ${tab === t ? "on" : ""}" data-act="tab" data-tab="${t}" aria-pressed="${tab === t}">${label}<span class="ct">${tabIds(t).length}</span></button>`;
+  const tabBtn = (t, label) => `<button class="tab ${t === "crunch" ? "ct-tab" : ""} ${tab === t ? "on" : ""}" data-act="tab" data-tab="${t}" aria-pressed="${tab === t}">${label}<span class="ct">${t === "horm" ? MATCHUI.count : tabIds(t).length}</span></button>`;
   const W_ = W[tab] || SECT.flatMap(t => (W[t] || []).slice(0, 1));
   let h = `<header class="mast">
     <div class="eyebrow">BIO 2301 · Human Physiology · Exam 4 + PRST · Dec 18</div>
     <h1>Final Exams <span>Hub</span></h1>
-    <p>${TDESC[tab]}. ${IDS.length} questions in ${cats.length} sections, each with Chunks and a Primer. Answers shuffle every run.</p>
+    <p>${TDESC[tab]}. ${tab === "horm" ? MATCHUI.count + " chemicals on " + MATCH.length + " boards. Every board reshuffles." : IDS.length + " questions in " + cats.length + " sections, each with Chunks and a Primer. Answers shuffle every run."}</p>
     ${TRACE}
   </header>
-  <nav class="tabs" aria-label="Topic">${TABS.map(t => tabBtn(t, TLAB[t])).join("")}</nav>
-  <div class="strip">
+  <nav class="tabs" aria-label="Topic">${TABS.map(t => tabBtn(t, TLAB[t])).join("")}</nav>`;
+  if (tab === "horm"){ app.innerHTML = h + MATCHUI.html(); MATCHUI.bind(); return; }
+  h += `<div class="strip">
     <div class="stat"><b class="mono">${overall}%</b><small>Overall mastery</small></div>
     <div class="stat"><b class="mono">${cleared}/${cats.length}</b><small>Sections at 100%</small></div>
     <div class="stat"><b class="mono">${missed}</b><small>In missed bucket</small></div>
@@ -1035,7 +1243,7 @@ function renderQuiz(){
     <div class="bar"><i style="width:${pct}%"></i></div>
     <div class="qcard">
       <div class="qmeta"><span class="eyebrow">Q ${s.i + 1} of ${s.items.length}</span><span class="chip">${esc(CATS[b.cat].name)}</span>${b.n ? `<span class="chip na">Fix in your post-lab</span>` : ""}${b.src ? `<span class="chip bad">Your miss</span>` : CATS[b.cat].crunch ? `<span class="chip">New angle</span>` : ""}</div>
-      <p class="qtext">${esc(b.q)}</p>
+      <p class="qtext">${esc(b.q)}</p>${b.g}
       <div class="opts">${opts}</div>
       ${fb}
       <div class="qnav"><span class="hint">Keys 1–4 to answer · Enter for next</span>
@@ -1132,7 +1340,7 @@ function renderStudy(catIds, q){
   catIds.forEach(cid => {
     const rows = CATS[cid].ids.map(id => BYID[id]).filter(b => !term || (b.q + " " + b.a + " " + b.e).toLowerCase().includes(term));
     if (!rows.length) return;
-    body += `<h3 class="sech">${esc(CATS[cid].name)}</h3>` + rows.map(b => `<div class="sq"><p>${esc(b.q)}${b.n ? ` <span class="chip na">notes</span>` : ""}</p><div class="a">${esc(b.a)}</div><small>${esc(b.e)}</small></div>`).join("");
+    body += `<h3 class="sech">${esc(CATS[cid].name)}</h3>` + rows.map(b => `<div class="sq"><p>${esc(b.q)}${b.n ? ` <span class="chip na">notes</span>` : ""}</p>${b.g}<div class="a">${esc(b.a)}</div><small>${esc(b.e)}</small></div>`).join("");
   });
   const title = catIds.length === 1 ? CATS[catIds[0]].name : "Study sheet";
   const results = body || `<p class="empty">Nothing matches "${esc(q)}".</p>`;
